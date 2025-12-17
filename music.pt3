@@ -1,0 +1,17 @@
+; Antico Egitto - Esempio PT3
+; Vortex Tracker II
+
+#0 00 00 00 00 00 00 00 00 ; Strumento 1: Flauto
+#1 00 20 00 00 00 00 00 00 ; Strumento 2: Tamburo
+
+; Pattern
+P0
+; Canale 1: Flauto
+0C C5 C5 C5 C5 C5 C5 C5 ; Nota C5, lunga
+0C C4 C4 C4 C4 C4 C4 C4 ; Nota B4, lunga
+
+; Canale 2: Tamburo
+0C -- -- -- -- -- -- -- ; Tamburo silenzioso per il momento
+0C -- -- -- -- -- -- -- ; Ripetizione
+
+; Loop del pattern

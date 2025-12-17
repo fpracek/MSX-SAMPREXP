@@ -1,0 +1,1019 @@
+ASxxxx Linker V03.00 + NoICE + sdld,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           _ulong2fs
+     00000000  _g_SUBRID                          bios
+     00000000  l__BSEG                         
+     00000000  l__BSS                          
+     00000000  l__CABS                         
+     00000000  l__DABS                         
+     00000000  l__GSFINAL                      
+     00000000  l__GSINIT                       
+     00000000  l__HEADER                       
+     00000000  l__HEADER0                      
+     00000000  l__HEAP                         
+     00000000  l__RODATA                       
+     00000000  l__SEG4                         
+     00000000  s__CABS                         
+     00000000  s__DABS                         
+     00000000  s__HEADER                       
+     00000000  s__HEADER0                      
+     00000002  _g_STRSRC                          bios
+     00000004  _g_CGTABL                          bios
+     00000006  _g_VDP_DR                          bios
+     00000007  _g_VDP_DW                          bios
+     00000021  l__INITIALIZED                  
+     00000021  l__INITIALIZER                  
+     0000002B  _g_BASRVN                          bios
+     0000002B  _g_ROMVersion                      bios
+     0000002D  _g_MSXVER                          bios
+     0000002E  _g_MSXMID                          bios
+     00000034  _g_CHAR_16                         bios
+     000008B8  l__HOME                         
+     00000945  l__DATA                         
+     00002C08  l__SEG3                         
+     00003200  l__SEG10                        
+     00003200  l__SEG11                        
+     00003200  l__SEG12                        
+     00003200  l__SEG14                        
+     00003200  l__SEG9                         
+     00003226  l__SEG8                         
+     00003500  l__SEG2                         
+     00003500  l__SEG7                         
+     000035E1  l__CODE                         
+     000036DE  l__SEG5                         
+     00003B06  l__SEG6                         
+     00003CA0  l__SEG13                        
+     00004000  s__CODE                         
+     000075E1  s__HOME                         
+     00007E99  s__INITIALIZER                  
+     00007E99  s__RODATA                       
+     00007EBA  s__GSFINAL                      
+     00007EBA  s__GSINIT                       
+     0000C000  s__DATA                         
+ASxxxx Linker V03.00 + NoICE + sdld,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C945  s__INITIALIZED                  
+     0000C966  s__BSEG                         
+     0000C966  s__BSS                          
+     0000C966  s__HEAP                         
+     0000F30F  _g_KANJTABLE                       bios
+     0000F323  _g_DISKVE                          bios
+     0000F325  _g_BREAKV                          bios
+     0000F341  _g_RAMAD0                          bios
+     0000F342  _g_RAMAD1                          bios
+     0000F343  _g_RAMAD2                          bios
+     0000F344  _g_RAMAD3                          bios
+     0000F348  _g_MASTER                          bios
+     0000F37D  _g_BDOS                            bios
+     0000F380  _g_RDPRIM                          system
+     0000F385  _g_WRPRIM                          system
+     0000F38C  _g_CLPRIM                          system
+     0000F39A  _g_USRTAB                          system
+     0000F3AE  _g_LINL40                          system
+     0000F3AF  _g_LINL32                          system
+     0000F3B0  _g_LINLEN                          system
+     0000F3B1  _g_CRTCNT                          system
+     0000F3B2  _g_CLMLST                          system
+     0000F3B3  _g_TXTNAM                          system
+     0000F3B5  _g_TXTCOL                          system
+     0000F3B7  _g_TXTCGP                          system
+     0000F3B9  _g_TXTATR                          system
+     0000F3BB  _g_TXTPAT                          system
+     0000F3BD  _g_T32NAM                          system
+     0000F3BF  _g_T32COL                          system
+     0000F3C1  _g_T32CGP                          system
+     0000F3C3  _g_T32ATR                          system
+     0000F3C5  _g_T32PAT                          system
+     0000F3C7  _g_GRPNAM                          system
+     0000F3C9  _g_GRPCOL                          system
+     0000F3CB  _g_GRPCGP                          system
+     0000F3CD  _g_GRPATR                          system
+     0000F3CF  _g_GRPPAT                          system
+     0000F3D1  _g_MLTNAM                          system
+     0000F3D3  _g_MLTCOL                          system
+     0000F3D5  _g_MLTCGP                          system
+     0000F3D7  _g_MLTATR                          system
+     0000F3D9  _g_MLTPAT                          system
+     0000F3DB  _g_CLIKSW                          system
+     0000F3DC  _g_CSRY                            system
+     0000F3DD  _g_CSRX                            system
+     0000F3DE  _g_CNSDFG                          system
+     0000F3DF  _g_RG0SAV                          system
+     0000F3E0  _g_RG1SAV                          system
+     0000F3E1  _g_RG2SAV                          system
+     0000F3E2  _g_RG3SAV                          system
+     0000F3E3  _g_RG4SAV                          system
+ASxxxx Linker V03.00 + NoICE + sdld,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000F3E4  _g_RG5SAV                          system
+     0000F3E5  _g_RG6SAV                          system
+     0000F3E6  _g_RG7SAV                          system
+     0000F3E7  _g_STATFL                          system
+     0000F3E8  _g_TRGFLG                          system
+     0000F3E9  _g_FORCLR                          system
+     0000F3EA  _g_BAKCLR                          system
+     0000F3EB  _g_BDRCLR                          system
+     0000F3EC  _g_MAXUPD                          system
+     0000F3EF  _g_MINUPD                          system
+     0000F3F2  _g_ATRBYT                          system
+     0000F3F3  _g_QUEUES                          system
+     0000F3F5  _g_FRCNEW                          system
+     0000F3F6  _g_SCNCNT                          system
+     0000F3F7  _g_REPCNT                          system
+     0000F3F8  _g_PUTPNT                          system
+     0000F3FA  _g_GETPNT                          system
+     0000F3FC  _g_CS120                           system
+     0000F401  _g_CS240                           system
+     0000F406  _g_LOW                             system
+     0000F408  _g_HIGH                            system
+     0000F40A  _g_HEADER                          system
+     0000F40B  _g_ASPCT1                          system
+     0000F40D  _g_ASPCT2                          system
+     0000F87F  _g_FNKSTR                          system
+     0000F92A  _g_CLOC                            system
+     0000F92C  _g_CMASK                           system
+     0000F959  _g_QUETAB                          system
+     0000F971  _g_QUEBAK                          system
+     0000F975  _g_VOICAQ                          system
+     0000F9F5  _g_VOICBQ                          system
+     0000FA75  _g_VOICCQ                          system
+     0000FAF5  _g_DPPAGE                          system
+     0000FAF5  _g_RS2IQ                           system
+     0000FAF6  _g_ACPAGE                          system
+     0000FAF7  _g_AVCSAV                          system
+     0000FAF8  _g_EXBRSA                          system
+     0000FAF9  _g_CHRCNT                          system
+     0000FAFA  _g_ROMA                            system
+     0000FAFC  _g_MODE                            system
+     0000FAFD  _g_NORUSE                          system
+     0000FAFE  _g_XSAVE                           system
+     0000FB00  _g_YSAVE                           system
+     0000FB02  _g_LOGOPR                          system
+     0000FB03  _g_RSTMP                           system
+     0000FB03  _g_TOCNT                           system
+     0000FB04  _g_RSFCB                           system
+     0000FB06  _g_RSIQLN                          system
+     0000FB07  _g_MEXBIh                          system
+     0000FB0C  _g_OLDINT                          system
+     0000FB0C  _g_OLDSTT                          system
+ASxxxx Linker V03.00 + NoICE + sdld,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000FB16  _g_DEVNUM                          system
+     0000FB17  _g_DATCNT                          system
+     0000FB1A  _g_ERRORS                          system
+     0000FB1B  _g_FLAGS                           system
+     0000FB1C  _g_ESTBLS                          system
+     0000FB1D  _g_COMMSK                          system
+     0000FB1E  _g_LSTCOM                          system
+     0000FB1F  _g_LSTMOD                          system
+     0000FB35  _g_PRSCNT                          system
+     0000FB36  _g_SAVSP                           system
+     0000FB38  _g_VOICEN                          system
+     0000FB39  _g_SAVVOL                          system
+     0000FB3B  _g_MCLLEN                          system
+     0000FB3C  _g_MCLPTR                          system
+     0000FB3E  _g_QUEUEN                          system
+     0000FB3F  _g_MUSICF                          system
+     0000FB40  _g_PLYCNT                          system
+     0000FB41  _g_VCBA                            system
+     0000FB66  _g_VCBB                            system
+     0000FB8B  _g_VCBC                            system
+     0000FBB0  _g_ENSTOP                          system
+     0000FBB1  _g_BASROM                          system
+     0000FBB2  _g_LINTTB                          system
+     0000FBCA  _g_FSTPOS                          system
+     0000FBCC  _g_CODSAV                          system
+     0000FBCD  _g_FNKSWI                          system
+     0000FBCE  _g_FNKFLG                          system
+     0000FBD8  _g_ONGSBF                          system
+     0000FBD9  _g_CLIKFL                          system
+     0000FBDA  _g_OLDKEY                          system
+     0000FBE5  _g_NEWKEY                          system
+     0000FBF0  _g_KEYBUF                          system
+     0000FC18  _g_LINWRK                          system
+     0000FC40  _g_PATWRK                          system
+     0000FC48  _g_BOTTOM                          system
+     0000FC4A  _g_HIMEM                           system
+     0000FC4C  _g_TRPTBL                          system
+     0000FC9A  _g_RTYCNT                          system
+     0000FC9B  _g_INTFLG                          system
+     0000FC9C  _g_PADY                            system
+     0000FC9D  _g_PADX                            system
+     0000FC9E  _g_JIFFY                           system
+     0000FCA0  _g_INTVAL                          system
+     0000FCA2  _g_INTCNT                          system
+     0000FCA4  _g_LOWLIM                          system
+     0000FCA5  _g_WINWID                          system
+     0000FCA6  _g_GRPHED                          system
+     0000FCA7  _g_ESCCNT                          system
+     0000FCA8  _g_INSFLG                          system
+     0000FCA9  _g_CSRSW                           system
+     0000FCAA  _g_CSTYLE                          system
+ASxxxx Linker V03.00 + NoICE + sdld,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000FCAB  _g_CAPST                           system
+     0000FCAC  _g_KANAST                          system
+     0000FCAD  _g_KANAMD                          system
+     0000FCAE  _g_FLBMEM                          system
+     0000FCAF  _g_SCRMOD                          system
+     0000FCB0  _g_OLDSCR                          system
+     0000FCB1  _g_CASPRV                          system
+     0000FCB2  _g_BRDATR                          system
+     0000FCB3  _g_GXPOS                           system
+     0000FCB5  _g_GYPOS                           system
+     0000FCB7  _g_GRPACX                          system
+     0000FCB9  _g_GRPACY                          system
+     0000FCBB  _g_DRWFLG                          system
+     0000FCBC  _g_DRWSCL                          system
+     0000FCBD  _g_DRWANG                          system
+     0000FCC1  _g_EXPTBL                          system
+     0000FCC1  _g_MNROM                           system
+     0000FCC5  _g_SLTTBL                          system
+     0000FCC9  _g_SLTATR                          system
+     0000FD09  _g_SLTWRK                          system
+     0000FD89  _g_PROCNM                          system
+     0000FFE7  _g_RG08SAV                         system
+     0000FFE8  _g_RG09SAV                         system
+     0000FFE9  _g_RG10SAV                         system
+     0000FFEA  _g_RG11SAV                         system
+     0000FFEB  _g_RG12SAV                         system
+     0000FFEC  _g_RG13SAV                         system
+     0000FFED  _g_RG14SAV                         system
+     0000FFEE  _g_RG15SAV                         system
+     0000FFEF  _g_RG16SAV                         system
+     0000FFF0  _g_RG17SAV                         system
+     0000FFF1  _g_RG18SAV                         system
+     0000FFF2  _g_RG19SAV                         system
+     0000FFF3  _g_RG20SAV                         system
+     0000FFF4  _g_RG21SAV                         system
+     0000FFF5  _g_RG22SAV                         system
+     0000FFF6  _g_RG23SAV                         system
+     0000FFF7  _g_MINROM                          system
+     0000FFF8  _g_SVFFF8                          system
+     0000FFFA  _g_RG25SAV                         system
+     0000FFFB  _g_RG26SAV                         system
+     0000FFFC  _g_RG27SAV                         system
+     0000FFFD  _g_SVFFFD                          system
+     0000FFFF  _g_SLTSL                           system
+     00028000  s__SEG2                         
+     00038000  s__SEG3                         
+     00048000  s__SEG4                         
+     00058000  s__SEG5                         
+     00068000  s__SEG6                         
+     00078000  s__SEG7                         
+     00088000  s__SEG8                         
+ASxxxx Linker V03.00 + NoICE + sdld,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00098000  s__SEG9                         
+     000A8000  s__SEG10                        
+     000B8000  s__SEG11                        
+     000C8000  s__SEG12                        
+     000D8000  s__SEG13                        
+     000E8000  s__SEG14                        
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    000035E1 =       13793. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004000  _g_FirstAddr                       crt0
+     00004000  _g_HeaderAddr                      crt0
+     00004018  _g_AppSignature                    crt0
+     00004068  set_bank                           crt0
+     0000406F  get_bank                           crt0
+     00004073  _ShowMenu                          samprexp
+     0000413E  _g_Palette                         samprexp
+     0000415E  _g_GameOverPalette                 samprexp
+     0000417E  _g_MenuPalette                     samprexp
+     0000419E  _g_ExitPalette                     samprexp
+     000041BE  _CheckControllerTriggerButtonPre   samprexp
+     000041DA  _MazeExit                          samprexp
+     0000426C  _PutSamSprite                      samprexp
+     000042F9  _WaitVBlank                        samprexp
+     00004305  _VSyncCallback                     samprexp
+     00004379  _PlaySound                         samprexp
+     000043EF  _GameStart                         samprexp
+     00004546  _CallSegmentFunction               samprexp
+     00004562  _main                              samprexp
+     000045B3  _EmptyCB                           pt3_player
+     000045B4  _PT3_Init                          pt3_player
+     000045EF  _PT3_InitSong                      pt3_player
+     0000466C  _PT3_Pause                         pt3_player
+     00004674  _PT3_Resume                        pt3_player
+     0000467A  _PT3_SetLoop                       pt3_player
+     00004686  _PT3_Silence                       pt3_player
+     00004693  _PT3_UpdatePSG                     pt3_player
+     00004710  _PT3_Decode                        pt3_player
+     00004B4A  _Math_Div10                        math
+     00004B56  _Math_Div10_16b                    math
+     00004B6A  _Math_Mod10                        math
+     00004B7E  _Math_Mod10_16b                    math
+     00004B97  _Math_Flip                         math
+     00004BA9  _Math_Flip_16b                     math
+     00004BB4  _Math_Negative16                   math
+     00004BBB  _Math_Swap                         math
+     00004BBE  _Math_SignedDiv64                  math
+     00004BBE  _Math_SignedDiv_ASM                math
+     00004BC0  _Math_SignedDiv32                  math
+     00004BC2  _Math_SignedDiv16                  math
+     00004BC4  _Math_SignedDiv8                   math
+     00004BC6  _Math_SignedDiv4                   math
+     00004BC8  _Math_SignedDiv2                   math
+     00004BCD  _Math_SetRandomSeed8               math
+     00004BDA  _Math_GetRandom8                   math
+     00004BEA  _Math_SetRandomSeed16              math
+     00004BF9  _Math_GetRandom16                  math
+     00004C0E  _Print_SplitColor                  print
+     00004C35  _g_HexChar                         print
+     00004C45  _Print_MergeColor                  print
+ASxxxx Linker V03.00 + NoICE + sdld,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    000035E1 =       13793. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00004CA5  _Print_Initialize                  print
+     00004D91  _Print_SetMode                     print
+     00004DF8  _Print_SetFont                     print
+     00004ED2  _Print_InitColorBuffer             print
+     00005093  _Print_SetColor                    print
+     000050D9  _Print_SetColorShade               print
+     00005107  _Print_ValidateChar                print
+     00005153  _Print_ValidatePattern             print
+     00005222  _Print_SetBitmapFont               print
+     0000522C  _DrawChar_8B                       print
+     00005354  _DrawChar_4B                       print
+     0000544C  _DrawChar_2B                       print
+     00005522  _DrawChar_Trans                    print
+     0000562F  _Print_SetVRAMFont                 print
+     000057A8  _DrawChar_VRAM256                  print
+     0000586E  _DrawChar_VRAM512                  print
+     00005934  _Print_Clear                       print
+     00005970  _Print_Backspace                   print
+     00005A1A  _Print_DrawChar                    print
+     00005A5A  _Print_DrawCharX                   print
+     00005A6C  _Print_DrawText                    print
+     00005AFC  _Print_DrawBin8                    print
+     00005B1F  _Print_DrawHex8                    print
+     00005B45  _Print_DrawHex16                   print
+     00005B50  _Print_DrawInt                     print
+     00005BDC  _Print_DrawFormat                  print
+     00005F33  _Tile_LoadBankEx                   tile
+     00005F9B  _Tile_DrawMapChunk                 tile
+     00006083  _Tile_DrawScreen                   tile
+     00006155  _VDP_SetModeFlag                   vdp
+     0000617E  _VDP_SetModeText1                  vdp
+     00006195  _VDP_SetModeMultiColor             vdp
+     000061BE  _VDP_SetModeGraphic1               vdp
+     000061EF  _VDP_SetModeGraphic2               vdp
+     00006221  _VDP_ClearVRAM                     vdp
+     0000625C  _VDP_WriteVRAM_16K                 vdp
+     00006293  _VDP_FillVRAM_16K                  vdp
+     000062B8  _VDP_ReadVRAM_16K                  vdp
+     000062EE  _VDP_Peek_16K                      vdp
+     00006303  _VDP_Poke_16K                      vdp
+     0000631B  _VDP_SetModeText2                  vdp
+     0000633B  _VDP_SetModeGraphic3               vdp
+     0000636D  _VDP_SetModeGraphic4               vdp
+     0000638D  _VDP_SetModeGraphic5               vdp
+     000063AD  _VDP_SetModeGraphic6               vdp
+     000063CD  _VDP_SetModeGraphic7               vdp
+     000063ED  _VDP_ReadStatus                    vdp
+     00006401  _VDP_SetAdjustOffset               vdp
+     0000640B  _VDP_SetPalette                    vdp
+     0000641A  _VDP_SetPaletteEntry               vdp
+     00006429  _VDP_WriteVRAM_128K                vdp
+ASxxxx Linker V03.00 + NoICE + sdld,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    000035E1 =       13793. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000646C  _VDP_FillVRAM_128K                 vdp
+     000064A7  _VDP_ReadVRAM_128K                 vdp
+     000064EF  _VDP_Poke_128K                     vdp
+     0000651A  _VDP_Peek_128K                     vdp
+     00006542  _VDP_CommandWait                   vdp
+     0000655B  _VPD_CommandSetupR32               vdp
+     0000658E  _VPD_CommandSetupR36               vdp
+     000065B9  _VPD_CommandWriteLoop              vdp
+     000065E1  _VDP_Initialize                    vdp
+     000065FD  _VDP_SetMode                       vdp
+     00006704  _VDP_GetVersion                    vdp
+     00006753  _VDP_RegWrite                      vdp
+     0000675F  _VDP_RegWriteBak                   vdp
+     00006772  _VDP_RegWriteBakMask               vdp
+     00006791  _VDP_ReadDefaultStatus             vdp
+     00006794  _VDP_SetPage                       vdp
+     000067A2  _VDP_SetLayoutTable                vdp
+     00006805  _VDP_SetColorTable                 vdp
+     0000689E  _VDP_SetPatternTable               vdp
+     000068FE  _VDP_SetSpriteAttributeTable       vdp
+     000069A1  _VDP_SetSpritePatternTable         vdp
+     000069C0  _VDP_LoadSpritePattern             vdp
+     000069F0  _VDP_SetSpriteSM1                  vdp
+     00006A33  _VDP_SetSprite                     vdp
+     00006A6E  _VDP_SetSpriteExMultiColor         vdp
+     00006AD2  _VDP_SetSpriteExUniColor           vdp
+     00006B33  _VDP_SetSpritePosition             vdp
+     00006B67  _VDP_SetSpritePositionX            vdp
+     00006B7F  _VDP_SetSpritePositionY            vdp
+     00006B96  _VDP_SetSpritePattern              vdp
+     00006BAF  _VDP_SetSpriteColorSM1             vdp
+     00006BC9  _VDP_SetSpriteUniColor             vdp
+     00006BE6  _VDP_SetSpriteMultiColor           vdp
+     00006C04  _VDP_SetSpriteData                 vdp
+     00006C20  _VDP_DisableSpritesFrom            vdp
+     00006C31  _VDP_SetBlinkTile                  vdp
+     00006CDA  _VDP_LoadPattern_GM2               vdp
+     00006D50  _VDP_LoadColor_GM2                 vdp
+     00006DC6  _VDP_WriteLayout_GM2               vdp
+     00006E31  _VDP_FillLayout_GM2                vdp
+     00006E87  _ayFX_InitBank                     ayfx_player
+     00006E8B  _ayFX_PlayBank                     ayfx_player
+     00006EBC  _ayFX_Play                         ayfx_player
+     00006EC4  _ayFX_Update                       ayfx_player
+     00006F5E  _ayFX_Mute                         ayfx_player
+     00006F78  _ayFX_Stop                         ayfx_player
+     00006F7E  __moduchar                         
+     00006F85  __moduint                          
+     00006F8A  __divuchar                         
+     00006F8C  __divu8                            
+     00006F8F  __divu16                           
+ASxxxx Linker V03.00 + NoICE + sdld,  page 10.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    000035E1 =       13793. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00006F8F  __divuint                          
+     00006FBE  _Bios_Exit                         bios
+     00006FC6  _Bios_SetHookCallback              bios
+     00006FE5  _Bios_InterSlotRead                bios
+     00006FEB  _Bios_InterSlotWrite               bios
+     00007000  _Bios_InterSlotCall                bios
+     00007012  _Bios_SwitchSlot                   bios
+     0000701D  _Bios_WriteVDP                     bios
+     00007023  _Bios_WriteVRAM                    bios
+     00007032  _Bios_FillVRAM                     bios
+     00007043  _Bios_TransfertVRAMtoRAM           bios
+     00007055  _Bios_TransfertRAMtoVRAM           bios
+     00007067  _Bios_ChangeColor                  bios
+     00007080  _Bios_InitScreen0Ex                bios
+     000070B0  _Bios_InitScreen1Ex                bios
+     000070FB  _Bios_InitScreen2Ex                bios
+     00007146  _Bios_InitScreen3Ex                bios
+     00007191  _Bios_GetPatternTableAddress       bios
+     00007196  _Bios_GetAttributeTableAddress     bios
+     0000719B  _Bios_GraphPrintCharEx             bios
+     000071C2  _Bios_WritePSG                     bios
+     000071C7  _Bios_HasCharacter                 bios
+     000071D2  _Bios_ClearScreen                  bios
+     000071D7  _Bios_SetCursorPosition            bios
+     000071DC  __mulint                           
+     000071DE  __mul16                            
+     000071F3  ___sdcc_call_hl                    
+     0000749B  _Sys_GetPageSlot                   system
+     000074EE  _Sys_SetPageSlot                   system
+     000074EF  _Sys_SetPage0Slot                  system
+     00007535  _Sys_CheckSlot                     system
+     00007599  __modschar                         
+     000075A1  __modsint                          
+     000075A7  __divschar                         
+     000075A9  __div8                             
+     000075AD  __div_signexte                     
+     000075B1  __div16                            
+     000075B1  __divsint                          
+     000075D7  __get_remainder                    
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 11.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HOME                               000075E1    000008B8 =        2232. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000075E1  ___fssub                           _fssub
+     00007609  ___fseq                            _fseq
+     0000769E  ___fslt                            _fslt
+     0000779C  ___fsadd                           _fsadd
+     00007BC5  ___fs2sint                         _fs2sint
+     00007BF9  ___sint2fs                         _sint2fs
+     00007C01  ___fsdiv                           _fsdiv
+     00007CB0  ___uchar2fs                        _uchar2fs
+     00007CB9  ___slong2fs                        _slong2fs
+     00007CD8  ___fs2slong                        _fs2slong
+     00007D0D  ___fs2ulong                        _fs2ulong
+     00007DEE  ___ulong2fs                        _ulong2fs
+ASxxxx Linker V03.00 + NoICE + sdld,  page 12.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZER                        00007E99    00000021 =          33. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+ASxxxx Linker V03.00 + NoICE + sdld,  page 13.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_GSFINAL                            00007EBA    00000000 =           0. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00007EBA  _g_LastAddr                        crt0
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 14.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               0000C000    00000945 =        2373. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C000  _g_HeapStartAddress                crt0
+     0000C002  _g_Bank0Segment                    crt0
+     0000C003  _g_Bank1Segment                    crt0
+     0000C003  _g_CurrentSegment                  crt0
+     0000C004  _g_Sam                             samprexp
+     0000C009  _g_Timer                           samprexp
+     0000C00D  _g_Explorer                        samprexp
+     0000C013  _g_ExitRoom                        samprexp
+     0000C014  _g_ExitDirection                   samprexp
+     0000C015  _g_ExitRoomId                      samprexp
+     0000C016  _g_ExitRoomDirection               samprexp
+     0000C017  _g_Lives                           samprexp
+     0000C018  _g_Keys                            samprexp
+     0000C01C  _g_exitOpen                        samprexp
+     0000C01D  _g_RoomHasKey                      samprexp
+     0000C01E  _g_MummyMovementEnabled            samprexp
+     0000C01F  _g_MenuScrollingTextPosition       samprexp
+     0000C020  _currentMenuScrollChar             samprexp_s5_b1
+     0000C021  _g_Sprites                         samprexp_s6_b1
+     0000C54E  _g_Rooms                           samprexp_s6_b1
+     0000C742  _ChanA                             pt3_player
+     0000C75F  _ChanB                             pt3_player
+     0000C77C  _ChanC                             pt3_player
+     0000C799  _DelyCnt                           pt3_player
+     0000C79A  _CurESld                           pt3_player
+     0000C79C  _CurEDel                           pt3_player
+     0000C79D  _Ns_Base                           pt3_player
+     0000C79E  _AddToNs                           pt3_player
+     0000C79F  _PT3_Regs                          pt3_player
+     0000C7AD  _EnvBase                           pt3_player
+     0000C7AF  _VAR0END                           pt3_player
+     0000C89F  _PT3_State                         pt3_player
+     0000C8A0  _PT3_ModAddr                       pt3_player
+     0000C8A2  _PT3_CrPsPtr                       pt3_player
+     0000C8A4  _PT3_SamPtrs                       pt3_player
+     0000C8A6  _PT3_OrnPtrs                       pt3_player
+     0000C8A8  _PT3_PDSP                          pt3_player
+     0000C8AA  _PT3_CSP                           pt3_player
+     0000C8AC  _PT3_PSP                           pt3_player
+     0000C8AE  _PT3_PrNote                        pt3_player
+     0000C8AF  _PT3_PrSlide                       pt3_player
+     0000C8B1  _PT3_AdInPtA                       pt3_player
+     0000C8B3  _PT3_AdInPtB                       pt3_player
+     0000C8B5  _PT3_AdInPtC                       pt3_player
+     0000C8B7  _PT3_LPosPtr                       pt3_player
+     0000C8B9  _PT3_PatsPtr                       pt3_player
+     0000C8BB  _PT3_Delay                         pt3_player
+     0000C8BC  _PT3_AddToEn                       pt3_player
+     0000C8BD  _PT3_Env_Del                       pt3_player
+     0000C8BE  _PT3_ESldAdd                       pt3_player
+ASxxxx Linker V03.00 + NoICE + sdld,  page 15.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               0000C000    00000945 =        2373. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C8C0  _PT3_NoteTable                     pt3_player
+     0000C8C2  _PT3_SrtCrPsPtr                    pt3_player
+     0000C8C4  _g_PrintData                       print
+     0000C8F8  _g_Tile_BankBase                   tile
+     0000C8FA  _g_VDP_REGSAV                      vdp
+     0000C916  _g_VDP_Data                        vdp
+     0000C918  _g_VDP_Command                     vdp
+     0000C927  _g_VDP_Sprite                      vdp
+     0000C92B  _g_ScreenLayoutLow                 vdp
+     0000C92D  _g_ScreenColorLow                  vdp
+     0000C92F  _g_ScreenPatternLow                vdp
+     0000C931  _g_SpriteAttributeLow              vdp
+     0000C933  _g_SpritePatternLow                vdp
+     0000C935  _g_SpriteColorLow                  vdp
+     0000C937  _g_ScreenLayoutHigh                vdp
+     0000C938  _g_ScreenColorHigh                 vdp
+     0000C939  _g_ScreenPatternHigh               vdp
+     0000C93A  _g_SpriteAttributeHigh             vdp
+     0000C93B  _g_SpritePatternHigh               vdp
+     0000C93C  _g_SpriteColorHigh                 vdp
+     0000C93D  _ayFX_Bank                         ayfx_player
+     0000C93F  _ayFX_Pointer                      ayfx_player
+     0000C941  _ayFX_Tone                         ayfx_player
+     0000C943  _ayFX_Noise                        ayfx_player
+     0000C944  _ayFX_Volume                       ayfx_player
+ASxxxx Linker V03.00 + NoICE + sdld,  page 16.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZED                        0000C945    00000021 =          33. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     0000C945  _g_VBlank                          samprexp
+     0000C946  _g_6thFrameCount                   samprexp
+     0000C947  _g_CurrentRoomId                   samprexp
+     0000C948  _g_RoomsCount                      samprexp
+     0000C949  _g_CurrentRoomIndex                samprexp
+     0000C94B  _g_FireTileState                   samprexp
+     0000C94C  _g_HelpCounter                     samprexp
+     0000C94D  _g_LiveTime                        samprexp
+     0000C94E  _g_LiveTimeLevel                   samprexp
+     0000C94F  _PT3_Finish                        pt3_player
+     0000C951  _g_RandomSeed8                     math
+     0000C953  _g_RandomSeed16                    math
+     0000C955  _g_PrintInvalid                    print
+     0000C95D  _g_Tile_CurBank                    tile
+     0000C95E  _g_Tile_BankPage                   tile
+     0000C95F  _g_Tile_DrawPage                   tile
+     0000C960  _g_VDPInitilized                   vdp
+     0000C961  _ayFX_Mode                         ayfx_player
+     0000C962  _ayFX_Priority                     ayfx_player
+     0000C963  _ayFX_Channel                      ayfx_player
+     0000C964  _ayFX_Finish                       ayfx_player
+ASxxxx Linker V03.00 + NoICE + sdld,  page 17.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG2                               00028000    00003500 =       13568. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00028000  _g_GameOverImage1                  samprexp_s2_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 18.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG3                               00038000    00002C08 =       11272. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00038000  _g_DeathImage2                     samprexp_s3_b1
+     00039E00  _g_samSpritesColorsTop             samprexp_s3_b1
+     00039E04  _g_samSpritesColorsBottom          samprexp_s3_b1
+     00039E08  _g_SamPrSprites                    samprexp_s3_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 19.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG5                               00058000    000036DE =       14046. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00058000  _LoadFonts                         samprexp_s5_b1
+     00058006  _g_MenuText                        samprexp_s5_b1
+     00058027  _g_MenuScrollText                  samprexp_s5_b1
+     000580BC  _g_Fonts                           samprexp_s5_b1
+     0005838B  _g_LiveTile                        samprexp_s5_b1
+     0005858B  _g_GameOverImage                   samprexp_s5_b1
+     0005AC9B  _LevelSelection                    samprexp_s5_b1
+     0005ADA6  _PrintCurrentRoom                  samprexp_s5_b1
+     0005AE19  _ShowLives                         samprexp_s5_b1
+     0005AEC1  _UpdateTimeBar                     samprexp_s5_b1
+     0005AFC7  _UpdateMenuScrollingText           samprexp_s5_b1
+     0005B1EC  _ShowExitStatus                    samprexp_s5_b1
+     0005B259  _SwordsManagement                  samprexp_s5_b1
+     0005B37D  _ShowWinImage                      samprexp_s5_b1
+     0005B3AB  _PrintHelpInfo                     samprexp_s5_b1
+     0005B485  _InitMenuCharacters                samprexp_s5_b1
+     0005B4EF  _FireMovementManagement            samprexp_s5_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 20.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG6                               00068000    00003B06 =       15110. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00068000  _LoadSoftwareSprites               samprexp_s6_b1
+     000680BC  _g_Maps                            samprexp_s6_b1
+     00068A1C  _g_EastWestDoorsTiles              samprexp_s6_b1
+     00068A24  _g_NorthSouthDoorsTiles            samprexp_s6_b1
+     00068A2C  _g_SwordsTiles                     samprexp_s6_b1
+     0006912C  _g_SoftwareSprites                 samprexp_s6_b1
+     00069B2C  _InitVDP                           samprexp_s6_b1
+     00069B6B  _SamMoveUp                         samprexp_s6_b1
+     00069BFD  _SamMoveDown                       samprexp_s6_b1
+     00069CA5  _SamMoveLeft                       samprexp_s6_b1
+     00069D4D  _SamMoveRight                      samprexp_s6_b1
+     00069DF5  _CheckSamSpriteKeyCollision        samprexp_s6_b1
+     00069EDC  _TimerReset                        samprexp_s6_b1
+     00069EF1  _MenuArrowsManagement              samprexp_s6_b1
+     00069F7D  _GetCeil                           samprexp_s6_b1
+     00069FE1  _GetFabs                           samprexp_s6_b1
+     00069FFD  _GetSqrt                           samprexp_s6_b1
+     0006A0C1  _InitMaze                          samprexp_s6_b1
+     0006A3FE  _GetCurrenRoomArrayIndex           samprexp_s6_b1
+     0006A425  _DisplayGameScreen                 samprexp_s6_b1
+     0006ACE1  _ShowBottomKeys                    samprexp_s6_b1
+     0006AE8C  _SetRoomKeys                       samprexp_s6_b1
+     0006AF2F  _GetNextRandomDirection            samprexp_s6_b1
+     0006AF8B  _MummyMovementManagement           samprexp_s6_b1
+     0006B1AC  _CheckSpritesCollision             samprexp_s6_b1
+     0006B230  _SamPrMovementManagement           samprexp_s6_b1
+     0006B297  _BackupVdpZone                     samprexp_s6_b1
+     0006B306  _GetHideTileXPos                   samprexp_s6_b1
+     0006B315  _PutSoftwareSprite                 samprexp_s6_b1
+     0006B3A5  _RestoreVdpZone                    samprexp_s6_b1
+     0006B418  _GetControllerDirection            samprexp_s6_b1
+     0006B42D  _RoomChange                        samprexp_s6_b1
+     0006B6D8  _MenuLoop                          samprexp_s6_b1
+     0006B8AB  _GameLoop                          samprexp_s6_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 21.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG7                               00078000    00003500 =       13568. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00078000  _g_GameOverImage2                  samprexp_s7_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 22.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG8                               00088000    00003226 =       12838. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00088000  _LoadTiles                         samprexp_s8_b1
+     00088021  _PT3_NT2                           samprexp_s8_b1
+     000880E1  _g_GameOverMusic                   samprexp_s8_b1
+     0008824D  _g_WinMusic                        samprexp_s8_b1
+     00088ACB  _g_GameMusic                       samprexp_s8_b1
+     00088CF0  _g_MenuMusic                       samprexp_s8_b1
+     000894A8  _g_Tiles                           samprexp_s8_b1
+     0008ACA8  _g_KeySound                        samprexp_s8_b1
+     0008B09C  _g_DeathSound                      samprexp_s8_b1
+     0008B1A4  _StopPT3Music                      samprexp_s8_b1
+     0008B1B2  _PlayPT3Music                      samprexp_s8_b1
+     0008B1F0  _PlayBankSFX                       samprexp_s8_b1
+     0008B1F4  _ChannelSFX                        samprexp_s8_b1
+     0008B202  _InizializeAYFX                    samprexp_s8_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 23.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG9                               00098000    00003200 =       12800. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     00098000  _g_MenuImage1                      samprexp_s9_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 24.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG10                              000A8000    00003200 =       12800. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000A8000  _g_MenuImage2                      samprexp_s10_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 25.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG11                              000B8000    00003200 =       12800. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000B8000  _g_ExitImage1                      samprexp_s11_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 26.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG12                              000C8000    00003200 =       12800. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000C8000  _g_ExitImage2                      samprexp_s12_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 27.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG13                              000D8000    00003CA0 =       15520. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000D8000  _PlayScream                        samprexp_s13_b1
+     000D8006  _g_pScreamPcm                      samprexp_s13_b1
+     000DBBF3  _PCM_Reset                         samprexp_s13_b1
+     000DBC21  _PCM_Play_8K                       samprexp_s13_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 28.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_SEG14                              000E8000    00003200 =       12800. bytes (REL,CON)
+
+      Value  Global                              Global Defined In Module
+      -----  --------------------------------   ------------------------
+     000E8000  _g_DeathImage1                     samprexp_s14_b1
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 29.
+
+Files Linked                              [ module(s) ]
+
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/crt0_rom_mapper.rel
+                                          [ crt0 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp.rel
+                                          [ samprexp ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s2_b1.rel
+                                          [ samprexp_s2_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s3_b1.rel
+                                          [ samprexp_s3_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s4_b1.rel
+                                          [ samprexp_s4_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s5_b1.rel
+                                          [ samprexp_s5_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s6_b1.rel
+                                          [ samprexp_s6_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s7_b1.rel
+                                          [ samprexp_s7_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s8_b1.rel
+                                          [ samprexp_s8_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s9_b1.rel
+                                          [ samprexp_s9_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s10_b1.rel
+                                          [ samprexp_s10_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s11_b1.rel
+                                          [ samprexp_s11_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s12_b1.rel
+                                          [ samprexp_s12_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s13_b1.rel
+                                          [ samprexp_s13_b1 ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s14_b1.rel
+                                          [ samprexp_s14_b1 ]
+
+
+Libraries Linked                          [ object file ]
+
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ pt3_player.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fssub.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ math.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ print.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ tile.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ vdp.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ ayfx_player.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fseq.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ modunsigned.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ divunsigned.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ bios.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fslt.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ mul.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fsadd.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fs2sint.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _sint2fs.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ __sdcc_call_hl.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fsdiv.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _uchar2fs.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+                                          [ system.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ modsigned.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ divsigned.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _slong2fs.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fs2slong.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _fs2ulong.rel ]
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _ulong2fs.rel ]
+
+ASxxxx Linker V03.00 + NoICE + sdld,  page 30.
+
+User Base Address Definitions
+
+_CODE = 0x4000
+_DATA = 0xc000
+_SEG2=0x00028000
+_SEG3=0x00038000
+_SEG4=0x00048000
+_SEG5=0x00058000
+_SEG6=0x00068000
+_SEG7=0x00078000
+_SEG8=0x00088000
+_SEG9=0x00098000
+_SEG10=0x000A8000
+_SEG11=0x000B8000
+_SEG12=0x000C8000
+_SEG13=0x000D8000
+_SEG14=0x000E8000
+
+

@@ -1,0 +1,1050 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 4.2.0 #13081 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module pt3_player
+                                      6 	.optsdcc -mz80
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _PT3_Finish
+                                     12 	.globl _PT3_SrtCrPsPtr
+                                     13 	.globl _PT3_NoteTable
+                                     14 	.globl _PT3_ESldAdd
+                                     15 	.globl _PT3_Env_Del
+                                     16 	.globl _PT3_AddToEn
+                                     17 	.globl _PT3_Delay
+                                     18 	.globl _PT3_PatsPtr
+                                     19 	.globl _PT3_LPosPtr
+                                     20 	.globl _PT3_AdInPtC
+                                     21 	.globl _PT3_AdInPtB
+                                     22 	.globl _PT3_AdInPtA
+                                     23 	.globl _PT3_PrSlide
+                                     24 	.globl _PT3_PrNote
+                                     25 	.globl _PT3_PSP
+                                     26 	.globl _PT3_CSP
+                                     27 	.globl _PT3_PDSP
+                                     28 	.globl _PT3_OrnPtrs
+                                     29 	.globl _PT3_SamPtrs
+                                     30 	.globl _PT3_CrPsPtr
+                                     31 	.globl _PT3_ModAddr
+                                     32 	.globl _PT3_State
+                                     33 	.globl _VAR0END
+                                     34 	.globl _EnvBase
+                                     35 	.globl _PT3_Regs
+                                     36 	.globl _AddToNs
+                                     37 	.globl _Ns_Base
+                                     38 	.globl _CurEDel
+                                     39 	.globl _CurESld
+                                     40 	.globl _DelyCnt
+                                     41 	.globl _ChanC
+                                     42 	.globl _ChanB
+                                     43 	.globl _ChanA
+                                     44 	.globl _EmptyCB
+                                     45 	.globl _PT3_Init
+                                     46 	.globl _PT3_InitSong
+                                     47 	.globl _PT3_Pause
+                                     48 	.globl _PT3_Resume
+                                     49 	.globl _PT3_SetLoop
+                                     50 	.globl _PT3_Silence
+                                     51 	.globl _PT3_UpdatePSG
+                                     52 	.globl _PT3_Decode
+                                     53 ;--------------------------------------------------------
+                                     54 ; special function registers
+                                     55 ;--------------------------------------------------------
+                         000000A8    56 _g_PortPrimarySlot	=	0x00a8
+                         000000A9    57 _g_PortReadKeyboard	=	0x00a9
+                         000000AA    58 _g_PortAccessKeyboard	=	0x00aa
+                         000000AB    59 _g_PortControl	=	0x00ab
+                         00000098    60 _g_VDP_DataPort	=	0x0098
+                         00000099    61 _g_VDP_RegPort	=	0x0099
+                         00000099    62 _g_VDP_AddrPort	=	0x0099
+                         00000099    63 _g_VDP_StatPort	=	0x0099
+                         0000009A    64 _g_VDP_PalPort	=	0x009a
+                         0000009B    65 _g_VDP_IRegPort	=	0x009b
+                         000000A0    66 _g_PSG_RegPort	=	0x00a0
+                         000000A1    67 _g_PSG_DataPort	=	0x00a1
+                         000000A2    68 _g_PSG_StatPort	=	0x00a2
+                         00000010    69 _g_PSG_Ext_RegPort	=	0x0010
+                         00000011    70 _g_PSG_Ext_DataPort	=	0x0011
+                         00000012    71 _g_PSG_Ext_StatPort	=	0x0012
+                         0000007C    72 _g_MSXMusic_IndexPort	=	0x007c
+                         0000007D    73 _g_MSXMusic_DataPort	=	0x007d
+                         000000C0    74 _g_MSXAudio_IndexPort	=	0x00c0
+                         000000C1    75 _g_MSXAudio_DataPort	=	0x00c1
+                         000000C2    76 _g_MSXAudio_IndexPort2	=	0x00c2
+                         000000C3    77 _g_MSXAudio_DataPort2	=	0x00c3
+                         000000B4    78 _g_RTC_AddrPort	=	0x00b4
+                         000000B5    79 _g_RTC_DataPort	=	0x00b5
+                                     80 ;--------------------------------------------------------
+                                     81 ; ram data
+                                     82 ;--------------------------------------------------------
+                                     83 	.area _DATA
+    00000000                         84 _ChanA::
+    00000000                         85 	.ds 29
+    0000001D                         86 _ChanB::
+    0000001D                         87 	.ds 29
+    0000003A                         88 _ChanC::
+    0000003A                         89 	.ds 29
+    00000057                         90 _DelyCnt::
+    00000057                         91 	.ds 1
+    00000058                         92 _CurESld::
+    00000058                         93 	.ds 2
+    0000005A                         94 _CurEDel::
+    0000005A                         95 	.ds 1
+    0000005B                         96 _Ns_Base::
+    0000005B                         97 	.ds 1
+    0000005C                         98 _AddToNs::
+    0000005C                         99 	.ds 1
+    0000005D                        100 _PT3_Regs::
+    0000005D                        101 	.ds 14
+    0000006B                        102 _EnvBase::
+    0000006B                        103 	.ds 2
+    0000006D                        104 _VAR0END::
+    0000006D                        105 	.ds 240
+    0000015D                        106 _PT3_State::
+    0000015D                        107 	.ds 1
+    0000015E                        108 _PT3_ModAddr::
+    0000015E                        109 	.ds 2
+    00000160                        110 _PT3_CrPsPtr::
+    00000160                        111 	.ds 2
+    00000162                        112 _PT3_SamPtrs::
+    00000162                        113 	.ds 2
+    00000164                        114 _PT3_OrnPtrs::
+    00000164                        115 	.ds 2
+    00000166                        116 _PT3_PDSP::
+    00000166                        117 	.ds 2
+    00000168                        118 _PT3_CSP::
+    00000168                        119 	.ds 2
+    0000016A                        120 _PT3_PSP::
+    0000016A                        121 	.ds 2
+    0000016C                        122 _PT3_PrNote::
+    0000016C                        123 	.ds 1
+    0000016D                        124 _PT3_PrSlide::
+    0000016D                        125 	.ds 2
+    0000016F                        126 _PT3_AdInPtA::
+    0000016F                        127 	.ds 2
+    00000171                        128 _PT3_AdInPtB::
+    00000171                        129 	.ds 2
+    00000173                        130 _PT3_AdInPtC::
+    00000173                        131 	.ds 2
+    00000175                        132 _PT3_LPosPtr::
+    00000175                        133 	.ds 2
+    00000177                        134 _PT3_PatsPtr::
+    00000177                        135 	.ds 2
+    00000179                        136 _PT3_Delay::
+    00000179                        137 	.ds 1
+    0000017A                        138 _PT3_AddToEn::
+    0000017A                        139 	.ds 1
+    0000017B                        140 _PT3_Env_Del::
+    0000017B                        141 	.ds 1
+    0000017C                        142 _PT3_ESldAdd::
+    0000017C                        143 	.ds 2
+    0000017E                        144 _PT3_NoteTable::
+    0000017E                        145 	.ds 2
+    00000180                        146 _PT3_SrtCrPsPtr::
+    00000180                        147 	.ds 2
+                                    148 ;--------------------------------------------------------
+                                    149 ; ram data
+                                    150 ;--------------------------------------------------------
+                                    151 	.area _INITIALIZED
+    00000000                        152 _PT3_Finish::
+    00000000                        153 	.ds 2
+                                    154 ;--------------------------------------------------------
+                                    155 ; absolute external ram data
+                                    156 ;--------------------------------------------------------
+                                    157 	.area _DABS (ABS)
+                                    158 ;--------------------------------------------------------
+                                    159 ; global & static initialisations
+                                    160 ;--------------------------------------------------------
+                                    161 	.area _HOME
+                                    162 	.area _GSINIT
+                                    163 	.area _GSFINAL
+                                    164 	.area _GSINIT
+                                    165 ;--------------------------------------------------------
+                                    166 ; Home
+                                    167 ;--------------------------------------------------------
+                                    168 	.area _HOME
+                                    169 	.area _HOME
+                                    170 ;--------------------------------------------------------
+                                    171 ; code
+                                    172 ;--------------------------------------------------------
+                                    173 	.area _CODE
+                                    174 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:117: void EmptyCB() {}
+                                    175 ;	---------------------------------
+                                    176 ; Function EmptyCB
+                                    177 ; ---------------------------------
+    00000000                        178 _EmptyCB::
+    00000000 C9               [10]  179 	ret
+                                    180 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:134: void PT3_Init()
+                                    181 ;	---------------------------------
+                                    182 ; Function PT3_Init
+                                    183 ; ---------------------------------
+    00000001                        184 _PT3_Init::
+                                    185 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:178: __endasm;
+    00000001 21 11 00         [10]  186 	ld	HL, #0x11
+    00000004 54               [ 4]  187 	ld	D, H
+    00000005 5C               [ 4]  188 	ld	E, H
+    00000006 FD 21r6Dr00      [14]  189 	ld	IY, #_VAR0END ;_VT_ + 16
+    0000000A 06 0F            [ 7]  190 	ld	B, #15
+    0000000C                        191 	INITV1:
+    0000000C E5               [11]  192 	push	HL
+    0000000D 19               [11]  193 	add	HL, DE
+    0000000E EB               [ 4]  194 	ex	DE, HL
+    0000000F ED 62            [15]  195 	sbc	HL, HL
+    00000011 48               [ 4]  196 	ld	C, B
+    00000012 06 10            [ 7]  197 	ld	B, #16
+    00000014                        198 	INITV2:
+    00000014 7D               [ 4]  199 	ld	A, L
+    00000015 17               [ 4]  200 	rla
+    00000016 7C               [ 4]  201 	ld	A, H
+    00000017 CE 00            [ 7]  202 	adc	A, #0
+    00000019 FD 77 00         [19]  203 	ld	(IY), A
+    0000001C FD 23            [10]  204 	inc	IY
+    0000001E 19               [11]  205 	add	HL, DE
+    0000001F 10 F3            [13]  206 	djnz	INITV2
+    00000021 E1               [10]  207 	pop	HL
+    00000022 7B               [ 4]  208 	ld	A, E
+    00000023 FE 77            [ 7]  209 	cp	#0x77
+    00000025 20 01            [12]  210 	jr	NZ, INITV3
+    00000027 1C               [ 4]  211 	inc	E
+    00000028                        212 	INITV3:
+    00000028 41               [ 4]  213 	ld	B, C
+    00000029 10 E1            [13]  214 	djnz	INITV1
+    0000002B                        215 	InitClearRegs:
+    0000002B AF               [ 4]  216 	xor	A
+    0000002C 32r5Dr01         [13]  217 	ld	(#_PT3_State), A
+    0000002F 21r5Dr00         [10]  218 	ld	HL, #_PT3_Regs
+    00000032 11r5Er00         [10]  219 	ld	DE, #_PT3_Regs + 1
+    00000035 01 0D 00         [10]  220 	ld	BC, #13
+    00000038 77               [ 7]  221 	ld	(HL), A
+    00000039 ED B0            [21]  222 	ldir
+                                    223 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:179: }
+    0000003B C9               [10]  224 	ret
+                                    225 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:185: void PT3_InitSong(const void* songAddr)
+                                    226 ;	---------------------------------
+                                    227 ; Function PT3_InitSong
+                                    228 ; ---------------------------------
+    0000003C                        229 _PT3_InitSong::
+                                    230 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:268: __endasm;
+    0000003C 11 9C FF         [10]  231 	ld	DE, #-100
+    0000003F 19               [11]  232 	add	HL, DE
+    00000040 22r5Er01         [16]  233 	ld	(#_PT3_ModAddr), HL
+    00000043 EB               [ 4]  234 	ex	DE, HL
+    00000044 21 64 00         [10]  235 	ld	HL, #100
+    00000047 19               [11]  236 	add	HL, DE
+    00000048 7E               [ 7]  237 	ld	A, (HL)
+    00000049 32r79r01         [13]  238 	ld	(#_PT3_Delay), A
+    0000004C 21 69 00         [10]  239 	ld	HL, #105
+    0000004F 19               [11]  240 	add	HL, DE
+    00000050 22r62r01         [16]  241 	ld	(#_PT3_SamPtrs), HL
+    00000053 21 A9 00         [10]  242 	ld	HL, #169
+    00000056 19               [11]  243 	add	HL, DE
+    00000057 22r64r01         [16]  244 	ld	(#_PT3_OrnPtrs), HL
+    0000005A 21 C8 00         [10]  245 	ld	HL, #200
+    0000005D 19               [11]  246 	add	HL, DE
+    0000005E 22r60r01         [16]  247 	ld	(#_PT3_CrPsPtr), HL
+    00000061 22r80r01         [16]  248 	ld	(#_PT3_SrtCrPsPtr), HL
+    00000064 FD 2Ar5Er01      [20]  249 	ld	IY, (#_PT3_ModAddr)
+    00000068 06 00            [ 7]  250 	ld	B, #0
+    0000006A FD 4E 66         [19]  251 	ld	C, 102(IY)
+    0000006D 21 C9 00         [10]  252 	ld	HL, #201
+    00000070 19               [11]  253 	add	HL, DE
+    00000071 09               [11]  254 	add	HL, BC
+    00000072 22r75r01         [16]  255 	ld	(#_PT3_LPosPtr), HL
+    00000075 FD 46 68         [19]  256 	ld	B, 104(IY)
+    00000078 FD 4E 67         [19]  257 	ld	C, 103(IY)
+    0000007B EB               [ 4]  258 	ex	DE, HL
+    0000007C 09               [11]  259 	add	HL, BC
+    0000007D 22r77r01         [16]  260 	ld	(#_PT3_PatsPtr), HL
+    00000080 AF               [ 4]  261 	xor	A
+    00000081 21r00r00         [10]  262 	ld	HL, #_ChanA ; VARS
+    00000084 77               [ 7]  263 	ld	(HL), A
+    00000085 11r01r00         [10]  264 	ld	DE, #_ChanA + 1 ; VARS+1
+    00000088 01 6C 00         [10]  265 	ld	BC, #_VAR0END - _ChanA -1 ;_PT3_Regs - _ChanA -1
+    0000008B ED B0            [21]  266 	ldir
+    0000008D 3C               [ 4]  267 	inc	A
+    0000008E 32r57r00         [13]  268 	ld	(#_DelyCnt), A
+    00000091 21 01 F0         [10]  269 	ld	HL, #0xF001 ; H - 28, L - 27
+    00000094 22r1Br00         [16]  270 	ld	(#_ChanA + 27), HL
+    00000097 22r38r00         [16]  271 	ld	(#_ChanB + 27), HL
+    0000009A 22r55r00         [16]  272 	ld	(#_ChanC + 27), HL
+    0000009D 21r93r05         [10]  273 	ld	HL, #EMPTYSAMORN
+    000000A0 22r6Fr01         [16]  274 	ld	(#_PT3_AdInPtA), HL ; ptr to zero ; # chg
+    000000A3 22r0Dr00         [16]  275 	ld	(#_ChanA + 13), HL ;ornament 0 is "0,1,0"
+    000000A6 22r2Ar00         [16]  276 	ld	(#_ChanB + 13), HL ;in all versions from
+    000000A9 22r47r00         [16]  277 	ld	(#_ChanC + 13), HL ;3.xx to 3.6x and VTII
+    000000AC 22r0Fr00         [16]  278 	ld	(#_ChanA + 15), HL ;S1 There is no default
+    000000AF 22r2Cr00         [16]  279 	ld	(#_ChanB + 15), HL ;S2 sample in PT3, so, you
+    000000B2 22r49r00         [16]  280 	ld	(#_ChanC + 15), HL ;S3 can comment S1,2,3; see
+                                    281 ;	also EMPTYSAMORN comment
+    000000B5 C3rC1r00         [10]  282 	jp	_PT3_Resume
+                                    283 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:269: }
+    000000B8 C9               [10]  284 	ret
+                                    285 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:273: void PT3_Pause() __naked
+                                    286 ;	---------------------------------
+                                    287 ; Function PT3_Pause
+                                    288 ; ---------------------------------
+    000000B9                        289 _PT3_Pause::
+                                    290 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:280: __endasm;
+    000000B9 21r5Dr01         [10]  291 	ld	HL, #_PT3_State
+    000000BC CB 86            [15]  292 	res	0, (HL)
+    000000BE C3rD3r00         [10]  293 	jp	_PT3_Silence
+                                    294 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:281: }
+                                    295 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:285: void PT3_Resume()
+                                    296 ;	---------------------------------
+                                    297 ; Function PT3_Resume
+                                    298 ; ---------------------------------
+    000000C1                        299 _PT3_Resume::
+                                    300 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:290: __endasm;
+    000000C1 21r5Dr01         [10]  301 	ld	HL, #_PT3_State
+    000000C4 CB C6            [15]  302 	set	0, (HL)
+                                    303 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:291: }
+    000000C6 C9               [10]  304 	ret
+                                    305 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:296: void PT3_SetLoop(u8 loop)
+                                    306 ;	---------------------------------
+                                    307 ; Function PT3_SetLoop
+                                    308 ; ---------------------------------
+    000000C7                        309 _PT3_SetLoop::
+                                    310 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:310: __endasm;
+    000000C7 21r5Dr01         [10]  311 	ld	HL, #_PT3_State
+    000000CA B7               [ 4]  312 	or	A
+    000000CB 20 03            [12]  313 	jr	NZ, LoopON
+    000000CD CB A6            [15]  314 	res	4, (HL)
+    000000CF C9               [10]  315 	ret
+    000000D0                        316 	LoopON:
+    000000D0 CB E6            [15]  317 	set	4, (HL)
+                                    318 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:311: }
+    000000D2 C9               [10]  319 	ret
+                                    320 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:315: void PT3_Silence() __naked
+                                    321 ;	---------------------------------
+                                    322 ; Function PT3_Silence
+                                    323 ; ---------------------------------
+    000000D3                        324 _PT3_Silence::
+                                    325 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:324: __endasm;
+    000000D3 AF               [ 4]  326 	xor	A
+    000000D4 32r65r00         [13]  327 	ld	(#_PT3_Regs + 8), A
+    000000D7 32r66r00         [13]  328 	ld	(#_PT3_Regs + 9), A
+    000000DA 32r67r00         [13]  329 	ld	(#_PT3_Regs + 10), A
+    000000DD C3rE0r00         [10]  330 	jp	_PT3_UpdatePSG ;ROUT_A0
+                                    331 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:325: }
+                                    332 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:330: void PT3_UpdatePSG()
+                                    333 ;	---------------------------------
+                                    334 ; Function PT3_UpdatePSG
+                                    335 ; ---------------------------------
+    000000E0                        336 _PT3_UpdatePSG::
+                                    337 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:387: __endasm;
+    000000E0 21r5Dr01         [10]  338 	ld	HL, #_PT3_State
+    000000E3 AF               [ 4]  339 	xor	A
+    000000E4                        340 	UpdatePSGMuteA:
+    000000E4 CB 4E            [12]  341 	bit	1, (HL)
+    000000E6 CArECr00         [10]  342 	jp	z, UpdatePSGMuteB
+    000000E9 32r65r00         [13]  343 	ld	(#_PT3_Regs + 8), A
+    000000EC                        344 	UpdatePSGMuteB:
+    000000EC CB 56            [12]  345 	bit	2, (HL)
+    000000EE CArF4r00         [10]  346 	jp	z, UpdatePSGMuteC
+    000000F1 32r66r00         [13]  347 	ld	(#_PT3_Regs + 9), A
+    000000F4                        348 	UpdatePSGMuteC:
+    000000F4 CB 5E            [12]  349 	bit	3, (HL)
+    000000F6 CArFCr00         [10]  350 	jp	z, UpdatePSGMuteEnd
+    000000F9 32r67r00         [13]  351 	ld	(#_PT3_Regs + 10), A
+    000000FC                        352 	UpdatePSGMuteEnd:
+    000000FC 3Ar64r00         [13]  353 	ld	A, (#_PT3_Regs + 7)
+    000000FF E6 3F            [ 7]  354 	and	#0b00111111
+    00000101 47               [ 4]  355 	ld	B, A
+    00000102 3E 07            [ 7]  356 	ld	A, #7
+    00000104 D3 A0            [11]  357 	out	(#0xA0), A
+    00000106 DB A2            [11]  358 	in	A, (#0xA2)
+    00000108 E6 C0            [ 7]  359 	and	#0b11000000
+    0000010A B0               [ 4]  360 	or	B
+    0000010B 32r64r00         [13]  361 	ld	(#_PT3_Regs + 7), A
+    0000010E 21r5Dr00         [10]  362 	ld	HL, #_PT3_Regs
+    00000111 0E A1            [ 7]  363 	ld	C, #0xA1
+    00000113 AF               [ 4]  364 	xor	A
+                                    365 	.rept	13
+                                    366 	out	(0xA0), A
+                                    367 	outi
+                                    368 	inc	A
+                                    369 	.endm
+    00000114 D3 A0            [11]    1 	out	(0xA0), A
+    00000116 ED A3            [16]    2 	outi
+    00000118 3C               [ 4]    3 	inc	A
+    00000119 D3 A0            [11]    1 	out	(0xA0), A
+    0000011B ED A3            [16]    2 	outi
+    0000011D 3C               [ 4]    3 	inc	A
+    0000011E D3 A0            [11]    1 	out	(0xA0), A
+    00000120 ED A3            [16]    2 	outi
+    00000122 3C               [ 4]    3 	inc	A
+    00000123 D3 A0            [11]    1 	out	(0xA0), A
+    00000125 ED A3            [16]    2 	outi
+    00000127 3C               [ 4]    3 	inc	A
+    00000128 D3 A0            [11]    1 	out	(0xA0), A
+    0000012A ED A3            [16]    2 	outi
+    0000012C 3C               [ 4]    3 	inc	A
+    0000012D D3 A0            [11]    1 	out	(0xA0), A
+    0000012F ED A3            [16]    2 	outi
+    00000131 3C               [ 4]    3 	inc	A
+    00000132 D3 A0            [11]    1 	out	(0xA0), A
+    00000134 ED A3            [16]    2 	outi
+    00000136 3C               [ 4]    3 	inc	A
+    00000137 D3 A0            [11]    1 	out	(0xA0), A
+    00000139 ED A3            [16]    2 	outi
+    0000013B 3C               [ 4]    3 	inc	A
+    0000013C D3 A0            [11]    1 	out	(0xA0), A
+    0000013E ED A3            [16]    2 	outi
+    00000140 3C               [ 4]    3 	inc	A
+    00000141 D3 A0            [11]    1 	out	(0xA0), A
+    00000143 ED A3            [16]    2 	outi
+    00000145 3C               [ 4]    3 	inc	A
+    00000146 D3 A0            [11]    1 	out	(0xA0), A
+    00000148 ED A3            [16]    2 	outi
+    0000014A 3C               [ 4]    3 	inc	A
+    0000014B D3 A0            [11]    1 	out	(0xA0), A
+    0000014D ED A3            [16]    2 	outi
+    0000014F 3C               [ 4]    3 	inc	A
+    00000150 D3 A0            [11]    1 	out	(0xA0), A
+    00000152 ED A3            [16]    2 	outi
+    00000154 3C               [ 4]    3 	inc	A
+    00000155 D3 A0            [11]  370 	out	(0xA0), A
+    00000157 7E               [ 7]  371 	ld	A, (HL)
+    00000158 A7               [ 4]  372 	and	A
+    00000159 F8               [11]  373 	ret	M
+    0000015A D3 A1            [11]  374 	out	(0xA1), A
+                                    375 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:388: }
+    0000015C C9               [10]  376 	ret
+                                    377 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:392: void PT3_Decode() __naked
+                                    378 ;	---------------------------------
+                                    379 ; Function PT3_Decode
+                                    380 ; ---------------------------------
+    0000015D                        381 _PT3_Decode::
+                                    382 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:1093: __endasm;
+    0000015D F3               [ 4]  383 	di
+    0000015E CDr63r01         [17]  384 	call	decode_start
+    00000161 FB               [ 4]  385 	ei
+    00000162 C9               [10]  386 	ret
+    00000163                        387 	 decode_start:
+    00000163 21r5Dr01         [10]  388 	ld	HL, #_PT3_State
+    00000166 CB 46            [12]  389 	bit	0, (HL)
+    00000168 C8               [11]  390 	ret	Z
+    00000169 AF               [ 4]  391 	xor	A
+    0000016A 32r7Ar01         [13]  392 	ld	(#_PT3_AddToEn), A
+    0000016D 32r64r00         [13]  393 	ld	(#_PT3_Regs + 7), A
+    00000170 3D               [ 4]  394 	dec	A
+    00000171 32r6Ar00         [13]  395 	ld	(#_PT3_Regs + 13), A
+    00000174 21r57r00         [10]  396 	LD	HL,#_DelyCnt
+    00000177 35               [11]  397 	DEC	(HL)
+    00000178 C2rFFr01         [10]  398 	JP	NZ,PL2
+    0000017B 21r1Br00         [10]  399 	LD	HL,#_ChanA + 27
+    0000017E 35               [11]  400 	DEC	(HL)
+    0000017F 20 4E            [12]  401 	JR	NZ,PL1B
+    00000181 ED 4Br6Fr01      [20]  402 	ld	BC,(#_PT3_AdInPtA)
+    00000185 0A               [ 7]  403 	LD	A,(BC)
+    00000186 A7               [ 4]  404 	AND	A
+    00000187 20 3B            [12]  405 	JR	NZ,PL1A
+    00000189 57               [ 4]  406 	LD	D,A
+    0000018A 32r5Br00         [13]  407 	LD	(#_Ns_Base),A
+    0000018D 2Ar60r01         [16]  408 	LD	HL,(#_PT3_CrPsPtr)
+    00000190 23               [ 6]  409 	INC	HL
+    00000191 7E               [ 7]  410 	LD	A,(HL)
+    00000192 3C               [ 4]  411 	INC	A
+    00000193 20 08            [12]  412 	JR	NZ,PLNLP
+    00000195 CDr61r02         [17]  413 	CALL	DecodeCheckLoop
+    00000198 2Ar75r01         [16]  414 	ld	HL,(#_PT3_LPosPtr)
+    0000019B 7E               [ 7]  415 	LD	A,(HL)
+    0000019C 3C               [ 4]  416 	INC	A
+    0000019D                        417 	PLNLP:
+    0000019D 22r60r01         [16]  418 	LD	(#_PT3_CrPsPtr),HL
+    000001A0 3D               [ 4]  419 	DEC	A
+    000001A1 87               [ 4]  420 	ADD	A,A
+    000001A2 5F               [ 4]  421 	LD	E,A
+    000001A3 CB 12            [ 8]  422 	RL	D
+    000001A5 2Ar77r01         [16]  423 	ld	HL,(#_PT3_PatsPtr)
+    000001A8 19               [11]  424 	ADD	HL,DE
+    000001A9 ED 5Br5Er01      [20]  425 	LD	DE,(#_PT3_ModAddr)
+    000001AD ED 73r6Ar01      [20]  426 	ld	(#_PT3_PSP),SP
+    000001B1 F9               [ 6]  427 	LD	SP,HL
+    000001B2 E1               [10]  428 	POP	HL
+    000001B3 19               [11]  429 	ADD	HL,DE
+    000001B4 44               [ 4]  430 	LD	B,H
+    000001B5 4D               [ 4]  431 	LD	C,L
+    000001B6 E1               [10]  432 	POP	HL
+    000001B7 19               [11]  433 	ADD	HL,DE
+    000001B8 22r71r01         [16]  434 	LD	(#_PT3_AdInPtB),HL
+    000001BB E1               [10]  435 	POP	HL
+    000001BC 19               [11]  436 	ADD	HL,DE
+    000001BD 22r73r01         [16]  437 	LD	(#_PT3_AdInPtC),HL
+    000001C0 ED 7Br6Ar01      [20]  438 	ld	SP,(#_PT3_PSP)
+    000001C4                        439 	PL1A:
+    000001C4 FD 21r0Cr00      [14]  440 	LD	IY,#_ChanA + 12
+    000001C8 CDrCEr02         [17]  441 	CALL	PTDECOD
+    000001CB ED 43r6Fr01      [20]  442 	LD	(#_PT3_AdInPtA),BC
+    000001CF                        443 	PL1B:
+    000001CF 21r38r00         [10]  444 	LD	HL,#_ChanB + 27
+    000001D2 35               [11]  445 	DEC	(HL)
+    000001D3 20 0F            [12]  446 	JR	NZ,PL1C
+    000001D5 FD 21r29r00      [14]  447 	LD	IY,#_ChanB + 12
+    000001D9 ED 4Br71r01      [20]  448 	ld	BC,(#_PT3_AdInPtB)
+    000001DD CDrCEr02         [17]  449 	CALL	PTDECOD
+    000001E0 ED 43r71r01      [20]  450 	LD	(#_PT3_AdInPtB),BC
+    000001E4                        451 	PL1C:
+    000001E4 21r55r00         [10]  452 	LD	HL,#_ChanC + 27
+    000001E7 35               [11]  453 	DEC	(HL)
+    000001E8 20 0F            [12]  454 	JR	NZ,PL1D
+    000001EA FD 21r46r00      [14]  455 	LD	IY,#_ChanC + 12
+    000001EE ED 4Br73r01      [20]  456 	ld	BC,(#_PT3_AdInPtC)
+    000001F2 CDrCEr02         [17]  457 	CALL	PTDECOD
+    000001F5 ED 43r73r01      [20]  458 	LD	(#_PT3_AdInPtC),BC
+    000001F9                        459 	PL1D:
+    000001F9 3Ar79r01         [13]  460 	ld	A,(#_PT3_Delay)
+    000001FC 32r57r00         [13]  461 	ld	(#_DelyCnt),A
+    000001FF                        462 	PL2:
+    000001FF FD 21r00r00      [14]  463 	LD	IY,#_ChanA
+    00000203 2Ar5Dr00         [16]  464 	LD	HL,(#_PT3_Regs + 0)
+    00000206 CDr3Fr04         [17]  465 	CALL	CHREGS
+    00000209 22r5Dr00         [16]  466 	LD	(#_PT3_Regs + 0),HL
+    0000020C 3Ar67r00         [13]  467 	LD	A,(#_PT3_Regs + 10)
+    0000020F 32r65r00         [13]  468 	LD	(#_PT3_Regs + 8),A
+    00000212 FD 21r1Dr00      [14]  469 	LD	IY,#_ChanB
+    00000216 2Ar5Fr00         [16]  470 	LD	HL,(#_PT3_Regs + 2)
+    00000219 CDr3Fr04         [17]  471 	CALL	CHREGS
+    0000021C 22r5Fr00         [16]  472 	LD	(#_PT3_Regs + 2),HL
+    0000021F 3Ar67r00         [13]  473 	LD	A,(#_PT3_Regs + 10)
+    00000222 32r66r00         [13]  474 	LD	(#_PT3_Regs + 9),A
+    00000225 FD 21r3Ar00      [14]  475 	LD	IY,#_ChanC
+    00000229 2Ar61r00         [16]  476 	LD	HL,(#_PT3_Regs + 4)
+    0000022C CDr3Fr04         [17]  477 	CALL	CHREGS
+    0000022F 22r61r00         [16]  478 	LD	(#_PT3_Regs + 4),HL
+    00000232 2Ar5Br00         [16]  479 	LD	HL,(#_Ns_Base) ;Ns_Base_AddToNs
+    00000235 7C               [ 4]  480 	LD	A,H
+    00000236 85               [ 4]  481 	ADD	A,L
+    00000237 32r63r00         [13]  482 	LD	(#_PT3_Regs + 6),A
+    0000023A 3Ar7Ar01         [13]  483 	ld	A,(#_PT3_AddToEn)
+    0000023D 5F               [ 4]  484 	LD	E,A
+    0000023E 87               [ 4]  485 	ADD	A,A
+    0000023F 9F               [ 4]  486 	SBC	A,A
+    00000240 57               [ 4]  487 	LD	D,A
+    00000241 2Ar6Br00         [16]  488 	LD	HL,(#_EnvBase)
+    00000244 19               [11]  489 	ADD	HL,DE
+    00000245 ED 5Br58r00      [20]  490 	LD	DE,(#_CurESld)
+    00000249 19               [11]  491 	ADD	HL,DE
+    0000024A 22r68r00         [16]  492 	LD	(#_PT3_Regs + 11),HL
+    0000024D AF               [ 4]  493 	XOR	A
+    0000024E 21r5Ar00         [10]  494 	LD	HL,#_CurEDel
+    00000251 B6               [ 7]  495 	OR	(HL)
+    00000252 C8               [11]  496 	RET	Z
+    00000253 35               [11]  497 	DEC	(HL)
+    00000254 C0               [11]  498 	RET	NZ
+    00000255 3Ar7Br01         [13]  499 	LD	A,(#_PT3_Env_Del)
+    00000258 77               [ 7]  500 	LD	(HL),A
+    00000259 2Ar7Cr01         [16]  501 	LD	HL,(#_PT3_ESldAdd)
+    0000025C 19               [11]  502 	ADD	HL,DE
+    0000025D 22r58r00         [16]  503 	LD	(#_CurESld),HL
+                                    504 ;	LD HL,#_PT3_State
+                                    505 ;	BIT 0,(HL) ; pause mode
+                                    506 ;	JP Z,_PT3_Silence
+    00000260 C9               [10]  507 	RET
+    00000261                        508 	DecodeCheckLoop:
+    00000261 2Ar00r00         [16]  509 	ld	HL, (_PT3_Finish)
+    00000264 CDr92r05         [17]  510 	call	PT3_CALL_HL
+    00000267 21r5Dr01         [10]  511 	ld	HL, #_PT3_State
+    0000026A CB EE            [15]  512 	set	5, (HL)
+    0000026C CB 66            [12]  513 	bit	4, (HL)
+    0000026E C0               [11]  514 	ret	NZ
+    0000026F E1               [10]  515 	POP	HL
+    00000270 21r57r00         [10]  516 	LD	HL,#_DelyCnt
+    00000273 34               [11]  517 	INC	(HL)
+    00000274 21r1Br00         [10]  518 	LD	HL,#_ChanA + 27
+    00000277 34               [11]  519 	INC	(HL)
+    00000278 C3rB9r00         [10]  520 	jp	_PT3_Pause
+    0000027B                        521 	PD_OrSm:
+    0000027B FD 36 08 00      [19]  522 	LD	-12 + 20(IY),#0
+    0000027F CDr06r04         [17]  523 	CALL	SETORN
+    00000282 0A               [ 7]  524 	LD	A,(BC)
+    00000283 03               [ 6]  525 	INC	BC
+    00000284 0F               [ 4]  526 	RRCA
+    00000285                        527 	PD_SAM:
+    00000285 87               [ 4]  528 	ADD	A,A
+    00000286                        529 	PD_SAM_:
+    00000286 5F               [ 4]  530 	LD	E,A
+    00000287 16 00            [ 7]  531 	LD	D,#0
+    00000289 2Ar62r01         [16]  532 	ld	HL,(#_PT3_SamPtrs)
+    0000028C 19               [11]  533 	ADD	HL,DE
+    0000028D 5E               [ 7]  534 	LD	E,(HL)
+    0000028E 23               [ 6]  535 	INC	HL
+    0000028F 56               [ 7]  536 	LD	D,(HL)
+    00000290 2Ar5Er01         [16]  537 	ld	HL,(#_PT3_ModAddr)
+    00000293 19               [11]  538 	ADD	HL,DE
+    00000294 FD 75 03         [19]  539 	LD	-12 + 15(IY),L
+    00000297 FD 74 04         [19]  540 	LD	-12 + 15 + 1(IY),H
+    0000029A 18 41            [12]  541 	JR	PD_LOOP
+    0000029C                        542 	PD_VOL:
+    0000029C 07               [ 4]  543 	RLCA
+    0000029D 07               [ 4]  544 	RLCA
+    0000029E 07               [ 4]  545 	RLCA
+    0000029F 07               [ 4]  546 	RLCA
+    000002A0 FD 77 10         [19]  547 	LD	-12 + 28(IY),A
+    000002A3 18 3B            [12]  548 	JR	PD_LP2
+    000002A5                        549 	PD_EOff:
+    000002A5 FD 77 08         [19]  550 	LD	-12 + 20(IY),A
+    000002A8 FD 77 F4         [19]  551 	LD	-12 + 0(IY),A
+    000002AB 18 33            [12]  552 	JR	PD_LP2
+    000002AD                        553 	PD_SorE:
+    000002AD 3D               [ 4]  554 	DEC	A
+    000002AE 20 07            [12]  555 	JR	NZ,PD_ENV
+    000002B0 0A               [ 7]  556 	LD	A,(BC)
+    000002B1 03               [ 6]  557 	INC	BC
+    000002B2 FD 77 05         [19]  558 	LD	-12 + 17(IY),A
+    000002B5 18 29            [12]  559 	JR	PD_LP2
+    000002B7                        560 	PD_ENV:
+    000002B7 CDrEAr03         [17]  561 	CALL	SETENV
+    000002BA 18 24            [12]  562 	JR	PD_LP2
+    000002BC                        563 	PD_ORN:
+    000002BC CDr06r04         [17]  564 	CALL	SETORN
+    000002BF 18 1C            [12]  565 	JR	PD_LOOP
+    000002C1                        566 	PD_ESAM:
+    000002C1 FD 77 08         [19]  567 	LD	-12 + 20(IY),A
+    000002C4 FD 77 F4         [19]  568 	LD	-12 + 0(IY),A
+    000002C7 C4rEAr03         [17]  569 	CALL	NZ,SETENV
+    000002CA 0A               [ 7]  570 	LD	A,(BC)
+    000002CB 03               [ 6]  571 	INC	BC
+    000002CC 18 B8            [12]  572 	JR	PD_SAM_
+    000002CE                        573 	PTDECOD:
+    000002CE FD 7E 06         [19]  574 	LD	A,-12 + 18(IY)
+    000002D1 32r6Cr01         [13]  575 	LD	(#_PT3_PrNote),A ;LD (#PrNote + 1),A
+    000002D4 FD 6E FA         [19]  576 	LD	L,6 -12(IY)
+    000002D7 FD 66 FB         [19]  577 	LD	H,6 + 1-12(IY)
+    000002DA 22r6Dr01         [16]  578 	LD	(#_PT3_PrSlide),HL
+    000002DD                        579 	PD_LOOP:
+    000002DD 11 10 20         [10]  580 	ld	DE,#0x2010
+    000002E0                        581 	PD_LP2:
+    000002E0 0A               [ 7]  582 	ld	A,(BC)
+    000002E1 03               [ 6]  583 	inc	BC
+    000002E2 83               [ 4]  584 	ADD	A,E
+    000002E3 38 96            [12]  585 	JR	C,PD_OrSm
+    000002E5 82               [ 4]  586 	ADD	A,D
+    000002E6 28 4A            [12]  587 	JR	Z,PD_FIN
+    000002E8 38 9B            [12]  588 	JR	C,PD_SAM
+    000002EA 83               [ 4]  589 	ADD	A,E
+    000002EB 28 25            [12]  590 	JR	Z,PD_REL
+    000002ED 38 AD            [12]  591 	JR	C,PD_VOL
+    000002EF 83               [ 4]  592 	ADD	A,E
+    000002F0 28 B3            [12]  593 	JR	Z,PD_EOff
+    000002F2 38 B9            [12]  594 	JR	C,PD_SorE
+    000002F4 C6 60            [ 7]  595 	ADD	A,#96
+    000002F6 38 20            [12]  596 	JR	C,PD_NOTE
+    000002F8 83               [ 4]  597 	ADD	A,E
+    000002F9 38 C1            [12]  598 	JR	C,PD_ORN
+    000002FB 82               [ 4]  599 	ADD	A,D
+    000002FC 38 0F            [12]  600 	JR	C,PD_NOIS
+    000002FE 83               [ 4]  601 	ADD	A,E
+    000002FF 38 C0            [12]  602 	JR	C,PD_ESAM
+    00000301 87               [ 4]  603 	ADD	A,A
+    00000302 5F               [ 4]  604 	LD	E,A
+    00000303 21r3FrE3         [10]  605 	LD	HL,#(SPCCOMS + 0xDF20) ;LD HL,((SPCCOMS + $DF20) % 65536)
+                                    606 ;	PUSH DE
+                                    607 ;	LD DE,#0xDF20
+                                    608 ;	LD HL,#SPCCOMS
+                                    609 ;	ADD HL,DE
+                                    610 ;	POP DE
+    00000306 19               [11]  611 	ADD	HL,DE
+    00000307 5E               [ 7]  612 	LD	E,(HL)
+    00000308 23               [ 6]  613 	INC	HL
+    00000309 56               [ 7]  614 	LD	D,(HL)
+    0000030A D5               [11]  615 	PUSH	DE
+    0000030B 18 D0            [12]  616 	JR	PD_LOOP
+    0000030D                        617 	PD_NOIS:
+    0000030D 32r5Br00         [13]  618 	LD	(#_Ns_Base),A
+    00000310 18 CE            [12]  619 	JR	PD_LP2
+    00000312                        620 	PD_REL:
+    00000312 FD CB 09 86      [23]  621 	RES	0,-12 + 21(IY)
+    00000316 18 08            [12]  622 	JR	PD_RES
+    00000318                        623 	PD_NOTE:
+    00000318 FD 77 06         [19]  624 	ld	-12 + 18(IY),A
+    0000031B FD CB 09 C6      [23]  625 	SET	0,-12 + 21(IY)
+    0000031F AF               [ 4]  626 	XOR	A
+    00000320                        627 	PD_RES:
+    00000320 ED 73r66r01      [20]  628 	LD	(#_PT3_PDSP),SP
+    00000324 FD F9            [10]  629 	LD	SP,IY
+    00000326 67               [ 4]  630 	LD	H,A
+    00000327 6F               [ 4]  631 	LD	L,A
+    00000328 E5               [11]  632 	PUSH	HL
+    00000329 E5               [11]  633 	PUSH	HL
+    0000032A E5               [11]  634 	PUSH	HL
+    0000032B E5               [11]  635 	PUSH	HL
+    0000032C E5               [11]  636 	PUSH	HL
+    0000032D E5               [11]  637 	PUSH	HL
+    0000032E ED 7Br66r01      [20]  638 	LD	SP,(#_PT3_PDSP)
+    00000332                        639 	PD_FIN:
+    00000332 FD 7E 05         [19]  640 	ld	A,-12 + 17(IY)
+    00000335 FD 77 0F         [19]  641 	ld	-12 + 27(IY),A
+    00000338 C9               [10]  642 	ret
+    00000339                        643 	C_PORTM:
+    00000339 FD CB 09 96      [23]  644 	RES	2,-12 + 21(IY)
+    0000033D 0A               [ 7]  645 	LD	A,(BC)
+    0000033E 03               [ 6]  646 	INC	BC
+                                    647 ;SKIP	PRECALCULATED TONE DELTA (BECAUSE
+                                    648 ;CANNOT	BE RIGHT AFTER PT3 COMPILATION)
+    0000033F 03               [ 6]  649 	INC	BC
+    00000340 03               [ 6]  650 	INC	BC
+    00000341 FD 77 0A         [19]  651 	LD	-12 + 22(IY),A
+    00000344 FD 77 F9         [19]  652 	LD	-12 + 5(IY),A
+    00000347 ED 5Br7Er01      [20]  653 	LD	DE,(#_PT3_NoteTable)
+    0000034B FD 7E 06         [19]  654 	LD	A,-12 + 18(IY)
+    0000034E FD 77 07         [19]  655 	LD	-12 + 19(IY),A
+    00000351 87               [ 4]  656 	ADD	A,A
+    00000352 6F               [ 4]  657 	LD	L,A
+    00000353 26 00            [ 7]  658 	LD	H,#0
+    00000355 19               [11]  659 	ADD	HL,DE
+    00000356 7E               [ 7]  660 	LD	A,(HL)
+    00000357 23               [ 6]  661 	INC	HL
+    00000358 66               [ 7]  662 	LD	H,(HL)
+    00000359 6F               [ 4]  663 	LD	L,A
+    0000035A E5               [11]  664 	PUSH	HL
+    0000035B 3Ar6Cr01         [13]  665 	LD	A,(#_PT3_PrNote) ;<--- LD A,#0x3E
+    0000035E FD 77 06         [19]  666 	LD	-12 + 18(IY),A
+    00000361 87               [ 4]  667 	ADD	A,A
+    00000362 6F               [ 4]  668 	LD	L,A
+    00000363 26 00            [ 7]  669 	LD	H,#0
+    00000365 19               [11]  670 	ADD	HL,DE
+    00000366 5E               [ 7]  671 	LD	E,(HL)
+    00000367 23               [ 6]  672 	INC	HL
+    00000368 56               [ 7]  673 	LD	D,(HL)
+    00000369 E1               [10]  674 	POP	HL
+    0000036A ED 52            [15]  675 	SBC	HL,DE
+    0000036C FD 75 0D         [19]  676 	LD	-12 + 25(IY),L
+    0000036F FD 74 0E         [19]  677 	LD	-12 + 25 + 1(IY),H
+    00000372 ED 5Br6Dr01      [20]  678 	LD	DE,(#_PT3_PrSlide) ;<--- change to Kun version
+    00000376 FD 73 FA         [19]  679 	LD	-12 + 6(IY),E ;<---
+    00000379 FD 72 FB         [19]  680 	LD	-12 + 6 + 1(IY),D ;<---
+    0000037C 0A               [ 7]  681 	LD	A,(BC) ;SIGNED TONE STEP
+    0000037D 03               [ 6]  682 	INC	BC
+    0000037E 08               [ 4]  683 	EX	AF,AF
+    0000037F 0A               [ 7]  684 	LD	A,(BC)
+    00000380 03               [ 6]  685 	INC	BC
+    00000381 A7               [ 4]  686 	AND	A
+    00000382 28 01            [12]  687 	JR	Z,NOSIG
+    00000384 EB               [ 4]  688 	EX	DE,HL
+    00000385                        689 	NOSIG:
+    00000385 ED 52            [15]  690 	SBC	HL,DE
+    00000387 F2r8Fr03         [10]  691 	JP	P,SET_STP
+    0000038A 2F               [ 4]  692 	CPL
+    0000038B 08               [ 4]  693 	EX	AF,AF
+    0000038C ED 44            [ 8]  694 	NEG
+    0000038E 08               [ 4]  695 	EX	AF,AF
+    0000038F                        696 	SET_STP:
+    0000038F FD 77 0C         [19]  697 	LD	-12 + 23 + 1(IY),A
+    00000392 08               [ 4]  698 	EX	AF,AF
+    00000393 FD 77 0B         [19]  699 	ld	-12 + 23(IY),A
+    00000396 FD 36 FE 00      [19]  700 	ld	-12 + 10(IY),#0
+    0000039A C9               [10]  701 	ret
+    0000039B                        702 	C_GLISS:
+    0000039B FD CB 09 D6      [23]  703 	SET	2,-12 + 21(IY)
+    0000039F 0A               [ 7]  704 	LD	A,(BC)
+    000003A0 03               [ 6]  705 	INC	BC
+    000003A1 FD 77 0A         [19]  706 	LD	-12 + 22(IY),A
+    000003A4 FD 77 F9         [19]  707 	LD	-12 + 5(IY),A
+    000003A7 0A               [ 7]  708 	LD	A,(BC)
+    000003A8 03               [ 6]  709 	INC	BC
+    000003A9 08               [ 4]  710 	EX	AF,AF
+    000003AA 0A               [ 7]  711 	LD	A,(BC)
+    000003AB 03               [ 6]  712 	INC	BC
+    000003AC 18 E1            [12]  713 	JR	SET_STP
+    000003AE                        714 	C_SMPOS:
+    000003AE 0A               [ 7]  715 	LD	A,(BC)
+    000003AF 03               [ 6]  716 	INC	BC
+    000003B0 FD 77 F5         [19]  717 	LD	-12 + 1(IY),A
+    000003B3 C9               [10]  718 	RET
+    000003B4                        719 	C_ORPOS:
+    000003B4 0A               [ 7]  720 	LD	A,(BC)
+    000003B5 03               [ 6]  721 	INC	BC
+    000003B6 FD 77 F4         [19]  722 	LD	-12 + 0(IY),A
+    000003B9 C9               [10]  723 	RET
+    000003BA                        724 	C_VIBRT:
+    000003BA 0A               [ 7]  725 	LD	A,(BC)
+    000003BB 03               [ 6]  726 	INC	BC
+    000003BC FD 77 FF         [19]  727 	LD	-12 + 11(IY),A
+    000003BF FD 77 FE         [19]  728 	LD	-12 + 10(IY),A
+    000003C2 0A               [ 7]  729 	LD	A,(BC)
+    000003C3 03               [ 6]  730 	INC	BC
+    000003C4 FD 77 00         [19]  731 	LD	-12 + 12(IY),A
+    000003C7 AF               [ 4]  732 	XOR	A
+    000003C8 FD 77 F9         [19]  733 	LD	-12 + 5(IY),A
+    000003CB FD 77 FA         [19]  734 	LD	-12 + 6(IY),A
+    000003CE FD 77 FB         [19]  735 	LD	-12 + 6 + 1(IY),A
+    000003D1 C9               [10]  736 	RET
+    000003D2                        737 	C_ENGLS:
+    000003D2 0A               [ 7]  738 	LD	A,(BC)
+    000003D3 03               [ 6]  739 	INC	BC
+    000003D4 32r7Br01         [13]  740 	LD	(#_PT3_Env_Del),A
+    000003D7 32r5Ar00         [13]  741 	LD	(#_CurEDel),A
+    000003DA 0A               [ 7]  742 	LD	A,(BC)
+    000003DB 03               [ 6]  743 	INC	BC
+    000003DC 6F               [ 4]  744 	LD	L,A
+    000003DD 0A               [ 7]  745 	LD	A,(BC)
+    000003DE 03               [ 6]  746 	INC	BC
+    000003DF 67               [ 4]  747 	LD	H,A
+    000003E0 22r7Cr01         [16]  748 	LD	(#_PT3_ESldAdd),HL
+    000003E3 C9               [10]  749 	RET
+    000003E4                        750 	C_DELAY:
+    000003E4 0A               [ 7]  751 	LD	A,(BC)
+    000003E5 03               [ 6]  752 	INC	BC
+    000003E6 32r79r01         [13]  753 	LD	(#_PT3_Delay),A
+    000003E9 C9               [10]  754 	RET
+    000003EA                        755 	SETENV:
+    000003EA FD 73 08         [19]  756 	LD	-12 + 20(IY),E
+    000003ED 32r6Ar00         [13]  757 	LD	(#_PT3_Regs + 13),A
+    000003F0 0A               [ 7]  758 	LD	A,(BC)
+    000003F1 03               [ 6]  759 	INC	BC
+    000003F2 67               [ 4]  760 	LD	H,A
+    000003F3 0A               [ 7]  761 	LD	A,(BC)
+    000003F4 03               [ 6]  762 	INC	BC
+    000003F5 6F               [ 4]  763 	LD	L,A
+    000003F6 22r6Br00         [16]  764 	LD	(#_EnvBase),HL
+    000003F9 AF               [ 4]  765 	XOR	A
+    000003FA FD 77 F4         [19]  766 	LD	-12 + 0(IY),A
+    000003FD 32r5Ar00         [13]  767 	LD	(#_CurEDel),A
+    00000400 67               [ 4]  768 	LD	H,A
+    00000401 6F               [ 4]  769 	LD	L,A
+    00000402 22r58r00         [16]  770 	LD	(#_CurESld),HL
+    00000405                        771 	C_NOP:
+    00000405 C9               [10]  772 	RET
+    00000406                        773 	SETORN:
+    00000406 87               [ 4]  774 	ADD	A,A
+    00000407 5F               [ 4]  775 	LD	E,A
+    00000408 16 00            [ 7]  776 	LD	D,#0
+    0000040A FD 72 F4         [19]  777 	LD	-12 + 0(IY),D
+    0000040D 2Ar64r01         [16]  778 	ld	HL,(#_PT3_OrnPtrs)
+    00000410 19               [11]  779 	ADD	HL,DE
+    00000411 5E               [ 7]  780 	LD	E,(HL)
+    00000412 23               [ 6]  781 	INC	HL
+    00000413 56               [ 7]  782 	LD	D,(HL)
+    00000414 2Ar5Er01         [16]  783 	ld	HL,(#_PT3_ModAddr)
+    00000417 19               [11]  784 	ADD	HL,DE
+    00000418 FD 75 01         [19]  785 	LD	-12 + 13(IY),L
+    0000041B FD 74 02         [19]  786 	LD	-12 + 13 + 1(IY),H
+    0000041E C9               [10]  787 	RET
+                                    788 ;-------------------------------------------------------------------------------
+                                    789 ;	ALL 16 ADDRESSES TO PROTECT FROM BROKEN PT3 MODULES
+    0000041F                        790 	SPCCOMS:
+    0000041Fr05r04                  791 	.dw	C_NOP ; ## CHECK THAT IT IS NOT AUTOMODIF
+    00000421r9Br03                  792 	.dw	C_GLISS ; (nothing seems to touch it)
+    00000423r39r03                  793 	.dw	C_PORTM
+    00000425rAEr03                  794 	.dw	C_SMPOS
+    00000427rB4r03                  795 	.dw	C_ORPOS
+    00000429rBAr03                  796 	.dw	C_VIBRT
+    0000042Br05r04                  797 	.dw	C_NOP
+    0000042Dr05r04                  798 	.dw	C_NOP
+    0000042FrD2r03                  799 	.dw	C_ENGLS
+    00000431rE4r03                  800 	.dw	C_DELAY
+    00000433r05r04                  801 	.dw	C_NOP
+    00000435r05r04                  802 	.dw	C_NOP
+    00000437r05r04                  803 	.dw	C_NOP
+    00000439r05r04                  804 	.dw	C_NOP
+    0000043Br05r04                  805 	.dw	C_NOP
+    0000043Dr05r04                  806 	.dw	C_NOP
+    0000043F                        807 	CHREGS:
+    0000043F AF               [ 4]  808 	XOR	A
+    00000440 32r67r00         [13]  809 	LD	(#_PT3_Regs + 10),A
+    00000443 FD CB 15 46      [20]  810 	BIT	0,21(IY)
+    00000447 E5               [11]  811 	PUSH	HL
+    00000448 CAr6Fr05         [10]  812 	JP	Z,CH_EXIT
+    0000044B ED 73r68r01      [20]  813 	ld	(#_PT3_CSP),sp
+    0000044F FD 6E 0D         [19]  814 	LD	L,13(IY)
+    00000452 FD 66 0E         [19]  815 	LD	H,13 + 1(IY)
+    00000455 F9               [ 6]  816 	LD	SP,HL
+    00000456 D1               [10]  817 	POP	DE
+    00000457 67               [ 4]  818 	LD	H,A
+    00000458 FD 7E 00         [19]  819 	LD	A,0(IY)
+    0000045B 6F               [ 4]  820 	LD	L,A
+    0000045C 39               [11]  821 	ADD	HL,SP
+    0000045D 3C               [ 4]  822 	INC	A
+    0000045E BA               [ 4]  823 	CP	D
+    0000045F 38 01            [12]  824 	JR	C,CH_ORPS
+    00000461 7B               [ 4]  825 	LD	A,E
+    00000462                        826 	CH_ORPS:
+    00000462 FD 77 00         [19]  827 	LD	0(IY),A
+    00000465 FD 7E 12         [19]  828 	LD	A,18(IY)
+    00000468 86               [ 7]  829 	ADD	A,(HL)
+    00000469 F2r6Dr04         [10]  830 	JP	P,CH_NTP
+    0000046C AF               [ 4]  831 	XOR	A
+    0000046D                        832 	CH_NTP:
+    0000046D FE 60            [ 7]  833 	CP	#96
+    0000046F 38 02            [12]  834 	JR	C,CH_NOK
+    00000471 3E 5F            [ 7]  835 	LD	A,#95
+    00000473                        836 	CH_NOK:
+    00000473 87               [ 4]  837 	ADD	A,A
+    00000474 08               [ 4]  838 	EX	AF,AF
+    00000475 FD 6E 0F         [19]  839 	LD	L,15(IY)
+    00000478 FD 66 10         [19]  840 	LD	H,15 + 1(IY)
+    0000047B F9               [ 6]  841 	LD	SP,HL
+    0000047C D1               [10]  842 	POP	DE
+    0000047D 26 00            [ 7]  843 	LD	H,#0
+    0000047F FD 7E 01         [19]  844 	LD	A,1(IY)
+    00000482 47               [ 4]  845 	LD	B,A
+    00000483 87               [ 4]  846 	ADD	A,A
+    00000484 87               [ 4]  847 	ADD	A,A
+    00000485 6F               [ 4]  848 	LD	L,A
+    00000486 39               [11]  849 	ADD	HL,SP
+    00000487 F9               [ 6]  850 	LD	SP,HL
+    00000488 78               [ 4]  851 	LD	A,B
+    00000489 3C               [ 4]  852 	INC	A
+    0000048A BA               [ 4]  853 	CP	D
+    0000048B 38 01            [12]  854 	JR	C,CH_SMPS
+    0000048D 7B               [ 4]  855 	LD	A,E
+    0000048E                        856 	CH_SMPS:
+    0000048E FD 77 01         [19]  857 	LD	1(IY),A
+    00000491 C1               [10]  858 	POP	BC
+    00000492 E1               [10]  859 	POP	HL
+    00000493 FD 5E 08         [19]  860 	LD	E,8(IY)
+    00000496 FD 56 09         [19]  861 	LD	D,8 + 1(IY)
+    00000499 19               [11]  862 	ADD	HL,DE
+    0000049A CB 70            [ 8]  863 	BIT	6,B
+    0000049C 28 06            [12]  864 	JR	Z,CH_NOAC
+    0000049E FD 75 08         [19]  865 	LD	8(IY),L
+    000004A1 FD 74 09         [19]  866 	LD	8 + 1(IY),H
+    000004A4                        867 	CH_NOAC:
+    000004A4 EB               [ 4]  868 	EX	DE,HL
+    000004A5 08               [ 4]  869 	EX	AF,AF
+    000004A6 6F               [ 4]  870 	LD	L,A
+    000004A7 26 00            [ 7]  871 	LD	H,#0
+    000004A9 ED 7Br7Er01      [20]  872 	LD	SP,(#_PT3_NoteTable)
+    000004AD 39               [11]  873 	ADD	HL,SP
+    000004AE F9               [ 6]  874 	LD	SP,HL
+    000004AF E1               [10]  875 	POP	HL
+    000004B0 19               [11]  876 	ADD	HL,DE
+    000004B1 FD 5E 06         [19]  877 	LD	E,6(IY)
+    000004B4 FD 56 07         [19]  878 	LD	D,6 + 1(IY)
+    000004B7 19               [11]  879 	ADD	HL,DE
+    000004B8 ED 7Br68r01      [20]  880 	ld	SP,(#_PT3_CSP)
+    000004BC E3               [19]  881 	EX	(SP),HL
+    000004BD AF               [ 4]  882 	XOR	A
+    000004BE FD B6 05         [19]  883 	OR	5(IY)
+    000004C1 28 3E            [12]  884 	JR	Z,CH_AMP
+    000004C3 FD 35 05         [23]  885 	DEC	5(IY)
+    000004C6 20 39            [12]  886 	JR	NZ,CH_AMP
+    000004C8 FD 7E 16         [19]  887 	LD	A,22(IY)
+    000004CB FD 77 05         [19]  888 	LD	5(IY),A
+    000004CE FD 6E 17         [19]  889 	LD	L,23(IY)
+    000004D1 FD 66 18         [19]  890 	LD	H,23 + 1(IY)
+    000004D4 7C               [ 4]  891 	LD	A,H
+    000004D5 19               [11]  892 	ADD	HL,DE
+    000004D6 FD 75 06         [19]  893 	LD	6(IY),L
+    000004D9 FD 74 07         [19]  894 	LD	6 + 1(IY),H
+    000004DC FD CB 15 56      [20]  895 	BIT	2,21(IY)
+    000004E0 20 1F            [12]  896 	JR	NZ,CH_AMP
+    000004E2 FD 5E 19         [19]  897 	LD	E,25(IY)
+    000004E5 FD 56 1A         [19]  898 	LD	D,25 + 1(IY)
+    000004E8 A7               [ 4]  899 	AND	A
+    000004E9 28 01            [12]  900 	JR	Z,CH_STPP
+    000004EB EB               [ 4]  901 	EX	DE,HL
+    000004EC                        902 	CH_STPP:
+    000004EC ED 52            [15]  903 	SBC	HL,DE
+    000004EE FAr01r05         [10]  904 	JP	M,CH_AMP
+    000004F1 FD 7E 13         [19]  905 	LD	A,19(IY)
+    000004F4 FD 77 12         [19]  906 	LD	18(IY),A
+    000004F7 AF               [ 4]  907 	XOR	A
+    000004F8 FD 77 05         [19]  908 	LD	5(IY),A
+    000004FB FD 77 06         [19]  909 	LD	6(IY),A
+    000004FE FD 77 07         [19]  910 	LD	6 + 1(IY),A
+    00000501                        911 	CH_AMP:
+    00000501 FD 7E 02         [19]  912 	LD	A,2(IY)
+    00000504 CB 79            [ 8]  913 	BIT	7,C
+    00000506 28 13            [12]  914 	JR	Z,CH_NOAM
+    00000508 CB 71            [ 8]  915 	BIT	6,C
+    0000050A 28 07            [12]  916 	JR	Z,CH_AMIN
+    0000050C FE 0F            [ 7]  917 	CP	#15
+    0000050E 28 0B            [12]  918 	JR	Z,CH_NOAM
+    00000510 3C               [ 4]  919 	INC	A
+    00000511 18 05            [12]  920 	JR	CH_SVAM
+    00000513                        921 	CH_AMIN:
+    00000513 FE F1            [ 7]  922 	CP	#-15
+    00000515 28 04            [12]  923 	JR	Z,CH_NOAM
+    00000517 3D               [ 4]  924 	DEC	A
+    00000518                        925 	CH_SVAM:
+    00000518 FD 77 02         [19]  926 	LD	2(IY),A
+    0000051B                        927 	CH_NOAM:
+    0000051B 6F               [ 4]  928 	LD	L,A
+    0000051C 78               [ 4]  929 	LD	A,B
+    0000051D E6 0F            [ 7]  930 	AND	#15
+    0000051F 85               [ 4]  931 	ADD	A,L
+    00000520 F2r24r05         [10]  932 	JP	P,CH_APOS
+    00000523 AF               [ 4]  933 	XOR	A
+    00000524                        934 	CH_APOS:
+    00000524 FE 10            [ 7]  935 	CP	#16
+    00000526 38 02            [12]  936 	JR	C,CH_VOL
+    00000528 3E 0F            [ 7]  937 	LD	A,#15
+    0000052A                        938 	CH_VOL:
+    0000052A FD B6 1C         [19]  939 	OR	28(IY)
+    0000052D 6F               [ 4]  940 	LD	L,A
+    0000052E 26 00            [ 7]  941 	LD	H,#0
+    00000530 11r5Dr00         [10]  942 	LD	DE,#_PT3_Regs ;_VT_
+    00000533 19               [11]  943 	ADD	HL,DE
+    00000534 7E               [ 7]  944 	LD	A,(HL)
+    00000535                        945 	CH_ENV:
+    00000535 CB 41            [ 8]  946 	BIT	0,C
+    00000537 20 03            [12]  947 	JR	NZ,CH_NOEN
+    00000539 FD B6 14         [19]  948 	OR	20(IY)
+    0000053C                        949 	CH_NOEN:
+    0000053C 32r67r00         [13]  950 	LD	(#_PT3_Regs + 10),A
+    0000053F CB 78            [ 8]  951 	BIT	7,B
+    00000541 79               [ 4]  952 	LD	A,C
+    00000542 28 19            [12]  953 	JR	Z,NO_ENSL
+    00000544 17               [ 4]  954 	RLA
+    00000545 17               [ 4]  955 	RLA
+    00000546 CB 2F            [ 8]  956 	SRA	A
+    00000548 CB 2F            [ 8]  957 	SRA	A
+    0000054A CB 2F            [ 8]  958 	SRA	A
+    0000054C FD 86 04         [19]  959 	ADD	A,4(IY) ;SEE COMMENT BELOW
+    0000054F CB 68            [ 8]  960 	BIT	5,B
+    00000551 28 03            [12]  961 	JR	Z,NO_ENAC
+    00000553 FD 77 04         [19]  962 	LD	4(IY),A
+    00000556                        963 	NO_ENAC:
+    00000556 21r7Ar01         [10]  964 	ld	HL,#_PT3_AddToEn
+    00000559 86               [ 7]  965 	ADD	A,(HL) ;BUG IN PT3 - NEED WORD HERE.
+                                    966 ;FIX	IT IN NEXT VERSION?
+    0000055A 77               [ 7]  967 	LD	(HL),A
+    0000055B 18 0E            [12]  968 	JR	CH_MIX
+    0000055D                        969 	NO_ENSL:
+    0000055D 1F               [ 4]  970 	RRA
+    0000055E FD 86 03         [19]  971 	ADD	A,3(IY)
+    00000561 32r5Cr00         [13]  972 	LD	(#_AddToNs),A
+    00000564 CB 68            [ 8]  973 	BIT	5,B
+    00000566 28 03            [12]  974 	JR	Z,CH_MIX
+    00000568 FD 77 03         [19]  975 	LD	3(IY),A
+    0000056B                        976 	CH_MIX:
+    0000056B 78               [ 4]  977 	LD	A,B
+    0000056C 1F               [ 4]  978 	RRA
+    0000056D E6 48            [ 7]  979 	AND	#0x48
+    0000056F                        980 	CH_EXIT:
+    0000056F 21r64r00         [10]  981 	LD	HL,#_PT3_Regs + 7
+    00000572 B6               [ 7]  982 	OR	(HL)
+    00000573 0F               [ 4]  983 	RRCA
+    00000574 77               [ 7]  984 	LD	(HL),A
+    00000575 E1               [10]  985 	POP	HL
+    00000576 AF               [ 4]  986 	XOR	A
+    00000577 FD B6 0A         [19]  987 	OR	10(IY)
+    0000057A C8               [11]  988 	RET	Z
+    0000057B FD 35 0A         [23]  989 	DEC	10(IY)
+    0000057E C0               [11]  990 	RET	NZ
+    0000057F FD AE 15         [19]  991 	XOR	21(IY)
+    00000582 FD 77 15         [19]  992 	LD	21(IY),A
+    00000585 1F               [ 4]  993 	RRA
+    00000586 FD 7E 0B         [19]  994 	LD	A,11(IY)
+    00000589 38 03            [12]  995 	JR	C,CH_ONDL
+    0000058B FD 7E 0C         [19]  996 	LD	A,12(IY)
+    0000058E                        997 	CH_ONDL:
+    0000058E FD 77 0A         [19]  998 	LD	10(IY),A
+    00000591 C9               [10]  999 	RET
+    00000592                       1000 	PT3_CALL_HL:
+    00000592 E9               [ 4] 1001 	jp	(hl)
+                                   1002 ;-------------------------------------------------------------------------------	DATAS
+    00000593                       1003 	EMPTYSAMORN:
+    00000593 00 01 00 90           1004 	.db	0,1,0,0x90
+                                   1005 ;delete	$90 if you dont need default sample ; # pongo el 0 aqui
+                                   1006 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/pt3/pt3_player.c:1094: }
+                                   1007 	.area _CODE
+                                   1008 	.area _INITIALIZER
+    00000000                       1009 __xinit__PT3_Finish:
+    00000000r00r00                 1010 	.dw _EmptyCB
+                                   1011 	.area _CABS (ABS)

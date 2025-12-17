@@ -1,0 +1,38 @@
+-mjwx
+-i E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp.ihx
+-b _CODE = 0x4000
+-b _DATA = 0xc000
+-b_SEG2=0x00028000
+-b_SEG3=0x00038000
+-b_SEG4=0x00048000
+-b_SEG5=0x00058000
+-b_SEG6=0x00068000
+-b_SEG7=0x00078000
+-b_SEG8=0x00088000
+-b_SEG9=0x00098000
+-b_SEG10=0x000A8000
+-b_SEG11=0x000B8000
+-b_SEG12=0x000C8000
+-b_SEG13=0x000D8000
+-b_SEG14=0x000E8000
+-k E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/lib/z80
+-k E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\tools/sdcc/bin\..\lib\z80
+-l E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/msxgl.lib
+-l z80
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/crt0_rom_mapper.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s2_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s3_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s4_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s5_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s6_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s7_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s8_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s9_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s10_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s11_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s12_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s13_b1.rel
+E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\projects\samprexp/out/samprexp_s14_b1.rel
+
+-e

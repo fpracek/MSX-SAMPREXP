@@ -1,0 +1,1561 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 4.2.0 #13081 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module samprexp
+                                      6 	.optsdcc -mz80
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _PT3_UpdatePSG
+                                     12 	.globl _PT3_Decode
+                                     13 	.globl _ayFX_Update
+                                     14 	.globl _InitMenuCharacters
+                                     15 	.globl _PlayScream
+                                     16 	.globl _MenuLoop
+                                     17 	.globl _PlayBankSFX
+                                     18 	.globl _InizializeAYFX
+                                     19 	.globl _ShowWinImage
+                                     20 	.globl _StopPT3Music
+                                     21 	.globl _PlayPT3Music
+                                     22 	.globl _GameLoop
+                                     23 	.globl _ShowLives
+                                     24 	.globl _RoomChange
+                                     25 	.globl _LoadFonts
+                                     26 	.globl _LoadTiles
+                                     27 	.globl _TimerReset
+                                     28 	.globl _InitVDP
+                                     29 	.globl _Print_SetMode
+                                     30 	.globl _VPD_CommandSetupR32
+                                     31 	.globl _VDP_SetSpriteExUniColor
+                                     32 	.globl _VDP_LoadSpritePattern
+                                     33 	.globl _VDP_SetPalette
+                                     34 	.globl _VDP_FillVRAM_128K
+                                     35 	.globl _VDP_WriteVRAM_128K
+                                     36 	.globl _VDP_FillVRAM_16K
+                                     37 	.globl _VDP_RegWriteBakMask
+                                     38 	.globl _VDP_RegWrite
+                                     39 	.globl _Bios_Exit
+                                     40 	.globl _Bios_SetHookCallback
+                                     41 	.globl _g_LiveTimeLevel
+                                     42 	.globl _g_LiveTime
+                                     43 	.globl _g_HelpCounter
+                                     44 	.globl _g_FireTileState
+                                     45 	.globl _g_CurrentRoomIndex
+                                     46 	.globl _g_RoomsCount
+                                     47 	.globl _g_CurrentRoomId
+                                     48 	.globl _g_6thFrameCount
+                                     49 	.globl _g_VBlank
+                                     50 	.globl _g_MenuScrollingTextPosition
+                                     51 	.globl _g_MummyMovementEnabled
+                                     52 	.globl _g_RoomHasKey
+                                     53 	.globl _g_exitOpen
+                                     54 	.globl _g_Keys
+                                     55 	.globl _g_Lives
+                                     56 	.globl _g_ExitRoomDirection
+                                     57 	.globl _g_ExitRoomId
+                                     58 	.globl _g_ExitDirection
+                                     59 	.globl _g_ExitRoom
+                                     60 	.globl _g_Explorer
+                                     61 	.globl _g_Timer
+                                     62 	.globl _g_Sam
+                                     63 	.globl _g_SLTSL
+                                     64 	.globl _g_GRPACY
+                                     65 	.globl _g_GRPACX
+                                     66 	.globl _g_LOGOPR
+                                     67 	.globl _g_CMASK
+                                     68 	.globl _g_CLOC
+                                     69 	.globl _g_FNKSTR
+                                     70 	.globl _g_ATRBYT
+                                     71 	.globl _g_BDRCLR
+                                     72 	.globl _g_BAKCLR
+                                     73 	.globl _g_FORCLR
+                                     74 	.globl _g_CSRX
+                                     75 	.globl _g_CSRY
+                                     76 	.globl _g_CLIKSW
+                                     77 	.globl _g_MLTPAT
+                                     78 	.globl _g_MLTATR
+                                     79 	.globl _g_MLTCGP
+                                     80 	.globl _g_MLTCOL
+                                     81 	.globl _g_MLTNAM
+                                     82 	.globl _g_GRPPAT
+                                     83 	.globl _g_GRPATR
+                                     84 	.globl _g_GRPCGP
+                                     85 	.globl _g_GRPCOL
+                                     86 	.globl _g_GRPNAM
+                                     87 	.globl _g_T32PAT
+                                     88 	.globl _g_T32ATR
+                                     89 	.globl _g_T32CGP
+                                     90 	.globl _g_T32COL
+                                     91 	.globl _g_T32NAM
+                                     92 	.globl _g_TXTPAT
+                                     93 	.globl _g_TXTATR
+                                     94 	.globl _g_TXTCGP
+                                     95 	.globl _g_TXTCOL
+                                     96 	.globl _g_TXTNAM
+                                     97 	.globl _g_CLMLST
+                                     98 	.globl _g_CRTCNT
+                                     99 	.globl _g_LINLEN
+                                    100 	.globl _g_LINL32
+                                    101 	.globl _g_LINL40
+                                    102 	.globl _g_ExitPalette
+                                    103 	.globl _g_MenuPalette
+                                    104 	.globl _g_GameOverPalette
+                                    105 	.globl _g_Palette
+                                    106 	.globl _g_BDOS
+                                    107 	.globl _g_MASTER
+                                    108 	.globl _g_RAMAD3
+                                    109 	.globl _g_RAMAD2
+                                    110 	.globl _g_RAMAD1
+                                    111 	.globl _g_RAMAD0
+                                    112 	.globl _g_BREAKV
+                                    113 	.globl _g_DISKVE
+                                    114 	.globl _g_KANJTABLE
+                                    115 	.globl _g_STRSRC
+                                    116 	.globl _g_SUBRID
+                                    117 	.globl _g_CHAR_16
+                                    118 	.globl _g_MSXMID
+                                    119 	.globl _g_MSXVER
+                                    120 	.globl _g_ROMVersion
+                                    121 	.globl _g_BASRVN
+                                    122 	.globl _g_VDP_DW
+                                    123 	.globl _g_VDP_DR
+                                    124 	.globl _g_CGTABL
+                                    125 	.globl _g_SVFFFD
+                                    126 	.globl _g_RG27SAV
+                                    127 	.globl _g_RG26SAV
+                                    128 	.globl _g_RG25SAV
+                                    129 	.globl _g_SVFFF8
+                                    130 	.globl _g_MINROM
+                                    131 	.globl _g_RG23SAV
+                                    132 	.globl _g_RG22SAV
+                                    133 	.globl _g_RG21SAV
+                                    134 	.globl _g_RG20SAV
+                                    135 	.globl _g_RG19SAV
+                                    136 	.globl _g_RG18SAV
+                                    137 	.globl _g_RG17SAV
+                                    138 	.globl _g_RG16SAV
+                                    139 	.globl _g_RG15SAV
+                                    140 	.globl _g_RG14SAV
+                                    141 	.globl _g_RG13SAV
+                                    142 	.globl _g_RG12SAV
+                                    143 	.globl _g_RG11SAV
+                                    144 	.globl _g_RG10SAV
+                                    145 	.globl _g_RG09SAV
+                                    146 	.globl _g_RG08SAV
+                                    147 	.globl _g_PROCNM
+                                    148 	.globl _g_SLTWRK
+                                    149 	.globl _g_SLTATR
+                                    150 	.globl _g_SLTTBL
+                                    151 	.globl _g_EXPTBL
+                                    152 	.globl _g_MNROM
+                                    153 	.globl _g_DRWANG
+                                    154 	.globl _g_DRWSCL
+                                    155 	.globl _g_DRWFLG
+                                    156 	.globl _g_GYPOS
+                                    157 	.globl _g_GXPOS
+                                    158 	.globl _g_BRDATR
+                                    159 	.globl _g_CASPRV
+                                    160 	.globl _g_OLDSCR
+                                    161 	.globl _g_SCRMOD
+                                    162 	.globl _g_FLBMEM
+                                    163 	.globl _g_KANAMD
+                                    164 	.globl _g_KANAST
+                                    165 	.globl _g_CAPST
+                                    166 	.globl _g_CSTYLE
+                                    167 	.globl _g_CSRSW
+                                    168 	.globl _g_INSFLG
+                                    169 	.globl _g_ESCCNT
+                                    170 	.globl _g_GRPHED
+                                    171 	.globl _g_WINWID
+                                    172 	.globl _g_LOWLIM
+                                    173 	.globl _g_INTCNT
+                                    174 	.globl _g_INTVAL
+                                    175 	.globl _g_JIFFY
+                                    176 	.globl _g_PADX
+                                    177 	.globl _g_PADY
+                                    178 	.globl _g_INTFLG
+                                    179 	.globl _g_RTYCNT
+                                    180 	.globl _g_TRPTBL
+                                    181 	.globl _g_HIMEM
+                                    182 	.globl _g_BOTTOM
+                                    183 	.globl _g_PATWRK
+                                    184 	.globl _g_LINWRK
+                                    185 	.globl _g_KEYBUF
+                                    186 	.globl _g_NEWKEY
+                                    187 	.globl _g_OLDKEY
+                                    188 	.globl _g_CLIKFL
+                                    189 	.globl _g_ONGSBF
+                                    190 	.globl _g_FNKFLG
+                                    191 	.globl _g_FNKSWI
+                                    192 	.globl _g_CODSAV
+                                    193 	.globl _g_FSTPOS
+                                    194 	.globl _g_LINTTB
+                                    195 	.globl _g_BASROM
+                                    196 	.globl _g_ENSTOP
+                                    197 	.globl _g_VCBC
+                                    198 	.globl _g_VCBB
+                                    199 	.globl _g_VCBA
+                                    200 	.globl _g_PLYCNT
+                                    201 	.globl _g_MUSICF
+                                    202 	.globl _g_QUEUEN
+                                    203 	.globl _g_MCLPTR
+                                    204 	.globl _g_MCLLEN
+                                    205 	.globl _g_SAVVOL
+                                    206 	.globl _g_VOICEN
+                                    207 	.globl _g_SAVSP
+                                    208 	.globl _g_PRSCNT
+                                    209 	.globl _g_LSTMOD
+                                    210 	.globl _g_LSTCOM
+                                    211 	.globl _g_COMMSK
+                                    212 	.globl _g_ESTBLS
+                                    213 	.globl _g_FLAGS
+                                    214 	.globl _g_ERRORS
+                                    215 	.globl _g_DATCNT
+                                    216 	.globl _g_DEVNUM
+                                    217 	.globl _g_OLDINT
+                                    218 	.globl _g_OLDSTT
+                                    219 	.globl _g_MEXBIh
+                                    220 	.globl _g_RSIQLN
+                                    221 	.globl _g_RSFCB
+                                    222 	.globl _g_TOCNT
+                                    223 	.globl _g_RSTMP
+                                    224 	.globl _g_YSAVE
+                                    225 	.globl _g_XSAVE
+                                    226 	.globl _g_NORUSE
+                                    227 	.globl _g_MODE
+                                    228 	.globl _g_ROMA
+                                    229 	.globl _g_CHRCNT
+                                    230 	.globl _g_EXBRSA
+                                    231 	.globl _g_AVCSAV
+                                    232 	.globl _g_ACPAGE
+                                    233 	.globl _g_DPPAGE
+                                    234 	.globl _g_RS2IQ
+                                    235 	.globl _g_VOICCQ
+                                    236 	.globl _g_VOICBQ
+                                    237 	.globl _g_VOICAQ
+                                    238 	.globl _g_QUEBAK
+                                    239 	.globl _g_QUETAB
+                                    240 	.globl _g_ASPCT2
+                                    241 	.globl _g_ASPCT1
+                                    242 	.globl _g_HEADER
+                                    243 	.globl _g_HIGH
+                                    244 	.globl _g_LOW
+                                    245 	.globl _g_CS240
+                                    246 	.globl _g_CS120
+                                    247 	.globl _g_GETPNT
+                                    248 	.globl _g_PUTPNT
+                                    249 	.globl _g_REPCNT
+                                    250 	.globl _g_SCNCNT
+                                    251 	.globl _g_FRCNEW
+                                    252 	.globl _g_QUEUES
+                                    253 	.globl _g_MINUPD
+                                    254 	.globl _g_MAXUPD
+                                    255 	.globl _g_TRGFLG
+                                    256 	.globl _g_STATFL
+                                    257 	.globl _g_RG7SAV
+                                    258 	.globl _g_RG6SAV
+                                    259 	.globl _g_RG5SAV
+                                    260 	.globl _g_RG4SAV
+                                    261 	.globl _g_RG3SAV
+                                    262 	.globl _g_RG2SAV
+                                    263 	.globl _g_RG1SAV
+                                    264 	.globl _g_RG0SAV
+                                    265 	.globl _g_CNSDFG
+                                    266 	.globl _g_USRTAB
+                                    267 	.globl _g_CLPRIM
+                                    268 	.globl _g_WRPRIM
+                                    269 	.globl _g_RDPRIM
+                                    270 	.globl _ShowMenu
+                                    271 	.globl _CheckControllerTriggerButtonPressed
+                                    272 	.globl _MazeExit
+                                    273 	.globl _PutSamSprite
+                                    274 	.globl _WaitVBlank
+                                    275 	.globl _VSyncCallback
+                                    276 	.globl _PlaySound
+                                    277 	.globl _GameStart
+                                    278 	.globl _CallSegmentFunction
+                                    279 	.globl _main
+                                    280 ;--------------------------------------------------------
+                                    281 ; special function registers
+                                    282 ;--------------------------------------------------------
+                         000000A8   283 _g_PortPrimarySlot	=	0x00a8
+                         000000A9   284 _g_PortReadKeyboard	=	0x00a9
+                         000000AA   285 _g_PortAccessKeyboard	=	0x00aa
+                         000000AB   286 _g_PortControl	=	0x00ab
+                         00000098   287 _g_VDP_DataPort	=	0x0098
+                         00000099   288 _g_VDP_RegPort	=	0x0099
+                         00000099   289 _g_VDP_AddrPort	=	0x0099
+                         00000099   290 _g_VDP_StatPort	=	0x0099
+                         0000009A   291 _g_VDP_PalPort	=	0x009a
+                         0000009B   292 _g_VDP_IRegPort	=	0x009b
+                         000000A0   293 _g_PSG_RegPort	=	0x00a0
+                         000000A1   294 _g_PSG_DataPort	=	0x00a1
+                         000000A2   295 _g_PSG_StatPort	=	0x00a2
+                         00000010   296 _g_PSG_Ext_RegPort	=	0x0010
+                         00000011   297 _g_PSG_Ext_DataPort	=	0x0011
+                         00000012   298 _g_PSG_Ext_StatPort	=	0x0012
+                         0000007C   299 _g_MSXMusic_IndexPort	=	0x007c
+                         0000007D   300 _g_MSXMusic_DataPort	=	0x007d
+                         000000C0   301 _g_MSXAudio_IndexPort	=	0x00c0
+                         000000C1   302 _g_MSXAudio_DataPort	=	0x00c1
+                         000000C2   303 _g_MSXAudio_IndexPort2	=	0x00c2
+                         000000C3   304 _g_MSXAudio_DataPort2	=	0x00c3
+                         000000B4   305 _g_RTC_AddrPort	=	0x00b4
+                         000000B5   306 _g_RTC_DataPort	=	0x00b5
+                                    307 ;--------------------------------------------------------
+                                    308 ; ram data
+                                    309 ;--------------------------------------------------------
+                                    310 	.area _DATA
+                         0000F3AE   311 _g_LINL40	=	0xf3ae
+                         0000F3AF   312 _g_LINL32	=	0xf3af
+                         0000F3B0   313 _g_LINLEN	=	0xf3b0
+                         0000F3B1   314 _g_CRTCNT	=	0xf3b1
+                         0000F3B2   315 _g_CLMLST	=	0xf3b2
+                         0000F3B3   316 _g_TXTNAM	=	0xf3b3
+                         0000F3B5   317 _g_TXTCOL	=	0xf3b5
+                         0000F3B7   318 _g_TXTCGP	=	0xf3b7
+                         0000F3B9   319 _g_TXTATR	=	0xf3b9
+                         0000F3BB   320 _g_TXTPAT	=	0xf3bb
+                         0000F3BD   321 _g_T32NAM	=	0xf3bd
+                         0000F3BF   322 _g_T32COL	=	0xf3bf
+                         0000F3C1   323 _g_T32CGP	=	0xf3c1
+                         0000F3C3   324 _g_T32ATR	=	0xf3c3
+                         0000F3C5   325 _g_T32PAT	=	0xf3c5
+                         0000F3C7   326 _g_GRPNAM	=	0xf3c7
+                         0000F3C9   327 _g_GRPCOL	=	0xf3c9
+                         0000F3CB   328 _g_GRPCGP	=	0xf3cb
+                         0000F3CD   329 _g_GRPATR	=	0xf3cd
+                         0000F3CF   330 _g_GRPPAT	=	0xf3cf
+                         0000F3D1   331 _g_MLTNAM	=	0xf3d1
+                         0000F3D3   332 _g_MLTCOL	=	0xf3d3
+                         0000F3D5   333 _g_MLTCGP	=	0xf3d5
+                         0000F3D7   334 _g_MLTATR	=	0xf3d7
+                         0000F3D9   335 _g_MLTPAT	=	0xf3d9
+                         0000F3DB   336 _g_CLIKSW	=	0xf3db
+                         0000F3DC   337 _g_CSRY	=	0xf3dc
+                         0000F3DD   338 _g_CSRX	=	0xf3dd
+                         0000F3E9   339 _g_FORCLR	=	0xf3e9
+                         0000F3EA   340 _g_BAKCLR	=	0xf3ea
+                         0000F3EB   341 _g_BDRCLR	=	0xf3eb
+                         0000F3F2   342 _g_ATRBYT	=	0xf3f2
+                         0000F87F   343 _g_FNKSTR	=	0xf87f
+                         0000F92A   344 _g_CLOC	=	0xf92a
+                         0000F92C   345 _g_CMASK	=	0xf92c
+                         0000FB02   346 _g_LOGOPR	=	0xfb02
+                         0000FCB7   347 _g_GRPACX	=	0xfcb7
+                         0000FCB9   348 _g_GRPACY	=	0xfcb9
+                         0000FFFF   349 _g_SLTSL	=	0xffff
+    00000000                        350 _g_Sam::
+    00000000                        351 	.ds 5
+    00000005                        352 _g_Timer::
+    00000005                        353 	.ds 4
+    00000009                        354 _g_Explorer::
+    00000009                        355 	.ds 6
+    0000000F                        356 _g_ExitRoom::
+    0000000F                        357 	.ds 1
+    00000010                        358 _g_ExitDirection::
+    00000010                        359 	.ds 1
+    00000011                        360 _g_ExitRoomId::
+    00000011                        361 	.ds 1
+    00000012                        362 _g_ExitRoomDirection::
+    00000012                        363 	.ds 1
+    00000013                        364 _g_Lives::
+    00000013                        365 	.ds 1
+    00000014                        366 _g_Keys::
+    00000014                        367 	.ds 4
+    00000018                        368 _g_exitOpen::
+    00000018                        369 	.ds 1
+    00000019                        370 _g_RoomHasKey::
+    00000019                        371 	.ds 1
+    0000001A                        372 _g_MummyMovementEnabled::
+    0000001A                        373 	.ds 1
+    0000001B                        374 _g_MenuScrollingTextPosition::
+    0000001B                        375 	.ds 1
+                                    376 ;--------------------------------------------------------
+                                    377 ; ram data
+                                    378 ;--------------------------------------------------------
+                                    379 	.area _INITIALIZED
+    00000000                        380 _g_VBlank::
+    00000000                        381 	.ds 1
+    00000001                        382 _g_6thFrameCount::
+    00000001                        383 	.ds 1
+    00000002                        384 _g_CurrentRoomId::
+    00000002                        385 	.ds 1
+    00000003                        386 _g_RoomsCount::
+    00000003                        387 	.ds 1
+    00000004                        388 _g_CurrentRoomIndex::
+    00000004                        389 	.ds 2
+    00000006                        390 _g_FireTileState::
+    00000006                        391 	.ds 1
+    00000007                        392 _g_HelpCounter::
+    00000007                        393 	.ds 1
+    00000008                        394 _g_LiveTime::
+    00000008                        395 	.ds 1
+    00000009                        396 _g_LiveTimeLevel::
+    00000009                        397 	.ds 1
+                                    398 ;--------------------------------------------------------
+                                    399 ; absolute external ram data
+                                    400 ;--------------------------------------------------------
+                                    401 	.area _DABS (ABS)
+                                    402 ;--------------------------------------------------------
+                                    403 ; global & static initialisations
+                                    404 ;--------------------------------------------------------
+                                    405 	.area _HOME
+                                    406 	.area _GSINIT
+                                    407 	.area _GSFINAL
+                                    408 	.area _GSINIT
+                                    409 ;--------------------------------------------------------
+                                    410 ; Home
+                                    411 ;--------------------------------------------------------
+                                    412 	.area _HOME
+                                    413 	.area _HOME
+                                    414 ;--------------------------------------------------------
+                                    415 ; code
+                                    416 ;--------------------------------------------------------
+                                    417 	.area _CODE
+                                    418 ;./samprexp.c:138: void ShowMenu(){
+                                    419 ;	---------------------------------
+                                    420 ; Function ShowMenu
+                                    421 ; ---------------------------------
+    00000000                        422 _ShowMenu::
+                                    423 ;./samprexp.c:139: VDP_SetPalette(g_MenuPalette);
+    00000000 21r0Br01         [10]  424 	ld	hl, #_g_MenuPalette
+    00000003 CDr00r00         [17]  425 	call	_VDP_SetPalette
+                                    426 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp.h:715: inline void VDP_SetColor(u8 color) { VDP_RegWrite(7, color); }
+    00000006 2E 0A            [ 7]  427 	ld	l, #0x0a
+                                    428 ;	spillPairReg hl
+                                    429 ;	spillPairReg hl
+    00000008 3E 07            [ 7]  430 	ld	a, #0x07
+    0000000A CDr00r00         [17]  431 	call	_VDP_RegWrite
+                                    432 ;./samprexp.c:146: Print_SetMode(PRINT_MODE_BITMAP);
+    0000000D AF               [ 4]  433 	xor	a, a
+    0000000E CDr00r00         [17]  434 	call	_Print_SetMode
+                                    435 ;./samprexp.c:148: VDP_FillVRAM_16K(10,0,0x600);
+    00000011 21 00 06         [10]  436 	ld	hl, #0x0600
+    00000014 E5               [11]  437 	push	hl
+    00000015 11 00 00         [10]  438 	ld	de, #0x0000
+    00000018 3E 0A            [ 7]  439 	ld	a, #0x0a
+    0000001A CDr00r00         [17]  440 	call	_VDP_FillVRAM_16K
+                                    441 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:105: g_VDP_Command.SX = sx;
+    0000001D 21 00 00         [10]  442 	ld	hl, #0x0000
+    00000020 22r00r00         [16]  443 	ld	(_g_VDP_Command), hl
+                                    444 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:106: g_VDP_Command.SY = sy;
+    00000023 22r02r00         [16]  445 	ld	((_g_VDP_Command + 2)), hl
+                                    446 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:107: g_VDP_Command.DX = dx;
+    00000026 22r04r00         [16]  447 	ld	((_g_VDP_Command + 4)), hl
+                                    448 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:108: g_VDP_Command.DY = dy;
+    00000029 2E D4            [ 7]  449 	ld	l, #0xd4
+    0000002B 22r06r00         [16]  450 	ld	((_g_VDP_Command + 6)), hl
+                                    451 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:109: g_VDP_Command.NX = nx;
+    0000002E 21 00 01         [10]  452 	ld	hl, #0x0100
+    00000031 22r08r00         [16]  453 	ld	((_g_VDP_Command + 8)), hl
+                                    454 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:110: g_VDP_Command.NY = ny;
+    00000034 21 08 00         [10]  455 	ld	hl, #0x0008
+    00000037 22r0Ar00         [16]  456 	ld	((_g_VDP_Command + 10)), hl
+                                    457 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:111: g_VDP_Command.ARG = arg; 
+    0000003A 01r0Dr00         [10]  458 	ld	bc, #_g_VDP_Command + 13
+    0000003D AF               [ 4]  459 	xor	a, a
+    0000003E 02               [ 7]  460 	ld	(bc), a
+                                    461 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:112: g_VDP_Command.CMD = VDP_CMD_HMMM;
+    0000003F 21r0Er00         [10]  462 	ld	hl, #(_g_VDP_Command + 14)
+    00000042 36 D0            [10]  463 	ld	(hl), #0xd0
+                                    464 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:113: VPD_CommandSetupR32();
+    00000044 C5               [11]  465 	push	bc
+    00000045 CDr00r00         [17]  466 	call	_VPD_CommandSetupR32
+    00000048 C1               [10]  467 	pop	bc
+                                    468 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:105: g_VDP_Command.SX = sx;
+    00000049 21 00 00         [10]  469 	ld	hl, #0x0000
+    0000004C 22r00r00         [16]  470 	ld	(_g_VDP_Command), hl
+                                    471 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:106: g_VDP_Command.SY = sy;
+    0000004F 22r02r00         [16]  472 	ld	((_g_VDP_Command + 2)), hl
+                                    473 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:107: g_VDP_Command.DX = dx;
+    00000052 22r04r00         [16]  474 	ld	((_g_VDP_Command + 4)), hl
+                                    475 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:108: g_VDP_Command.DY = dy;
+    00000055 2E D8            [ 7]  476 	ld	l, #0xd8
+    00000057 22r06r00         [16]  477 	ld	((_g_VDP_Command + 6)), hl
+                                    478 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:109: g_VDP_Command.NX = nx;
+    0000005A 21 00 01         [10]  479 	ld	hl, #0x0100
+    0000005D 22r08r00         [16]  480 	ld	((_g_VDP_Command + 8)), hl
+                                    481 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:110: g_VDP_Command.NY = ny;
+    00000060 21 08 00         [10]  482 	ld	hl, #0x0008
+    00000063 22r0Ar00         [16]  483 	ld	((_g_VDP_Command + 10)), hl
+                                    484 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:111: g_VDP_Command.ARG = arg; 
+    00000066 AF               [ 4]  485 	xor	a, a
+    00000067 02               [ 7]  486 	ld	(bc), a
+                                    487 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:112: g_VDP_Command.CMD = VDP_CMD_HMMM;
+    00000068 21r0Er00         [10]  488 	ld	hl, #(_g_VDP_Command + 14)
+    0000006B 36 D0            [10]  489 	ld	(hl), #0xd0
+                                    490 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp_inl.h:113: VPD_CommandSetupR32();
+    0000006D CDr00r00         [17]  491 	call	_VPD_CommandSetupR32
+                                    492 ;./samprexp.c:151: CallSegmentFunction(5,InitMenuCharacters);
+    00000070 11r00r00         [10]  493 	ld	de, #_InitMenuCharacters
+    00000073 3E 05            [ 7]  494 	ld	a, #0x05
+    00000075 CDrD3r04         [17]  495 	call	_CallSegmentFunction
+                                    496 ;./samprexp.c:153: SET_BANK_SEGMENT(1, 9);
+    00000078 21r00r00         [10]  497 	ld	hl, #_g_Bank1Segment
+    0000007B 36 09            [10]  498 	ld	(hl), #0x09
+    0000007D 21 FF 77         [10]  499 	ld	hl, #0x77ff
+    00000080 36 09            [10]  500 	ld	(hl), #0x09
+                                    501 ;./samprexp.c:154: VDP_WriteVRAM_128K(g_MenuImage1,0,0,100*128);
+    00000082 21 00 32         [10]  502 	ld	hl, #0x3200
+    00000085 E5               [11]  503 	push	hl
+    00000086 AF               [ 4]  504 	xor	a, a
+    00000087 F5               [11]  505 	push	af
+    00000088 33               [ 6]  506 	inc	sp
+    00000089 11 00 00         [10]  507 	ld	de, #0x0000
+    0000008C 21r00r00         [10]  508 	ld	hl, #_g_MenuImage1
+    0000008F CDr00r00         [17]  509 	call	_VDP_WriteVRAM_128K
+                                    510 ;./samprexp.c:155: SET_BANK_SEGMENT(1, 10);
+    00000092 21r00r00         [10]  511 	ld	hl, #_g_Bank1Segment
+    00000095 36 0A            [10]  512 	ld	(hl), #0x0a
+    00000097 21 FF 77         [10]  513 	ld	hl, #0x77ff
+    0000009A 36 0A            [10]  514 	ld	(hl), #0x0a
+                                    515 ;./samprexp.c:156: VDP_WriteVRAM_128K(g_MenuImage2,0x3200,0,100*128);
+    0000009C 21 00 32         [10]  516 	ld	hl, #0x3200
+    0000009F E5               [11]  517 	push	hl
+    000000A0 AF               [ 4]  518 	xor	a, a
+    000000A1 F5               [11]  519 	push	af
+    000000A2 33               [ 6]  520 	inc	sp
+    000000A3 11 00 32         [10]  521 	ld	de, #0x3200
+    000000A6 21r00r00         [10]  522 	ld	hl, #_g_MenuImage2
+    000000A9 CDr00r00         [17]  523 	call	_VDP_WriteVRAM_128K
+                                    524 ;./samprexp.c:163: SET_BANK_SEGMENT(1, 8);
+    000000AC 21r00r00         [10]  525 	ld	hl, #_g_Bank1Segment
+    000000AF 36 08            [10]  526 	ld	(hl), #0x08
+    000000B1 21 FF 77         [10]  527 	ld	hl, #0x77ff
+    000000B4 36 08            [10]  528 	ld	(hl), #0x08
+                                    529 ;./samprexp.c:164: PlayPT3Music(MUSIC_MENU);
+    000000B6 3E 01            [ 7]  530 	ld	a, #0x01
+    000000B8 CDr00r00         [17]  531 	call	_PlayPT3Music
+                                    532 ;./samprexp.c:165: SET_BANK_SEGMENT(1, 6);
+    000000BB FD 21r00r00      [14]  533 	ld	iy, #_g_Bank1Segment
+    000000BF FD 36 00 06      [19]  534 	ld	0 (iy), #0x06
+    000000C3 21 FF 77         [10]  535 	ld	hl, #0x77ff
+    000000C6 36 06            [10]  536 	ld	(hl), #0x06
+                                    537 ;./samprexp.c:166: MenuLoop();
+                                    538 ;./samprexp.c:167: }
+    000000C8 C3r00r00         [10]  539 	jp	_MenuLoop
+                         0000F380   540 _g_RDPRIM	=	0xf380
+                         0000F385   541 _g_WRPRIM	=	0xf385
+                         0000F38C   542 _g_CLPRIM	=	0xf38c
+                         0000F39A   543 _g_USRTAB	=	0xf39a
+                         0000F3DE   544 _g_CNSDFG	=	0xf3de
+                         0000F3DF   545 _g_RG0SAV	=	0xf3df
+                         0000F3E0   546 _g_RG1SAV	=	0xf3e0
+                         0000F3E1   547 _g_RG2SAV	=	0xf3e1
+                         0000F3E2   548 _g_RG3SAV	=	0xf3e2
+                         0000F3E3   549 _g_RG4SAV	=	0xf3e3
+                         0000F3E4   550 _g_RG5SAV	=	0xf3e4
+                         0000F3E5   551 _g_RG6SAV	=	0xf3e5
+                         0000F3E6   552 _g_RG7SAV	=	0xf3e6
+                         0000F3E7   553 _g_STATFL	=	0xf3e7
+                         0000F3E8   554 _g_TRGFLG	=	0xf3e8
+                         0000F3EC   555 _g_MAXUPD	=	0xf3ec
+                         0000F3EF   556 _g_MINUPD	=	0xf3ef
+                         0000F3F3   557 _g_QUEUES	=	0xf3f3
+                         0000F3F5   558 _g_FRCNEW	=	0xf3f5
+                         0000F3F6   559 _g_SCNCNT	=	0xf3f6
+                         0000F3F7   560 _g_REPCNT	=	0xf3f7
+                         0000F3F8   561 _g_PUTPNT	=	0xf3f8
+                         0000F3FA   562 _g_GETPNT	=	0xf3fa
+                         0000F3FC   563 _g_CS120	=	0xf3fc
+                         0000F401   564 _g_CS240	=	0xf401
+                         0000F406   565 _g_LOW	=	0xf406
+                         0000F408   566 _g_HIGH	=	0xf408
+                         0000F40A   567 _g_HEADER	=	0xf40a
+                         0000F40B   568 _g_ASPCT1	=	0xf40b
+                         0000F40D   569 _g_ASPCT2	=	0xf40d
+                         0000F959   570 _g_QUETAB	=	0xf959
+                         0000F971   571 _g_QUEBAK	=	0xf971
+                         0000F975   572 _g_VOICAQ	=	0xf975
+                         0000F9F5   573 _g_VOICBQ	=	0xf9f5
+                         0000FA75   574 _g_VOICCQ	=	0xfa75
+                         0000FAF5   575 _g_RS2IQ	=	0xfaf5
+                         0000FAF5   576 _g_DPPAGE	=	0xfaf5
+                         0000FAF6   577 _g_ACPAGE	=	0xfaf6
+                         0000FAF7   578 _g_AVCSAV	=	0xfaf7
+                         0000FAF8   579 _g_EXBRSA	=	0xfaf8
+                         0000FAF9   580 _g_CHRCNT	=	0xfaf9
+                         0000FAFA   581 _g_ROMA	=	0xfafa
+                         0000FAFC   582 _g_MODE	=	0xfafc
+                         0000FAFD   583 _g_NORUSE	=	0xfafd
+                         0000FAFE   584 _g_XSAVE	=	0xfafe
+                         0000FB00   585 _g_YSAVE	=	0xfb00
+                         0000FB03   586 _g_RSTMP	=	0xfb03
+                         0000FB03   587 _g_TOCNT	=	0xfb03
+                         0000FB04   588 _g_RSFCB	=	0xfb04
+                         0000FB06   589 _g_RSIQLN	=	0xfb06
+                         0000FB07   590 _g_MEXBIh	=	0xfb07
+                         0000FB0C   591 _g_OLDSTT	=	0xfb0c
+                         0000FB0C   592 _g_OLDINT	=	0xfb0c
+                         0000FB16   593 _g_DEVNUM	=	0xfb16
+                         0000FB17   594 _g_DATCNT	=	0xfb17
+                         0000FB1A   595 _g_ERRORS	=	0xfb1a
+                         0000FB1B   596 _g_FLAGS	=	0xfb1b
+                         0000FB1C   597 _g_ESTBLS	=	0xfb1c
+                         0000FB1D   598 _g_COMMSK	=	0xfb1d
+                         0000FB1E   599 _g_LSTCOM	=	0xfb1e
+                         0000FB1F   600 _g_LSTMOD	=	0xfb1f
+                         0000FB35   601 _g_PRSCNT	=	0xfb35
+                         0000FB36   602 _g_SAVSP	=	0xfb36
+                         0000FB38   603 _g_VOICEN	=	0xfb38
+                         0000FB39   604 _g_SAVVOL	=	0xfb39
+                         0000FB3B   605 _g_MCLLEN	=	0xfb3b
+                         0000FB3C   606 _g_MCLPTR	=	0xfb3c
+                         0000FB3E   607 _g_QUEUEN	=	0xfb3e
+                         0000FB3F   608 _g_MUSICF	=	0xfb3f
+                         0000FB40   609 _g_PLYCNT	=	0xfb40
+                         0000FB41   610 _g_VCBA	=	0xfb41
+                         0000FB66   611 _g_VCBB	=	0xfb66
+                         0000FB8B   612 _g_VCBC	=	0xfb8b
+                         0000FBB0   613 _g_ENSTOP	=	0xfbb0
+                         0000FBB1   614 _g_BASROM	=	0xfbb1
+                         0000FBB2   615 _g_LINTTB	=	0xfbb2
+                         0000FBCA   616 _g_FSTPOS	=	0xfbca
+                         0000FBCC   617 _g_CODSAV	=	0xfbcc
+                         0000FBCD   618 _g_FNKSWI	=	0xfbcd
+                         0000FBCE   619 _g_FNKFLG	=	0xfbce
+                         0000FBD8   620 _g_ONGSBF	=	0xfbd8
+                         0000FBD9   621 _g_CLIKFL	=	0xfbd9
+                         0000FBDA   622 _g_OLDKEY	=	0xfbda
+                         0000FBE5   623 _g_NEWKEY	=	0xfbe5
+                         0000FBF0   624 _g_KEYBUF	=	0xfbf0
+                         0000FC18   625 _g_LINWRK	=	0xfc18
+                         0000FC40   626 _g_PATWRK	=	0xfc40
+                         0000FC48   627 _g_BOTTOM	=	0xfc48
+                         0000FC4A   628 _g_HIMEM	=	0xfc4a
+                         0000FC4C   629 _g_TRPTBL	=	0xfc4c
+                         0000FC9A   630 _g_RTYCNT	=	0xfc9a
+                         0000FC9B   631 _g_INTFLG	=	0xfc9b
+                         0000FC9C   632 _g_PADY	=	0xfc9c
+                         0000FC9D   633 _g_PADX	=	0xfc9d
+                         0000FC9E   634 _g_JIFFY	=	0xfc9e
+                         0000FCA0   635 _g_INTVAL	=	0xfca0
+                         0000FCA2   636 _g_INTCNT	=	0xfca2
+                         0000FCA4   637 _g_LOWLIM	=	0xfca4
+                         0000FCA5   638 _g_WINWID	=	0xfca5
+                         0000FCA6   639 _g_GRPHED	=	0xfca6
+                         0000FCA7   640 _g_ESCCNT	=	0xfca7
+                         0000FCA8   641 _g_INSFLG	=	0xfca8
+                         0000FCA9   642 _g_CSRSW	=	0xfca9
+                         0000FCAA   643 _g_CSTYLE	=	0xfcaa
+                         0000FCAB   644 _g_CAPST	=	0xfcab
+                         0000FCAC   645 _g_KANAST	=	0xfcac
+                         0000FCAD   646 _g_KANAMD	=	0xfcad
+                         0000FCAE   647 _g_FLBMEM	=	0xfcae
+                         0000FCAF   648 _g_SCRMOD	=	0xfcaf
+                         0000FCB0   649 _g_OLDSCR	=	0xfcb0
+                         0000FCB1   650 _g_CASPRV	=	0xfcb1
+                         0000FCB2   651 _g_BRDATR	=	0xfcb2
+                         0000FCB3   652 _g_GXPOS	=	0xfcb3
+                         0000FCB5   653 _g_GYPOS	=	0xfcb5
+                         0000FCBB   654 _g_DRWFLG	=	0xfcbb
+                         0000FCBC   655 _g_DRWSCL	=	0xfcbc
+                         0000FCBD   656 _g_DRWANG	=	0xfcbd
+                         0000FCC1   657 _g_MNROM	=	0xfcc1
+                         0000FCC1   658 _g_EXPTBL	=	0xfcc1
+                         0000FCC5   659 _g_SLTTBL	=	0xfcc5
+                         0000FCC9   660 _g_SLTATR	=	0xfcc9
+                         0000FD09   661 _g_SLTWRK	=	0xfd09
+                         0000FD89   662 _g_PROCNM	=	0xfd89
+                         0000FFE7   663 _g_RG08SAV	=	0xffe7
+                         0000FFE8   664 _g_RG09SAV	=	0xffe8
+                         0000FFE9   665 _g_RG10SAV	=	0xffe9
+                         0000FFEA   666 _g_RG11SAV	=	0xffea
+                         0000FFEB   667 _g_RG12SAV	=	0xffeb
+                         0000FFEC   668 _g_RG13SAV	=	0xffec
+                         0000FFED   669 _g_RG14SAV	=	0xffed
+                         0000FFEE   670 _g_RG15SAV	=	0xffee
+                         0000FFEF   671 _g_RG16SAV	=	0xffef
+                         0000FFF0   672 _g_RG17SAV	=	0xfff0
+                         0000FFF1   673 _g_RG18SAV	=	0xfff1
+                         0000FFF2   674 _g_RG19SAV	=	0xfff2
+                         0000FFF3   675 _g_RG20SAV	=	0xfff3
+                         0000FFF4   676 _g_RG21SAV	=	0xfff4
+                         0000FFF5   677 _g_RG22SAV	=	0xfff5
+                         0000FFF6   678 _g_RG23SAV	=	0xfff6
+                         0000FFF7   679 _g_MINROM	=	0xfff7
+                         0000FFF8   680 _g_SVFFF8	=	0xfff8
+                         0000FFFA   681 _g_RG25SAV	=	0xfffa
+                         0000FFFB   682 _g_RG26SAV	=	0xfffb
+                         0000FFFC   683 _g_RG27SAV	=	0xfffc
+                         0000FFFD   684 _g_SVFFFD	=	0xfffd
+                         00000004   685 _g_CGTABL	=	0x0004
+                         00000006   686 _g_VDP_DR	=	0x0006
+                         00000007   687 _g_VDP_DW	=	0x0007
+                         0000002B   688 _g_BASRVN	=	0x002b
+                         0000002B   689 _g_ROMVersion	=	0x002b
+                         0000002D   690 _g_MSXVER	=	0x002d
+                         0000002E   691 _g_MSXMID	=	0x002e
+                         00000034   692 _g_CHAR_16	=	0x0034
+                         00000000   693 _g_SUBRID	=	0x0000
+                         00000002   694 _g_STRSRC	=	0x0002
+                         0000F30F   695 _g_KANJTABLE	=	0xf30f
+                         0000F323   696 _g_DISKVE	=	0xf323
+                         0000F325   697 _g_BREAKV	=	0xf325
+                         0000F341   698 _g_RAMAD0	=	0xf341
+                         0000F342   699 _g_RAMAD1	=	0xf342
+                         0000F343   700 _g_RAMAD2	=	0xf343
+                         0000F344   701 _g_RAMAD3	=	0xf344
+                         0000F348   702 _g_MASTER	=	0xf348
+                         0000F37D   703 _g_BDOS	=	0xf37d
+    000000CB                        704 _g_Palette:
+    000000CB 00                     705 	.db #0x00	; 0
+    000000CC 00                     706 	.db #0x00	; 0
+    000000CD 52                     707 	.db #0x52	; 82	'R'
+    000000CE 04                     708 	.db #0x04	; 4
+    000000CF 10                     709 	.db #0x10	; 16
+    000000D0 00                     710 	.db #0x00	; 0
+    000000D1 36                     711 	.db #0x36	; 54	'6'
+    000000D2 03                     712 	.db #0x03	; 3
+    000000D3 32                     713 	.db #0x32	; 50	'2'
+    000000D4 01                     714 	.db #0x01	; 1
+    000000D5 35                     715 	.db #0x35	; 53	'5'
+    000000D6 02                     716 	.db #0x02	; 2
+    000000D7 64                     717 	.db #0x64	; 100	'd'
+    000000D8 04                     718 	.db #0x04	; 4
+    000000D9 56                     719 	.db #0x56	; 86	'V'
+    000000DA 04                     720 	.db #0x04	; 4
+    000000DB 53                     721 	.db #0x53	; 83	'S'
+    000000DC 04                     722 	.db #0x04	; 4
+    000000DD 70                     723 	.db #0x70	; 112	'p'
+    000000DE 06                     724 	.db #0x06	; 6
+    000000DF 00                     725 	.db #0x00	; 0
+    000000E0 07                     726 	.db #0x07	; 7
+    000000E1 70                     727 	.db #0x70	; 112	'p'
+    000000E2 00                     728 	.db #0x00	; 0
+    000000E3 50                     729 	.db #0x50	; 80	'P'
+    000000E4 06                     730 	.db #0x06	; 6
+    000000E5 17                     731 	.db #0x17	; 23
+    000000E6 00                     732 	.db #0x00	; 0
+    000000E7 64                     733 	.db #0x64	; 100	'd'
+    000000E8 00                     734 	.db #0x00	; 0
+    000000E9 77                     735 	.db #0x77	; 119	'w'
+    000000EA 07                     736 	.db #0x07	; 7
+    000000EB                        737 _g_GameOverPalette:
+    000000EB 00                     738 	.db #0x00	; 0
+    000000EC 00                     739 	.db #0x00	; 0
+    000000ED 76                     740 	.db #0x76	; 118	'v'
+    000000EE 07                     741 	.db #0x07	; 7
+    000000EF 75                     742 	.db #0x75	; 117	'u'
+    000000F0 06                     743 	.db #0x06	; 6
+    000000F1 42                     744 	.db #0x42	; 66	'B'
+    000000F2 03                     745 	.db #0x03	; 3
+    000000F3 31                     746 	.db #0x31	; 49	'1'
+    000000F4 02                     747 	.db #0x02	; 2
+    000000F5 32                     748 	.db #0x32	; 50	'2'
+    000000F6 02                     749 	.db #0x02	; 2
+    000000F7 50                     750 	.db #0x50	; 80	'P'
+    000000F8 02                     751 	.db #0x02	; 2
+    000000F9 64                     752 	.db #0x64	; 100	'd'
+    000000FA 05                     753 	.db #0x05	; 5
+    000000FB 54                     754 	.db #0x54	; 84	'T'
+    000000FC 05                     755 	.db #0x05	; 5
+    000000FD 21                     756 	.db #0x21	; 33
+    000000FE 01                     757 	.db #0x01	; 1
+    000000FF 10                     758 	.db #0x10	; 16
+    00000100 00                     759 	.db #0x00	; 0
+    00000101 53                     760 	.db #0x53	; 83	'S'
+    00000102 04                     761 	.db #0x04	; 4
+    00000103 63                     762 	.db #0x63	; 99	'c'
+    00000104 05                     763 	.db #0x05	; 5
+    00000105 71                     764 	.db #0x71	; 113	'q'
+    00000106 04                     765 	.db #0x04	; 4
+    00000107 60                     766 	.db #0x60	; 96
+    00000108 03                     767 	.db #0x03	; 3
+    00000109 40                     768 	.db #0x40	; 64
+    0000010A 01                     769 	.db #0x01	; 1
+    0000010B                        770 _g_MenuPalette:
+    0000010B 00                     771 	.db #0x00	; 0
+    0000010C 00                     772 	.db #0x00	; 0
+    0000010D 73                     773 	.db #0x73	; 115	's'
+    0000010E 05                     774 	.db #0x05	; 5
+    0000010F 61                     775 	.db #0x61	; 97	'a'
+    00000110 04                     776 	.db #0x04	; 4
+    00000111 61                     777 	.db #0x61	; 97	'a'
+    00000112 02                     778 	.db #0x02	; 2
+    00000113 74                     779 	.db #0x74	; 116	't'
+    00000114 06                     780 	.db #0x06	; 6
+    00000115 76                     781 	.db #0x76	; 118	'v'
+    00000116 07                     782 	.db #0x07	; 7
+    00000117 75                     783 	.db #0x75	; 117	'u'
+    00000118 06                     784 	.db #0x06	; 6
+    00000119 51                     785 	.db #0x51	; 81	'Q'
+    0000011A 02                     786 	.db #0x02	; 2
+    0000011B 33                     787 	.db #0x33	; 51	'3'
+    0000011C 03                     788 	.db #0x03	; 3
+    0000011D 12                     789 	.db #0x12	; 18
+    0000011E 01                     790 	.db #0x01	; 1
+    0000011F 00                     791 	.db #0x00	; 0
+    00000120 00                     792 	.db #0x00	; 0
+    00000121 55                     793 	.db #0x55	; 85	'U'
+    00000122 06                     794 	.db #0x06	; 6
+    00000123 14                     795 	.db #0x14	; 20
+    00000124 03                     796 	.db #0x03	; 3
+    00000125 53                     797 	.db #0x53	; 83	'S'
+    00000126 04                     798 	.db #0x04	; 4
+    00000127 24                     799 	.db #0x24	; 36
+    00000128 04                     800 	.db #0x04	; 4
+    00000129 45                     801 	.db #0x45	; 69	'E'
+    0000012A 05                     802 	.db #0x05	; 5
+    0000012B                        803 _g_ExitPalette:
+    0000012B 00                     804 	.db #0x00	; 0
+    0000012C 00                     805 	.db #0x00	; 0
+    0000012D 31                     806 	.db #0x31	; 49	'1'
+    0000012E 01                     807 	.db #0x01	; 1
+    0000012F 40                     808 	.db #0x40	; 64
+    00000130 01                     809 	.db #0x01	; 1
+    00000131 11                     810 	.db #0x11	; 17
+    00000132 01                     811 	.db #0x01	; 1
+    00000133 01                     812 	.db #0x01	; 1
+    00000134 00                     813 	.db #0x00	; 0
+    00000135 61                     814 	.db #0x61	; 97	'a'
+    00000136 03                     815 	.db #0x03	; 3
+    00000137 71                     816 	.db #0x71	; 113	'q'
+    00000138 04                     817 	.db #0x04	; 4
+    00000139 50                     818 	.db #0x50	; 80	'P'
+    0000013A 02                     819 	.db #0x02	; 2
+    0000013B 42                     820 	.db #0x42	; 66	'B'
+    0000013C 03                     821 	.db #0x03	; 3
+    0000013D 53                     822 	.db #0x53	; 83	'S'
+    0000013E 04                     823 	.db #0x04	; 4
+    0000013F 74                     824 	.db #0x74	; 116	't'
+    00000140 06                     825 	.db #0x06	; 6
+    00000141 75                     826 	.db #0x75	; 117	'u'
+    00000142 07                     827 	.db #0x07	; 7
+    00000143 72                     828 	.db #0x72	; 114	'r'
+    00000144 05                     829 	.db #0x05	; 5
+    00000145 56                     830 	.db #0x56	; 86	'V'
+    00000146 07                     831 	.db #0x07	; 7
+    00000147 36                     832 	.db #0x36	; 54	'6'
+    00000148 06                     833 	.db #0x06	; 6
+    00000149 00                     834 	.db #0x00	; 0
+    0000014A 00                     835 	.db #0x00	; 0
+                                    836 ;./samprexp.c:169: bool CheckControllerTriggerButtonPressed(){
+                                    837 ;	---------------------------------
+                                    838 ; Function CheckControllerTriggerButtonPressed
+                                    839 ; ---------------------------------
+    0000014B                        840 _CheckControllerTriggerButtonPressed::
+                                    841 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios.h:371: inline bool Bios_GetJoystickTrigger(u8 trigger) { return ((u8(*)(u8))R_GTTRIG)(trigger); }
+    0000014B AF               [ 4]  842 	xor	a, a
+    0000014C CD D8 00         [17]  843 	call	0x00d8
+                                    844 ;./samprexp.c:170: if(Bios_GetJoystickTrigger(0)||Bios_GetJoystickTrigger(1)||Bios_GetJoystickTrigger(2)){
+    0000014F B7               [ 4]  845 	or	a, a
+    00000150 20 10            [12]  846 	jr	NZ, 00101$
+                                    847 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios.h:371: inline bool Bios_GetJoystickTrigger(u8 trigger) { return ((u8(*)(u8))R_GTTRIG)(trigger); }
+    00000152 3E 01            [ 7]  848 	ld	a, #0x01
+    00000154 CD D8 00         [17]  849 	call	0x00d8
+                                    850 ;./samprexp.c:170: if(Bios_GetJoystickTrigger(0)||Bios_GetJoystickTrigger(1)||Bios_GetJoystickTrigger(2)){
+    00000157 B7               [ 4]  851 	or	a, a
+    00000158 20 08            [12]  852 	jr	NZ, 00101$
+                                    853 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios.h:371: inline bool Bios_GetJoystickTrigger(u8 trigger) { return ((u8(*)(u8))R_GTTRIG)(trigger); }
+    0000015A 3E 02            [ 7]  854 	ld	a, #0x02
+    0000015C CD D8 00         [17]  855 	call	0x00d8
+                                    856 ;./samprexp.c:170: if(Bios_GetJoystickTrigger(0)||Bios_GetJoystickTrigger(1)||Bios_GetJoystickTrigger(2)){
+    0000015F B7               [ 4]  857 	or	a, a
+    00000160 28 03            [12]  858 	jr	Z, 00102$
+    00000162                        859 00101$:
+                                    860 ;./samprexp.c:171: return true;
+    00000162 3E 01            [ 7]  861 	ld	a, #0x01
+    00000164 C9               [10]  862 	ret
+    00000165                        863 00102$:
+                                    864 ;./samprexp.c:173: return false;
+    00000165 AF               [ 4]  865 	xor	a, a
+                                    866 ;./samprexp.c:174: }
+    00000166 C9               [10]  867 	ret
+                                    868 ;./samprexp.c:176: void MazeExit(){
+                                    869 ;	---------------------------------
+                                    870 ; Function MazeExit
+                                    871 ; ---------------------------------
+    00000167                        872 _MazeExit::
+                                    873 ;./samprexp.c:177: VDP_SetPalette(g_ExitPalette);
+    00000167 21r2Br01         [10]  874 	ld	hl, #_g_ExitPalette
+    0000016A CDr00r00         [17]  875 	call	_VDP_SetPalette
+                                    876 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp.h:715: inline void VDP_SetColor(u8 color) { VDP_RegWrite(7, color); }
+    0000016D 2E 0F            [ 7]  877 	ld	l, #0x0f
+                                    878 ;	spillPairReg hl
+                                    879 ;	spillPairReg hl
+    0000016F 3E 07            [ 7]  880 	ld	a, #0x07
+    00000171 CDr00r00         [17]  881 	call	_VDP_RegWrite
+                                    882 ;./samprexp.c:179: Print_SetMode(PRINT_MODE_BITMAP);
+    00000174 AF               [ 4]  883 	xor	a, a
+    00000175 CDr00r00         [17]  884 	call	_Print_SetMode
+                                    885 ;./samprexp.c:180: SET_BANK_SEGMENT(1, 11);
+    00000178 21r00r00         [10]  886 	ld	hl, #_g_Bank1Segment
+    0000017B 36 0B            [10]  887 	ld	(hl), #0x0b
+    0000017D 21 FF 77         [10]  888 	ld	hl, #0x77ff
+    00000180 36 0B            [10]  889 	ld	(hl), #0x0b
+                                    890 ;./samprexp.c:181: VDP_WriteVRAM_128K(g_ExitImage1,0,0,100*128);
+    00000182 21 00 32         [10]  891 	ld	hl, #0x3200
+    00000185 E5               [11]  892 	push	hl
+    00000186 AF               [ 4]  893 	xor	a, a
+    00000187 F5               [11]  894 	push	af
+    00000188 33               [ 6]  895 	inc	sp
+    00000189 11 00 00         [10]  896 	ld	de, #0x0000
+    0000018C 21r00r00         [10]  897 	ld	hl, #_g_ExitImage1
+    0000018F CDr00r00         [17]  898 	call	_VDP_WriteVRAM_128K
+                                    899 ;./samprexp.c:182: SET_BANK_SEGMENT(1, 12);
+    00000192 21r00r00         [10]  900 	ld	hl, #_g_Bank1Segment
+    00000195 36 0C            [10]  901 	ld	(hl), #0x0c
+    00000197 21 FF 77         [10]  902 	ld	hl, #0x77ff
+    0000019A 36 0C            [10]  903 	ld	(hl), #0x0c
+                                    904 ;./samprexp.c:183: VDP_WriteVRAM_128K(g_ExitImage2,0x3200,0,100*128);
+    0000019C 21 00 32         [10]  905 	ld	hl, #0x3200
+    0000019F E5               [11]  906 	push	hl
+    000001A0 AF               [ 4]  907 	xor	a, a
+    000001A1 F5               [11]  908 	push	af
+    000001A2 33               [ 6]  909 	inc	sp
+    000001A3 11 00 32         [10]  910 	ld	de, #0x3200
+    000001A6 21r00r00         [10]  911 	ld	hl, #_g_ExitImage2
+    000001A9 CDr00r00         [17]  912 	call	_VDP_WriteVRAM_128K
+                                    913 ;./samprexp.c:184: VDP_FillVRAM_128K(15,0x6400,0,128*12);
+    000001AC 21 00 06         [10]  914 	ld	hl, #0x0600
+    000001AF E5               [11]  915 	push	hl
+    000001B0 AF               [ 4]  916 	xor	a, a
+    000001B1 F5               [11]  917 	push	af
+    000001B2 33               [ 6]  918 	inc	sp
+    000001B3 11 00 64         [10]  919 	ld	de, #0x6400
+    000001B6 3E 0F            [ 7]  920 	ld	a, #0x0f
+    000001B8 CDr00r00         [17]  921 	call	_VDP_FillVRAM_128K
+                                    922 ;./samprexp.c:185: SET_BANK_SEGMENT(1, 6);
+    000001BB 21r00r00         [10]  923 	ld	hl, #_g_Bank1Segment
+    000001BE 36 06            [10]  924 	ld	(hl), #0x06
+    000001C0 21 FF 77         [10]  925 	ld	hl, #0x77ff
+    000001C3 36 06            [10]  926 	ld	(hl), #0x06
+                                    927 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/print.h:226: g_PrintData.CursorX = x;
+    000001C5 21 00 00         [10]  928 	ld	hl, #0x0000
+    000001C8 22r05r00         [16]  929 	ld	((_g_PrintData + 5)), hl
+                                    930 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/print.h:227: g_PrintData.CursorY = y;
+    000001CB 21r07r00         [10]  931 	ld	hl, #(_g_PrintData + 7)
+    000001CE 36 CA            [10]  932 	ld	(hl), #0xca
+                                    933 ;./samprexp.c:188: g_Sam.position.y=208;
+    000001D0 21 D0 00         [10]  934 	ld	hl, #0x00d0
+    000001D3 22r02r00         [16]  935 	ld	((_g_Sam + 2)), hl
+                                    936 ;./samprexp.c:189: PutSamSprite();
+    000001D6 CDrF9r01         [17]  937 	call	_PutSamSprite
+                                    938 ;./samprexp.c:190: CallSegmentFunction(5,ShowWinImage);
+    000001D9 11r00r00         [10]  939 	ld	de, #_ShowWinImage
+    000001DC 3E 05            [ 7]  940 	ld	a, #0x05
+    000001DE CDrD3r04         [17]  941 	call	_CallSegmentFunction
+                                    942 ;./samprexp.c:191: SET_BANK_SEGMENT(1, 8);
+    000001E1 21r00r00         [10]  943 	ld	hl, #_g_Bank1Segment
+    000001E4 36 08            [10]  944 	ld	(hl), #0x08
+    000001E6 21 FF 77         [10]  945 	ld	hl, #0x77ff
+    000001E9 36 08            [10]  946 	ld	(hl), #0x08
+                                    947 ;./samprexp.c:192: PlayPT3Music(MUSIC_WIN);
+    000001EB 3E 02            [ 7]  948 	ld	a, #0x02
+    000001ED CDr00r00         [17]  949 	call	_PlayPT3Music
+    000001F0                        950 00118$:
+                                    951 ;./samprexp.c:194: if(CheckControllerTriggerButtonPressed()){
+    000001F0 CDr4Br01         [17]  952 	call	_CheckControllerTriggerButtonPressed
+    000001F3 B7               [ 4]  953 	or	a, a
+    000001F4 28 FA            [12]  954 	jr	Z, 00118$
+                                    955 ;./samprexp.c:198: main();
+                                    956 ;./samprexp.c:199: }
+    000001F6 C3rEFr04         [10]  957 	jp	_main
+                                    958 ;./samprexp.c:201: void PutSamSprite(){
+                                    959 ;	---------------------------------
+                                    960 ; Function PutSamSprite
+                                    961 ; ---------------------------------
+    000001F9                        962 _PutSamSprite::
+    000001F9 DD E5            [15]  963 	push	ix
+    000001FB DD 21 00 00      [14]  964 	ld	ix,#0
+    000001FF DD 39            [15]  965 	add	ix,sp
+    00000201 F5               [11]  966 	push	af
+                                    967 ;./samprexp.c:202: u8 previousSegment = GET_BANK_SEGMENT(1);
+    00000202 3Ar00r00         [13]  968 	ld	a, (_g_Bank1Segment+0)
+    00000205 DD 77 FE         [19]  969 	ld	-2 (ix), a
+                                    970 ;./samprexp.c:203: SET_BANK_SEGMENT(1, 3); 
+    00000208 21r00r00         [10]  971 	ld	hl, #_g_Bank1Segment
+    0000020B 36 03            [10]  972 	ld	(hl), #0x03
+    0000020D 21 FF 77         [10]  973 	ld	hl, #0x77ff
+    00000210 36 03            [10]  974 	ld	(hl), #0x03
+                                    975 ;./samprexp.c:204: VDP_LoadSpritePattern(g_SamPrSprites+g_Sam.shape.current*4*32*2,0,16*4*2);
+    00000212 01r00r00         [10]  976 	ld	bc, #_g_SamPrSprites+0
+    00000215 3Ar04r00         [13]  977 	ld	a, (#_g_Sam + 4)
+    00000218 67               [ 4]  978 	ld	h, a
+                                    979 ;	spillPairReg hl
+                                    980 ;	spillPairReg hl
+    00000219 2E 00            [ 7]  981 	ld	l, #0x00
+                                    982 ;	spillPairReg hl
+                                    983 ;	spillPairReg hl
+    0000021B 09               [11]  984 	add	hl, bc
+    0000021C 11 00 80         [10]  985 	ld	de, #0x8000
+    0000021F D5               [11]  986 	push	de
+    00000220 CDr00r00         [17]  987 	call	_VDP_LoadSpritePattern
+                                    988 ;./samprexp.c:206: for(u8 i=0;i<4;i++){
+    00000223 0E 00            [ 7]  989 	ld	c, #0x00
+    00000225                        990 00109$:
+    00000225 79               [ 4]  991 	ld	a, c
+    00000226 D6 04            [ 7]  992 	sub	a, #0x04
+    00000228 30 4A            [12]  993 	jr	NC, 00105$
+                                    994 ;./samprexp.c:207: VDP_SetSpriteExUniColor(i,g_Sam.position.x,g_Sam.position.y,i*4,g_samSpritesColorsTop[i]);
+    0000022A 21r00r00         [10]  995 	ld	hl, #_g_samSpritesColorsTop
+    0000022D 06 00            [ 7]  996 	ld	b, #0x00
+    0000022F 09               [11]  997 	add	hl, bc
+    00000230 46               [ 7]  998 	ld	b, (hl)
+    00000231 79               [ 4]  999 	ld	a, c
+    00000232 87               [ 4] 1000 	add	a, a
+    00000233 87               [ 4] 1001 	add	a, a
+    00000234 21r02r00         [10] 1002 	ld	hl, #(_g_Sam + 2)
+    00000237 56               [ 7] 1003 	ld	d, (hl)
+    00000238 21r00r00         [10] 1004 	ld	hl, #_g_Sam
+    0000023B 6E               [ 7] 1005 	ld	l, (hl)
+                                   1006 ;	spillPairReg hl
+    0000023C C5               [11] 1007 	push	bc
+    0000023D C5               [11] 1008 	push	bc
+    0000023E 33               [ 6] 1009 	inc	sp
+    0000023F F5               [11] 1010 	push	af
+    00000240 33               [ 6] 1011 	inc	sp
+    00000241 D5               [11] 1012 	push	de
+    00000242 33               [ 6] 1013 	inc	sp
+    00000243 79               [ 4] 1014 	ld	a, c
+    00000244 CDr00r00         [17] 1015 	call	_VDP_SetSpriteExUniColor
+    00000247 C1               [10] 1016 	pop	bc
+                                   1017 ;./samprexp.c:208: VDP_SetSpriteExUniColor(i+4,g_Sam.position.x,g_Sam.position.y+16,(i+4)*4,g_samSpritesColorsBottom[i]);
+    00000248 21r00r00         [10] 1018 	ld	hl, #_g_samSpritesColorsBottom
+    0000024B 06 00            [ 7] 1019 	ld	b, #0x00
+    0000024D 09               [11] 1020 	add	hl, bc
+    0000024E 46               [ 7] 1021 	ld	b, (hl)
+    0000024F 79               [ 4] 1022 	ld	a, c
+    00000250 C6 04            [ 7] 1023 	add	a, #0x04
+    00000252 5F               [ 4] 1024 	ld	e, a
+    00000253 87               [ 4] 1025 	add	a, a
+    00000254 87               [ 4] 1026 	add	a, a
+    00000255 DD 77 FF         [19] 1027 	ld	-1 (ix), a
+    00000258 3Ar02r00         [13] 1028 	ld	a, (#(_g_Sam + 2) + 0)
+    0000025B C6 10            [ 7] 1029 	add	a, #0x10
+    0000025D 21r00r00         [10] 1030 	ld	hl, #_g_Sam
+    00000260 6E               [ 7] 1031 	ld	l, (hl)
+                                   1032 ;	spillPairReg hl
+    00000261 C5               [11] 1033 	push	bc
+    00000262 C5               [11] 1034 	push	bc
+    00000263 33               [ 6] 1035 	inc	sp
+    00000264 DD 66 FF         [19] 1036 	ld	h, -1 (ix)
+                                   1037 ;	spillPairReg hl
+                                   1038 ;	spillPairReg hl
+    00000267 E5               [11] 1039 	push	hl
+    00000268 33               [ 6] 1040 	inc	sp
+    00000269 F5               [11] 1041 	push	af
+    0000026A 33               [ 6] 1042 	inc	sp
+    0000026B 7B               [ 4] 1043 	ld	a, e
+    0000026C CDr00r00         [17] 1044 	call	_VDP_SetSpriteExUniColor
+    0000026F C1               [10] 1045 	pop	bc
+                                   1046 ;./samprexp.c:206: for(u8 i=0;i<4;i++){
+    00000270 0C               [ 4] 1047 	inc	c
+    00000271 C3r25r02         [10] 1048 	jp	00109$
+                                   1049 ;./samprexp.c:210: SET_BANK_SEGMENT(1, previousSegment); 
+    00000274                       1050 00105$:
+    00000274 DD 7E FE         [19] 1051 	ld	a, -2 (ix)
+    00000277 32r00r00         [13] 1052 	ld	(_g_Bank1Segment+0), a
+    0000027A 21 FF 77         [10] 1053 	ld	hl, #0x77ff
+    0000027D DD 7E FE         [19] 1054 	ld	a, -2 (ix)
+    00000280 77               [ 7] 1055 	ld	(hl), a
+                                   1056 ;./samprexp.c:211: }
+    00000281 DD F9            [10] 1057 	ld	sp, ix
+    00000283 DD E1            [14] 1058 	pop	ix
+    00000285 C9               [10] 1059 	ret
+                                   1060 ;./samprexp.c:213: void WaitVBlank(){
+                                   1061 ;	---------------------------------
+                                   1062 ; Function WaitVBlank
+                                   1063 ; ---------------------------------
+    00000286                       1064 _WaitVBlank::
+                                   1065 ;./samprexp.c:214: while(!g_VBlank) {}
+    00000286                       1066 00101$:
+    00000286 3Ar00r00         [13] 1067 	ld	a, (_g_VBlank+0)
+    00000289 B7               [ 4] 1068 	or	a, a
+    0000028A 28 FA            [12] 1069 	jr	Z, 00101$
+                                   1070 ;./samprexp.c:215: g_VBlank = false;
+    0000028C 21r00r00         [10] 1071 	ld	hl, #_g_VBlank
+    0000028F 36 00            [10] 1072 	ld	(hl), #0x00
+                                   1073 ;./samprexp.c:216: }
+    00000291 C9               [10] 1074 	ret
+                                   1075 ;./samprexp.c:218: void VSyncCallback()
+                                   1076 ;	---------------------------------
+                                   1077 ; Function VSyncCallback
+                                   1078 ; ---------------------------------
+    00000292                       1079 _VSyncCallback::
+                                   1080 ;./samprexp.c:220: g_VBlank = true;
+    00000292 21r00r00         [10] 1081 	ld	hl, #_g_VBlank
+    00000295 36 01            [10] 1082 	ld	(hl), #0x01
+                                   1083 ;./samprexp.c:222: g_6thFrameCount++;
+    00000297 FD 21r01r00      [14] 1084 	ld	iy, #_g_6thFrameCount
+    0000029B FD 34 00         [23] 1085 	inc	0 (iy)
+                                   1086 ;./samprexp.c:223: if (g_6thFrameCount == 6)
+    0000029E 3Ar01r00         [13] 1087 	ld	a, (_g_6thFrameCount+0)
+    000002A1 D6 06            [ 7] 1088 	sub	a, #0x06
+    000002A3 20 04            [12] 1089 	jr	NZ, 00102$
+                                   1090 ;./samprexp.c:224: g_6thFrameCount = 0;
+    000002A5 FD 36 00 00      [19] 1091 	ld	0 (iy), #0x00
+    000002A9                       1092 00102$:
+                                   1093 ;./samprexp.c:226: if (g_6thFrameCount)
+    000002A9 3Ar01r00         [13] 1094 	ld	a, (_g_6thFrameCount+0)
+    000002AC B7               [ 4] 1095 	or	a, a
+    000002AD C8               [11] 1096 	ret	Z
+                                   1097 ;./samprexp.c:228: g_Timer.vBlank++;
+    000002AE 01r05r00         [10] 1098 	ld	bc, #_g_Timer+0
+    000002B1 0A               [ 7] 1099 	ld	a, (bc)
+    000002B2 3C               [ 4] 1100 	inc	a
+    000002B3 02               [ 7] 1101 	ld	(bc), a
+                                   1102 ;./samprexp.c:229: if(g_Timer.vBlank==60){
+    000002B4 D6 3C            [ 7] 1103 	sub	a, #0x3c
+    000002B6 20 26            [12] 1104 	jr	NZ, 00110$
+                                   1105 ;./samprexp.c:231: g_Timer.vBlank=0;
+    000002B8 AF               [ 4] 1106 	xor	a, a
+    000002B9 02               [ 7] 1107 	ld	(bc), a
+                                   1108 ;./samprexp.c:232: if (g_Timer.seconds==59){
+    000002BA 01r06r00         [10] 1109 	ld	bc, #_g_Timer + 1
+    000002BD 0A               [ 7] 1110 	ld	a, (bc)
+    000002BE FE 3B            [ 7] 1111 	cp	a, #0x3b
+    000002C0 20 1A            [12] 1112 	jr	NZ, 00107$
+                                   1113 ;./samprexp.c:233: g_Timer.seconds=0;
+    000002C2 AF               [ 4] 1114 	xor	a, a
+    000002C3 02               [ 7] 1115 	ld	(bc), a
+                                   1116 ;./samprexp.c:234: if (g_Timer.minutes==59){
+    000002C4 01r07r00         [10] 1117 	ld	bc, #_g_Timer + 2
+    000002C7 0A               [ 7] 1118 	ld	a, (bc)
+    000002C8 FE 3B            [ 7] 1119 	cp	a, #0x3b
+    000002CA 20 0B            [12] 1120 	jr	NZ, 00104$
+                                   1121 ;./samprexp.c:235: g_Timer.minutes=0;
+    000002CC AF               [ 4] 1122 	xor	a, a
+    000002CD 02               [ 7] 1123 	ld	(bc), a
+                                   1124 ;./samprexp.c:236: g_Timer.houres++;
+    000002CE 01r08r00         [10] 1125 	ld	bc, #_g_Timer + 3
+    000002D1 0A               [ 7] 1126 	ld	a, (bc)
+    000002D2 3C               [ 4] 1127 	inc	a
+    000002D3 02               [ 7] 1128 	ld	(bc), a
+    000002D4 C3rDEr02         [10] 1129 	jp	00110$
+    000002D7                       1130 00104$:
+                                   1131 ;./samprexp.c:239: g_Timer.minutes++;
+    000002D7 3C               [ 4] 1132 	inc	a
+    000002D8 02               [ 7] 1133 	ld	(bc), a
+    000002D9 C3rDEr02         [10] 1134 	jp	00110$
+    000002DC                       1135 00107$:
+                                   1136 ;./samprexp.c:243: g_Timer.seconds++;
+    000002DC 3C               [ 4] 1137 	inc	a
+    000002DD 02               [ 7] 1138 	ld	(bc), a
+    000002DE                       1139 00110$:
+                                   1140 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/pt3/pt3_player.h:237: inline bool PT3_IsPlaying() { return (PT3_State & PT3_STATE_PLAY); }
+    000002DE 21r00r00         [10] 1141 	ld	hl, #_PT3_State
+    000002E1 CB 46            [12] 1142 	bit	0, (hl)
+    000002E3 C8               [11] 1143 	ret	Z
+                                   1144 ;./samprexp.c:247: if(PT3_IsPlaying()){
+                                   1145 ;./samprexp.c:248: u8 previousSegment = GET_BANK_SEGMENT(1);
+    000002E4 3Ar00r00         [13] 1146 	ld	a, (_g_Bank1Segment+0)
+    000002E7 4F               [ 4] 1147 	ld	c, a
+                                   1148 ;./samprexp.c:249: SET_BANK_SEGMENT(1, 8);
+    000002E8 21r00r00         [10] 1149 	ld	hl, #_g_Bank1Segment
+    000002EB 36 08            [10] 1150 	ld	(hl), #0x08
+    000002ED 21 FF 77         [10] 1151 	ld	hl, #0x77ff
+    000002F0 36 08            [10] 1152 	ld	(hl), #0x08
+                                   1153 ;./samprexp.c:250: PT3_Decode();	 
+    000002F2 C5               [11] 1154 	push	bc
+    000002F3 CDr00r00         [17] 1155 	call	_PT3_Decode
+    000002F6 CDr00r00         [17] 1156 	call	_ayFX_Update
+    000002F9 CDr00r00         [17] 1157 	call	_PT3_UpdatePSG
+    000002FC C1               [10] 1158 	pop	bc
+                                   1159 ;./samprexp.c:253: SET_BANK_SEGMENT(1, previousSegment);
+    000002FD 21r00r00         [10] 1160 	ld	hl, #_g_Bank1Segment
+    00000300 71               [ 7] 1161 	ld	(hl), c
+    00000301 21 FF 77         [10] 1162 	ld	hl, #0x77ff
+    00000304 71               [ 7] 1163 	ld	(hl), c
+                                   1164 ;./samprexp.c:259: }
+    00000305 C9               [10] 1165 	ret
+                                   1166 ;./samprexp.c:261: void PlaySound(u8 id, bool restartMusic, bool isStoppedMenuMusic,bool stopMusic){
+                                   1167 ;	---------------------------------
+                                   1168 ; Function PlaySound
+                                   1169 ; ---------------------------------
+    00000306                       1170 _PlaySound::
+    00000306 5F               [ 4] 1171 	ld	e, a
+    00000307 4D               [ 4] 1172 	ld	c, l
+                                   1173 ;./samprexp.c:262: u8 previousSegment = GET_BANK_SEGMENT(1);
+    00000308 3Ar00r00         [13] 1174 	ld	a, (_g_Bank1Segment+0)
+    0000030B 47               [ 4] 1175 	ld	b, a
+                                   1176 ;./samprexp.c:263: SET_BANK_SEGMENT(1, 8);
+    0000030C 21r00r00         [10] 1177 	ld	hl, #_g_Bank1Segment
+    0000030F 36 08            [10] 1178 	ld	(hl), #0x08
+    00000311 21 FF 77         [10] 1179 	ld	hl, #0x77ff
+    00000314 36 08            [10] 1180 	ld	(hl), #0x08
+                                   1181 ;./samprexp.c:264: if(stopMusic){
+    00000316 21 03 00         [10] 1182 	ld	hl, #3
+    00000319 39               [11] 1183 	add	hl, sp
+    0000031A 7E               [ 7] 1184 	ld	a, (hl)
+    0000031B B7               [ 4] 1185 	or	a, a
+    0000031C 28 07            [12] 1186 	jr	Z, 00105$
+                                   1187 ;./samprexp.c:265: StopPT3Music();
+    0000031E C5               [11] 1188 	push	bc
+    0000031F D5               [11] 1189 	push	de
+    00000320 CDr00r00         [17] 1190 	call	_StopPT3Music
+    00000323 D1               [10] 1191 	pop	de
+    00000324 C1               [10] 1192 	pop	bc
+    00000325                       1193 00105$:
+                                   1194 ;./samprexp.c:268: InizializeAYFX(id);
+    00000325 C5               [11] 1195 	push	bc
+    00000326 D5               [11] 1196 	push	de
+    00000327 7B               [ 4] 1197 	ld	a, e
+    00000328 CDr00r00         [17] 1198 	call	_InizializeAYFX
+    0000032B D1               [10] 1199 	pop	de
+    0000032C C1               [10] 1200 	pop	bc
+                                   1201 ;./samprexp.c:270: switch(id){
+    0000032D 7B               [ 4] 1202 	ld	a, e
+    0000032E B7               [ 4] 1203 	or	a, a
+    0000032F 28 0F            [12] 1204 	jr	Z, 00107$
+    00000331 1D               [ 4] 1205 	dec	e
+    00000332 20 15            [12] 1206 	jr	NZ, 00108$
+                                   1207 ;./samprexp.c:272: PlayBankSFX(9, 0);
+    00000334 C5               [11] 1208 	push	bc
+    00000335 2E 00            [ 7] 1209 	ld	l, #0x00
+                                   1210 ;	spillPairReg hl
+                                   1211 ;	spillPairReg hl
+    00000337 3E 09            [ 7] 1212 	ld	a, #0x09
+    00000339 CDr00r00         [17] 1213 	call	_PlayBankSFX
+    0000033C C1               [10] 1214 	pop	bc
+                                   1215 ;./samprexp.c:273: break;
+    0000033D C3r49r03         [10] 1216 	jp	00108$
+                                   1217 ;./samprexp.c:274: case SOUND_NEW_KEY:
+    00000340                       1218 00107$:
+                                   1219 ;./samprexp.c:275: PlayBankSFX(9, 0);
+    00000340 C5               [11] 1220 	push	bc
+    00000341 2E 00            [ 7] 1221 	ld	l, #0x00
+                                   1222 ;	spillPairReg hl
+                                   1223 ;	spillPairReg hl
+    00000343 3E 09            [ 7] 1224 	ld	a, #0x09
+    00000345 CDr00r00         [17] 1225 	call	_PlayBankSFX
+    00000348 C1               [10] 1226 	pop	bc
+                                   1227 ;./samprexp.c:277: }
+    00000349                       1228 00108$:
+                                   1229 ;./samprexp.c:278: if(! stopMusic && restartMusic){
+    00000349 FD 21 03 00      [14] 1230 	ld	iy, #3
+    0000034D FD 39            [15] 1231 	add	iy, sp
+    0000034F FD 7E 00         [19] 1232 	ld	a, 0 (iy)
+    00000352 B7               [ 4] 1233 	or	a,a
+    00000353 20 19            [12] 1234 	jr	NZ, 00115$
+    00000355 B1               [ 4] 1235 	or	a,c
+    00000356 28 16            [12] 1236 	jr	Z, 00115$
+                                   1237 ;./samprexp.c:280: if(isStoppedMenuMusic){
+    00000358 FD 7E FF         [19] 1238 	ld	a, -1 (iy)
+    0000035B B7               [ 4] 1239 	or	a, a
+    0000035C 28 0A            [12] 1240 	jr	Z, 00110$
+                                   1241 ;./samprexp.c:281: PlayPT3Music(MUSIC_MENU);
+    0000035E C5               [11] 1242 	push	bc
+    0000035F 3E 01            [ 7] 1243 	ld	a, #0x01
+    00000361 CDr00r00         [17] 1244 	call	_PlayPT3Music
+    00000364 C1               [10] 1245 	pop	bc
+    00000365 C3r6Er03         [10] 1246 	jp	00115$
+    00000368                       1247 00110$:
+                                   1248 ;./samprexp.c:284: PlayPT3Music(MUSIC_GAME);
+    00000368 C5               [11] 1249 	push	bc
+    00000369 AF               [ 4] 1250 	xor	a, a
+    0000036A CDr00r00         [17] 1251 	call	_PlayPT3Music
+    0000036D C1               [10] 1252 	pop	bc
+                                   1253 ;./samprexp.c:288: SET_BANK_SEGMENT(1,previousSegment);
+    0000036E                       1254 00115$:
+    0000036E FD 21r00r00      [14] 1255 	ld	iy, #_g_Bank1Segment
+    00000372 FD 70 00         [19] 1256 	ld	0 (iy), b
+    00000375 21 FF 77         [10] 1257 	ld	hl, #0x77ff
+    00000378 70               [ 7] 1258 	ld	(hl), b
+                                   1259 ;./samprexp.c:289: }
+    00000379 E1               [10] 1260 	pop	hl
+    0000037A F1               [10] 1261 	pop	af
+    0000037B E9               [ 4] 1262 	jp	(hl)
+                                   1263 ;./samprexp.c:291: void GameStart(){
+                                   1264 ;	---------------------------------
+                                   1265 ; Function GameStart
+                                   1266 ; ---------------------------------
+    0000037C                       1267 _GameStart::
+    0000037C DD E5            [15] 1268 	push	ix
+    0000037E DD 21 00 00      [14] 1269 	ld	ix,#0
+    00000382 DD 39            [15] 1270 	add	ix,sp
+    00000384 3B               [ 6] 1271 	dec	sp
+                                   1272 ;./samprexp.c:293: VDP_SetPalette(g_Palette);
+    00000385 21rCBr00         [10] 1273 	ld	hl, #_g_Palette
+    00000388 CDr00r00         [17] 1274 	call	_VDP_SetPalette
+                                   1275 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp.h:715: inline void VDP_SetColor(u8 color) { VDP_RegWrite(7, color); }
+    0000038B 2E 02            [ 7] 1276 	ld	l, #0x02
+                                   1277 ;	spillPairReg hl
+                                   1278 ;	spillPairReg hl
+    0000038D 3E 07            [ 7] 1279 	ld	a, #0x07
+    0000038F CDr00r00         [17] 1280 	call	_VDP_RegWrite
+                                   1281 ;./samprexp.c:295: u8 currentLives=g_Lives;
+    00000392 3Ar13r00         [13] 1282 	ld	a, (_g_Lives+0)
+    00000395 DD 77 FF         [19] 1283 	ld	-1 (ix), a
+                                   1284 ;./samprexp.c:296: g_LiveTimeLevel=0;
+    00000398 21r09r00         [10] 1285 	ld	hl, #_g_LiveTimeLevel
+    0000039B 36 00            [10] 1286 	ld	(hl), #0x00
+                                   1287 ;./samprexp.c:297: CallSegmentFunction(5,ShowLives);
+    0000039D 11r00r00         [10] 1288 	ld	de, #_ShowLives
+    000003A0 3E 05            [ 7] 1289 	ld	a, #0x05
+    000003A2 CDrD3r04         [17] 1290 	call	_CallSegmentFunction
+                                   1291 ;./samprexp.c:298: SET_BANK_SEGMENT(1, 8);
+    000003A5 21r00r00         [10] 1292 	ld	hl, #_g_Bank1Segment
+    000003A8 36 08            [10] 1293 	ld	(hl), #0x08
+    000003AA 21 FF 77         [10] 1294 	ld	hl, #0x77ff
+    000003AD 36 08            [10] 1295 	ld	(hl), #0x08
+                                   1296 ;./samprexp.c:299: PlayPT3Music(MUSIC_GAME);
+    000003AF AF               [ 4] 1297 	xor	a, a
+    000003B0 CDr00r00         [17] 1298 	call	_PlayPT3Music
+                                   1299 ;./samprexp.c:300: g_LiveTime=0;
+    000003B3 21r08r00         [10] 1300 	ld	hl, #_g_LiveTime
+    000003B6 36 00            [10] 1301 	ld	(hl), #0x00
+                                   1302 ;./samprexp.c:301: SET_BANK_SEGMENT(1, 6);
+    000003B8 21r00r00         [10] 1303 	ld	hl, #_g_Bank1Segment
+    000003BB 36 06            [10] 1304 	ld	(hl), #0x06
+    000003BD 21 FF 77         [10] 1305 	ld	hl, #0x77ff
+    000003C0 36 06            [10] 1306 	ld	(hl), #0x06
+    000003C2                       1307 00144$:
+                                   1308 ;./samprexp.c:304: if(currentLives!=g_Lives){
+    000003C2 3Ar13r00         [13] 1309 	ld	a, (_g_Lives+0)
+    000003C5 DD 96 FF         [19] 1310 	sub	a, -1 (ix)
+    000003C8 CAr4Ar04         [10] 1311 	jp	Z,00122$
+                                   1312 ;./samprexp.c:305: g_Sam.position.x=208;
+    000003CB 21 D0 00         [10] 1313 	ld	hl, #0x00d0
+    000003CE 22r00r00         [16] 1314 	ld	(_g_Sam), hl
+                                   1315 ;./samprexp.c:306: g_Sam.position.y=212;
+    000003D1 2E D4            [ 7] 1316 	ld	l, #0xd4
+    000003D3 22r02r00         [16] 1317 	ld	((_g_Sam + 2)), hl
+                                   1318 ;./samprexp.c:307: PutSamSprite();
+    000003D6 CDrF9r01         [17] 1319 	call	_PutSamSprite
+                                   1320 ;./samprexp.c:311: SET_BANK_SEGMENT(1, 14);
+    000003D9 21r00r00         [10] 1321 	ld	hl, #_g_Bank1Segment
+    000003DC 36 0E            [10] 1322 	ld	(hl), #0x0e
+    000003DE 21 FF 77         [10] 1323 	ld	hl, #0x77ff
+    000003E1 36 0E            [10] 1324 	ld	(hl), #0x0e
+                                   1325 ;./samprexp.c:312: VDP_WriteVRAM_128K(g_DeathImage1,0,0,100*128);
+    000003E3 21 00 32         [10] 1326 	ld	hl, #0x3200
+    000003E6 E5               [11] 1327 	push	hl
+    000003E7 AF               [ 4] 1328 	xor	a, a
+    000003E8 F5               [11] 1329 	push	af
+    000003E9 33               [ 6] 1330 	inc	sp
+    000003EA 11 00 00         [10] 1331 	ld	de, #0x0000
+    000003ED 21r00r00         [10] 1332 	ld	hl, #_g_DeathImage1
+    000003F0 CDr00r00         [17] 1333 	call	_VDP_WriteVRAM_128K
+                                   1334 ;./samprexp.c:313: SET_BANK_SEGMENT(1, 3);
+    000003F3 21r00r00         [10] 1335 	ld	hl, #_g_Bank1Segment
+    000003F6 36 03            [10] 1336 	ld	(hl), #0x03
+    000003F8 21 FF 77         [10] 1337 	ld	hl, #0x77ff
+    000003FB 36 03            [10] 1338 	ld	(hl), #0x03
+                                   1339 ;./samprexp.c:314: VDP_WriteVRAM_128K(g_DeathImage2,0x3200,0,60*128);
+    000003FD 21 00 1E         [10] 1340 	ld	hl, #0x1e00
+    00000400 E5               [11] 1341 	push	hl
+    00000401 AF               [ 4] 1342 	xor	a, a
+    00000402 F5               [11] 1343 	push	af
+    00000403 33               [ 6] 1344 	inc	sp
+    00000404 11 00 32         [10] 1345 	ld	de, #0x3200
+    00000407 21r00r00         [10] 1346 	ld	hl, #_g_DeathImage2
+    0000040A CDr00r00         [17] 1347 	call	_VDP_WriteVRAM_128K
+                                   1348 ;./samprexp.c:315: SET_BANK_SEGMENT(1, 6);
+    0000040D 21r00r00         [10] 1349 	ld	hl, #_g_Bank1Segment
+    00000410 36 06            [10] 1350 	ld	(hl), #0x06
+    00000412 21 FF 77         [10] 1351 	ld	hl, #0x77ff
+    00000415 36 06            [10] 1352 	ld	(hl), #0x06
+                                   1353 ;./samprexp.c:316: CallSegmentFunction(13,PlayScream);
+    00000417 11r00r00         [10] 1354 	ld	de, #_PlayScream
+    0000041A 3E 0D            [ 7] 1355 	ld	a, #0x0d
+    0000041C CDrD3r04         [17] 1356 	call	_CallSegmentFunction
+                                   1357 ;./samprexp.c:317: CallSegmentFunction(5,ShowLives);
+    0000041F 11r00r00         [10] 1358 	ld	de, #_ShowLives
+    00000422 3E 05            [ 7] 1359 	ld	a, #0x05
+    00000424 CDrD3r04         [17] 1360 	call	_CallSegmentFunction
+                                   1361 ;./samprexp.c:318: if(currentLives==1){	
+    00000427 DD 7E FF         [19] 1362 	ld	a, -1 (ix)
+    0000042A 3D               [ 4] 1363 	dec	a
+    0000042B 28 2D            [12] 1364 	jr	Z, 00126$
+                                   1365 ;./samprexp.c:321: currentLives=g_Lives;
+    0000042D 3Ar13r00         [13] 1366 	ld	a, (_g_Lives+0)
+    00000430 DD 77 FF         [19] 1367 	ld	-1 (ix), a
+                                   1368 ;./samprexp.c:322: RoomChange(100);
+    00000433 3E 64            [ 7] 1369 	ld	a, #0x64
+    00000435 CDr00r00         [17] 1370 	call	_RoomChange
+                                   1371 ;./samprexp.c:323: g_LiveTime=0;
+    00000438 21r08r00         [10] 1372 	ld	hl, #_g_LiveTime
+    0000043B 36 00            [10] 1373 	ld	(hl), #0x00
+                                   1374 ;./samprexp.c:324: TimerReset();
+    0000043D CDr00r00         [17] 1375 	call	_TimerReset
+                                   1376 ;./samprexp.c:325: SET_BANK_SEGMENT(1, 6);
+    00000440 21r00r00         [10] 1377 	ld	hl, #_g_Bank1Segment
+    00000443 36 06            [10] 1378 	ld	(hl), #0x06
+    00000445 21 FF 77         [10] 1379 	ld	hl, #0x77ff
+    00000448 36 06            [10] 1380 	ld	(hl), #0x06
+    0000044A                       1381 00122$:
+                                   1382 ;./samprexp.c:327: GameLoop();
+    0000044A CDr00r00         [17] 1383 	call	_GameLoop
+                                   1384 ;./samprexp.c:330: SET_BANK_SEGMENT(1, 6);
+    0000044D 21r00r00         [10] 1385 	ld	hl, #_g_Bank1Segment
+    00000450 36 06            [10] 1386 	ld	(hl), #0x06
+    00000452 21 FF 77         [10] 1387 	ld	hl, #0x77ff
+    00000455 36 06            [10] 1388 	ld	(hl), #0x06
+    00000457 C3rC2r03         [10] 1389 	jp	00144$
+    0000045A                       1390 00126$:
+                                   1391 ;./samprexp.c:333: g_Sam.position.x=208;
+    0000045A 21 D0 00         [10] 1392 	ld	hl, #0x00d0
+    0000045D 22r00r00         [16] 1393 	ld	(_g_Sam), hl
+                                   1394 ;./samprexp.c:334: g_Sam.position.y=212;
+    00000460 2E D4            [ 7] 1395 	ld	l, #0xd4
+    00000462 22r02r00         [16] 1396 	ld	((_g_Sam + 2)), hl
+                                   1397 ;./samprexp.c:335: PutSamSprite();
+    00000465 CDrF9r01         [17] 1398 	call	_PutSamSprite
+                                   1399 ;./samprexp.c:336: VDP_SetPalette(g_GameOverPalette);
+    00000468 21rEBr00         [10] 1400 	ld	hl, #_g_GameOverPalette
+    0000046B CDr00r00         [17] 1401 	call	_VDP_SetPalette
+                                   1402 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp.h:715: inline void VDP_SetColor(u8 color) { VDP_RegWrite(7, color); }
+    0000046E 2E 00            [ 7] 1403 	ld	l, #0x00
+                                   1404 ;	spillPairReg hl
+                                   1405 ;	spillPairReg hl
+    00000470 3E 07            [ 7] 1406 	ld	a, #0x07
+    00000472 CDr00r00         [17] 1407 	call	_VDP_RegWrite
+                                   1408 ;./samprexp.c:338: SET_BANK_SEGMENT(1, 2);
+    00000475 21r00r00         [10] 1409 	ld	hl, #_g_Bank1Segment
+    00000478 36 02            [10] 1410 	ld	(hl), #0x02
+    0000047A 21 FF 77         [10] 1411 	ld	hl, #0x77ff
+    0000047D 36 02            [10] 1412 	ld	(hl), #0x02
+                                   1413 ;./samprexp.c:339: VDP_WriteVRAM_128K(g_GameOverImage1,0,0,100*128);
+    0000047F 21 00 32         [10] 1414 	ld	hl, #0x3200
+    00000482 E5               [11] 1415 	push	hl
+    00000483 AF               [ 4] 1416 	xor	a, a
+    00000484 F5               [11] 1417 	push	af
+    00000485 33               [ 6] 1418 	inc	sp
+    00000486 11 00 00         [10] 1419 	ld	de, #0x0000
+    00000489 21r00r00         [10] 1420 	ld	hl, #_g_GameOverImage1
+    0000048C CDr00r00         [17] 1421 	call	_VDP_WriteVRAM_128K
+                                   1422 ;./samprexp.c:340: SET_BANK_SEGMENT(1, 7);
+    0000048F 21r00r00         [10] 1423 	ld	hl, #_g_Bank1Segment
+    00000492 36 07            [10] 1424 	ld	(hl), #0x07
+    00000494 21 FF 77         [10] 1425 	ld	hl, #0x77ff
+    00000497 36 07            [10] 1426 	ld	(hl), #0x07
+                                   1427 ;./samprexp.c:341: VDP_WriteVRAM_128K(g_GameOverImage2,0x3200,0,100*128);
+    00000499 21 00 32         [10] 1428 	ld	hl, #0x3200
+    0000049C E5               [11] 1429 	push	hl
+    0000049D AF               [ 4] 1430 	xor	a, a
+    0000049E F5               [11] 1431 	push	af
+    0000049F 33               [ 6] 1432 	inc	sp
+    000004A0 11 00 32         [10] 1433 	ld	de, #0x3200
+    000004A3 21r00r00         [10] 1434 	ld	hl, #_g_GameOverImage2
+    000004A6 CDr00r00         [17] 1435 	call	_VDP_WriteVRAM_128K
+                                   1436 ;./samprexp.c:342: SET_BANK_SEGMENT(1, 8);
+    000004A9 21r00r00         [10] 1437 	ld	hl, #_g_Bank1Segment
+    000004AC 36 08            [10] 1438 	ld	(hl), #0x08
+    000004AE 21 FF 77         [10] 1439 	ld	hl, #0x77ff
+    000004B1 36 08            [10] 1440 	ld	(hl), #0x08
+                                   1441 ;./samprexp.c:343: PlayPT3Music(MUSIC_GAME_OVER);
+    000004B3 3E 03            [ 7] 1442 	ld	a, #0x03
+    000004B5 CDr00r00         [17] 1443 	call	_PlayPT3Music
+                                   1444 ;./samprexp.c:344: SET_BANK_SEGMENT(1, 6);
+    000004B8 21r00r00         [10] 1445 	ld	hl, #_g_Bank1Segment
+    000004BB 36 06            [10] 1446 	ld	(hl), #0x06
+    000004BD 21 FF 77         [10] 1447 	ld	hl, #0x77ff
+    000004C0 36 06            [10] 1448 	ld	(hl), #0x06
+                                   1449 ;./samprexp.c:345: TimerReset();
+    000004C2 CDr00r00         [17] 1450 	call	_TimerReset
+                                   1451 ;./samprexp.c:346: while(g_Timer.seconds!=5){
+    000004C5                       1452 00139$:
+    000004C5 3Ar06r00         [13] 1453 	ld	a, (#(_g_Timer + 1) + 0)
+    000004C8 D6 05            [ 7] 1454 	sub	a, #0x05
+    000004CA 20 F9            [12] 1455 	jr	NZ, 00139$
+                                   1456 ;./samprexp.c:350: ShowMenu();
+    000004CC CDr00r00         [17] 1457 	call	_ShowMenu
+                                   1458 ;./samprexp.c:351: }
+    000004CF 33               [ 6] 1459 	inc	sp
+    000004D0 DD E1            [14] 1460 	pop	ix
+    000004D2 C9               [10] 1461 	ret
+                                   1462 ;./samprexp.c:353: void CallSegmentFunction(u8 newSegment, SegmentFunction func)
+                                   1463 ;	---------------------------------
+                                   1464 ; Function CallSegmentFunction
+                                   1465 ; ---------------------------------
+    000004D3                       1466 _CallSegmentFunction::
+    000004D3 47               [ 4] 1467 	ld	b, a
+                                   1468 ;./samprexp.c:355: u8 oldSegment = GET_BANK_SEGMENT(1);
+    000004D4 3Ar00r00         [13] 1469 	ld	a, (_g_Bank1Segment+0)
+    000004D7 4F               [ 4] 1470 	ld	c, a
+                                   1471 ;./samprexp.c:356: SET_BANK_SEGMENT(1, newSegment);
+    000004D8 21r00r00         [10] 1472 	ld	hl, #_g_Bank1Segment
+    000004DB 70               [ 7] 1473 	ld	(hl), b
+    000004DC 21 FF 77         [10] 1474 	ld	hl, #0x77ff
+    000004DF 70               [ 7] 1475 	ld	(hl), b
+                                   1476 ;./samprexp.c:357: func();                        
+    000004E0 C5               [11] 1477 	push	bc
+    000004E1 EB               [ 4] 1478 	ex	de, hl
+    000004E2 CDr00r00         [17] 1479 	call	___sdcc_call_hl
+    000004E5 C1               [10] 1480 	pop	bc
+                                   1481 ;./samprexp.c:358: SET_BANK_SEGMENT(1, oldSegment);
+    000004E6 21r00r00         [10] 1482 	ld	hl, #_g_Bank1Segment
+    000004E9 71               [ 7] 1483 	ld	(hl), c
+    000004EA 21 FF 77         [10] 1484 	ld	hl, #0x77ff
+    000004ED 71               [ 7] 1485 	ld	(hl), c
+                                   1486 ;./samprexp.c:359: }
+    000004EE C9               [10] 1487 	ret
+                                   1488 ;./samprexp.c:361: void main()
+                                   1489 ;	---------------------------------
+                                   1490 ; Function main
+                                   1491 ; ---------------------------------
+    000004EF                       1492 _main::
+                                   1493 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/bios.h:64: inline void Bios_SetKeyClick(bool enable) { g_CLIKSW = enable; }
+    000004EF 21 DB F3         [10] 1494 	ld	hl, #_g_CLIKSW
+    000004F2 36 00            [10] 1495 	ld	(hl), #0x00
+                                   1496 ;./samprexp.c:366: Bios_SetHookCallback(H_TIMI, VSyncCallback);
+    000004F4 11r92r02         [10] 1497 	ld	de, #_VSyncCallback
+    000004F7 21 9F FD         [10] 1498 	ld	hl, #0xfd9f
+    000004FA CDr00r00         [17] 1499 	call	_Bios_SetHookCallback
+                                   1500 ;./samprexp.c:367: SET_BANK_SEGMENT(1, 6); 
+    000004FD 21r00r00         [10] 1501 	ld	hl, #_g_Bank1Segment
+    00000500 36 06            [10] 1502 	ld	(hl), #0x06
+    00000502 21 FF 77         [10] 1503 	ld	hl, #0x77ff
+    00000505 36 06            [10] 1504 	ld	(hl), #0x06
+                                   1505 ;./samprexp.c:368: InitVDP();
+    00000507 CDr00r00         [17] 1506 	call	_InitVDP
+                                   1507 ;E:/Dropbox/FAUSTO/SVILUPPI/MSX/CODE/C/MSXgl/engine/src/vdp.h:708: inline void VDP_EnableVBlank(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_IE0, enable ? R01_IE0 : 0); }
+    0000050A 3E 20            [ 7] 1508 	ld	a, #0x20
+    0000050C F5               [11] 1509 	push	af
+    0000050D 33               [ 6] 1510 	inc	sp
+    0000050E 2E DF            [ 7] 1511 	ld	l, #0xdf
+                                   1512 ;	spillPairReg hl
+                                   1513 ;	spillPairReg hl
+    00000510 3E 01            [ 7] 1514 	ld	a, #0x01
+    00000512 CDr00r00         [17] 1515 	call	_VDP_RegWriteBakMask
+                                   1516 ;./samprexp.c:370: SET_BANK_SEGMENT(1, 8); 
+    00000515 21r00r00         [10] 1517 	ld	hl, #_g_Bank1Segment
+    00000518 36 08            [10] 1518 	ld	(hl), #0x08
+    0000051A 21 FF 77         [10] 1519 	ld	hl, #0x77ff
+    0000051D 36 08            [10] 1520 	ld	(hl), #0x08
+                                   1521 ;./samprexp.c:371: LoadTiles();
+    0000051F CDr00r00         [17] 1522 	call	_LoadTiles
+                                   1523 ;./samprexp.c:372: SET_BANK_SEGMENT(1, 5);
+    00000522 21r00r00         [10] 1524 	ld	hl, #_g_Bank1Segment
+    00000525 36 05            [10] 1525 	ld	(hl), #0x05
+    00000527 21 FF 77         [10] 1526 	ld	hl, #0x77ff
+    0000052A 36 05            [10] 1527 	ld	(hl), #0x05
+                                   1528 ;./samprexp.c:373: LoadFonts();
+    0000052C CDr00r00         [17] 1529 	call	_LoadFonts
+                                   1530 ;./samprexp.c:375: SET_BANK_SEGMENT(1, 5); 
+    0000052F 21r00r00         [10] 1531 	ld	hl, #_g_Bank1Segment
+    00000532 36 05            [10] 1532 	ld	(hl), #0x05
+    00000534 21 FF 77         [10] 1533 	ld	hl, #0x77ff
+    00000537 36 05            [10] 1534 	ld	(hl), #0x05
+                                   1535 ;./samprexp.c:376: ShowMenu();
+    00000539 CDr00r00         [17] 1536 	call	_ShowMenu
+                                   1537 ;./samprexp.c:378: Bios_Exit(0);
+    0000053C AF               [ 4] 1538 	xor	a, a
+                                   1539 ;./samprexp.c:379: }
+    0000053D C3r00r00         [10] 1540 	jp	_Bios_Exit
+                                   1541 	.area _CODE
+                                   1542 	.area _INITIALIZER
+    00000000                       1543 __xinit__g_VBlank:
+    00000000 00                    1544 	.db #0x00	; 0
+    00000001                       1545 __xinit__g_6thFrameCount:
+    00000001 00                    1546 	.db #0x00	; 0
+    00000002                       1547 __xinit__g_CurrentRoomId:
+    00000002 00                    1548 	.db #0x00	; 0
+    00000003                       1549 __xinit__g_RoomsCount:
+    00000003 06                    1550 	.db #0x06	; 6
+    00000004                       1551 __xinit__g_CurrentRoomIndex:
+    00000004 00 00                 1552 	.dw #0x0000
+    00000006                       1553 __xinit__g_FireTileState:
+    00000006 00                    1554 	.db #0x00	; 0
+    00000007                       1555 __xinit__g_HelpCounter:
+    00000007 00                    1556 	.db #0x00	; 0
+    00000008                       1557 __xinit__g_LiveTime:
+    00000008 00                    1558 	.db #0x00	; 0
+    00000009                       1559 __xinit__g_LiveTimeLevel:
+    00000009 00                    1560 	.db #0x00	; 0
+                                   1561 	.area _CABS (ABS)

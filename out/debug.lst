@@ -1,0 +1,519 @@
+                                      1 ;--------------------------------------------------------
+                                      2 ; File Created by SDCC : free open source ANSI-C Compiler
+                                      3 ; Version 4.2.0 #13081 (MINGW64)
+                                      4 ;--------------------------------------------------------
+                                      5 	.module debug
+                                      6 	.optsdcc -mz80
+                                      7 	
+                                      8 ;--------------------------------------------------------
+                                      9 ; Public variables in this module
+                                     10 ;--------------------------------------------------------
+                                     11 	.globl _g_SLTSL
+                                     12 	.globl _g_GRPACY
+                                     13 	.globl _g_GRPACX
+                                     14 	.globl _g_LOGOPR
+                                     15 	.globl _g_CMASK
+                                     16 	.globl _g_CLOC
+                                     17 	.globl _g_FNKSTR
+                                     18 	.globl _g_ATRBYT
+                                     19 	.globl _g_BDRCLR
+                                     20 	.globl _g_BAKCLR
+                                     21 	.globl _g_FORCLR
+                                     22 	.globl _g_CSRX
+                                     23 	.globl _g_CSRY
+                                     24 	.globl _g_CLIKSW
+                                     25 	.globl _g_MLTPAT
+                                     26 	.globl _g_MLTATR
+                                     27 	.globl _g_MLTCGP
+                                     28 	.globl _g_MLTCOL
+                                     29 	.globl _g_MLTNAM
+                                     30 	.globl _g_GRPPAT
+                                     31 	.globl _g_GRPATR
+                                     32 	.globl _g_GRPCGP
+                                     33 	.globl _g_GRPCOL
+                                     34 	.globl _g_GRPNAM
+                                     35 	.globl _g_T32PAT
+                                     36 	.globl _g_T32ATR
+                                     37 	.globl _g_T32CGP
+                                     38 	.globl _g_T32COL
+                                     39 	.globl _g_T32NAM
+                                     40 	.globl _g_TXTPAT
+                                     41 	.globl _g_TXTATR
+                                     42 	.globl _g_TXTCGP
+                                     43 	.globl _g_TXTCOL
+                                     44 	.globl _g_TXTNAM
+                                     45 	.globl _g_CLMLST
+                                     46 	.globl _g_CRTCNT
+                                     47 	.globl _g_LINLEN
+                                     48 	.globl _g_LINL32
+                                     49 	.globl _g_LINL40
+                                     50 	.globl _g_SVFFFD
+                                     51 	.globl _g_RG27SAV
+                                     52 	.globl _g_RG26SAV
+                                     53 	.globl _g_RG25SAV
+                                     54 	.globl _g_SVFFF8
+                                     55 	.globl _g_MINROM
+                                     56 	.globl _g_RG23SAV
+                                     57 	.globl _g_RG22SAV
+                                     58 	.globl _g_RG21SAV
+                                     59 	.globl _g_RG20SAV
+                                     60 	.globl _g_RG19SAV
+                                     61 	.globl _g_RG18SAV
+                                     62 	.globl _g_RG17SAV
+                                     63 	.globl _g_RG16SAV
+                                     64 	.globl _g_RG15SAV
+                                     65 	.globl _g_RG14SAV
+                                     66 	.globl _g_RG13SAV
+                                     67 	.globl _g_RG12SAV
+                                     68 	.globl _g_RG11SAV
+                                     69 	.globl _g_RG10SAV
+                                     70 	.globl _g_RG09SAV
+                                     71 	.globl _g_RG08SAV
+                                     72 	.globl _g_PROCNM
+                                     73 	.globl _g_SLTWRK
+                                     74 	.globl _g_SLTATR
+                                     75 	.globl _g_SLTTBL
+                                     76 	.globl _g_EXPTBL
+                                     77 	.globl _g_MNROM
+                                     78 	.globl _g_DRWANG
+                                     79 	.globl _g_DRWSCL
+                                     80 	.globl _g_DRWFLG
+                                     81 	.globl _g_GYPOS
+                                     82 	.globl _g_GXPOS
+                                     83 	.globl _g_BRDATR
+                                     84 	.globl _g_CASPRV
+                                     85 	.globl _g_OLDSCR
+                                     86 	.globl _g_SCRMOD
+                                     87 	.globl _g_FLBMEM
+                                     88 	.globl _g_KANAMD
+                                     89 	.globl _g_KANAST
+                                     90 	.globl _g_CAPST
+                                     91 	.globl _g_CSTYLE
+                                     92 	.globl _g_CSRSW
+                                     93 	.globl _g_INSFLG
+                                     94 	.globl _g_ESCCNT
+                                     95 	.globl _g_GRPHED
+                                     96 	.globl _g_WINWID
+                                     97 	.globl _g_LOWLIM
+                                     98 	.globl _g_INTCNT
+                                     99 	.globl _g_INTVAL
+                                    100 	.globl _g_JIFFY
+                                    101 	.globl _g_PADX
+                                    102 	.globl _g_PADY
+                                    103 	.globl _g_INTFLG
+                                    104 	.globl _g_RTYCNT
+                                    105 	.globl _g_TRPTBL
+                                    106 	.globl _g_HIMEM
+                                    107 	.globl _g_BOTTOM
+                                    108 	.globl _g_PATWRK
+                                    109 	.globl _g_LINWRK
+                                    110 	.globl _g_KEYBUF
+                                    111 	.globl _g_NEWKEY
+                                    112 	.globl _g_OLDKEY
+                                    113 	.globl _g_CLIKFL
+                                    114 	.globl _g_ONGSBF
+                                    115 	.globl _g_FNKFLG
+                                    116 	.globl _g_FNKSWI
+                                    117 	.globl _g_CODSAV
+                                    118 	.globl _g_FSTPOS
+                                    119 	.globl _g_LINTTB
+                                    120 	.globl _g_BASROM
+                                    121 	.globl _g_ENSTOP
+                                    122 	.globl _g_VCBC
+                                    123 	.globl _g_VCBB
+                                    124 	.globl _g_VCBA
+                                    125 	.globl _g_PLYCNT
+                                    126 	.globl _g_MUSICF
+                                    127 	.globl _g_QUEUEN
+                                    128 	.globl _g_MCLPTR
+                                    129 	.globl _g_MCLLEN
+                                    130 	.globl _g_SAVVOL
+                                    131 	.globl _g_VOICEN
+                                    132 	.globl _g_SAVSP
+                                    133 	.globl _g_PRSCNT
+                                    134 	.globl _g_LSTMOD
+                                    135 	.globl _g_LSTCOM
+                                    136 	.globl _g_COMMSK
+                                    137 	.globl _g_ESTBLS
+                                    138 	.globl _g_FLAGS
+                                    139 	.globl _g_ERRORS
+                                    140 	.globl _g_DATCNT
+                                    141 	.globl _g_DEVNUM
+                                    142 	.globl _g_OLDINT
+                                    143 	.globl _g_OLDSTT
+                                    144 	.globl _g_MEXBIh
+                                    145 	.globl _g_RSIQLN
+                                    146 	.globl _g_RSFCB
+                                    147 	.globl _g_TOCNT
+                                    148 	.globl _g_RSTMP
+                                    149 	.globl _g_YSAVE
+                                    150 	.globl _g_XSAVE
+                                    151 	.globl _g_NORUSE
+                                    152 	.globl _g_MODE
+                                    153 	.globl _g_ROMA
+                                    154 	.globl _g_CHRCNT
+                                    155 	.globl _g_EXBRSA
+                                    156 	.globl _g_AVCSAV
+                                    157 	.globl _g_ACPAGE
+                                    158 	.globl _g_DPPAGE
+                                    159 	.globl _g_RS2IQ
+                                    160 	.globl _g_VOICCQ
+                                    161 	.globl _g_VOICBQ
+                                    162 	.globl _g_VOICAQ
+                                    163 	.globl _g_QUEBAK
+                                    164 	.globl _g_QUETAB
+                                    165 	.globl _g_ASPCT2
+                                    166 	.globl _g_ASPCT1
+                                    167 	.globl _g_HEADER
+                                    168 	.globl _g_HIGH
+                                    169 	.globl _g_LOW
+                                    170 	.globl _g_CS240
+                                    171 	.globl _g_CS120
+                                    172 	.globl _g_GETPNT
+                                    173 	.globl _g_PUTPNT
+                                    174 	.globl _g_REPCNT
+                                    175 	.globl _g_SCNCNT
+                                    176 	.globl _g_FRCNEW
+                                    177 	.globl _g_QUEUES
+                                    178 	.globl _g_MINUPD
+                                    179 	.globl _g_MAXUPD
+                                    180 	.globl _g_TRGFLG
+                                    181 	.globl _g_STATFL
+                                    182 	.globl _g_RG7SAV
+                                    183 	.globl _g_RG6SAV
+                                    184 	.globl _g_RG5SAV
+                                    185 	.globl _g_RG4SAV
+                                    186 	.globl _g_RG3SAV
+                                    187 	.globl _g_RG2SAV
+                                    188 	.globl _g_RG1SAV
+                                    189 	.globl _g_RG0SAV
+                                    190 	.globl _g_CNSDFG
+                                    191 	.globl _g_USRTAB
+                                    192 	.globl _g_CLPRIM
+                                    193 	.globl _g_WRPRIM
+                                    194 	.globl _g_RDPRIM
+                                    195 	.globl _DEBUG_INIT
+                                    196 	.globl _DEBUG_BREAK
+                                    197 	.globl _DEBUG_ASSERT
+                                    198 	.globl _DEBUG_LOG
+                                    199 	.globl _DEBUG_LOGNUM
+                                    200 	.globl _DEBUG_PRINT
+                                    201 ;--------------------------------------------------------
+                                    202 ; special function registers
+                                    203 ;--------------------------------------------------------
+                                    204 ;--------------------------------------------------------
+                                    205 ; ram data
+                                    206 ;--------------------------------------------------------
+                                    207 	.area _DATA
+                         0000F3AE   208 _g_LINL40	=	0xf3ae
+                         0000F3AF   209 _g_LINL32	=	0xf3af
+                         0000F3B0   210 _g_LINLEN	=	0xf3b0
+                         0000F3B1   211 _g_CRTCNT	=	0xf3b1
+                         0000F3B2   212 _g_CLMLST	=	0xf3b2
+                         0000F3B3   213 _g_TXTNAM	=	0xf3b3
+                         0000F3B5   214 _g_TXTCOL	=	0xf3b5
+                         0000F3B7   215 _g_TXTCGP	=	0xf3b7
+                         0000F3B9   216 _g_TXTATR	=	0xf3b9
+                         0000F3BB   217 _g_TXTPAT	=	0xf3bb
+                         0000F3BD   218 _g_T32NAM	=	0xf3bd
+                         0000F3BF   219 _g_T32COL	=	0xf3bf
+                         0000F3C1   220 _g_T32CGP	=	0xf3c1
+                         0000F3C3   221 _g_T32ATR	=	0xf3c3
+                         0000F3C5   222 _g_T32PAT	=	0xf3c5
+                         0000F3C7   223 _g_GRPNAM	=	0xf3c7
+                         0000F3C9   224 _g_GRPCOL	=	0xf3c9
+                         0000F3CB   225 _g_GRPCGP	=	0xf3cb
+                         0000F3CD   226 _g_GRPATR	=	0xf3cd
+                         0000F3CF   227 _g_GRPPAT	=	0xf3cf
+                         0000F3D1   228 _g_MLTNAM	=	0xf3d1
+                         0000F3D3   229 _g_MLTCOL	=	0xf3d3
+                         0000F3D5   230 _g_MLTCGP	=	0xf3d5
+                         0000F3D7   231 _g_MLTATR	=	0xf3d7
+                         0000F3D9   232 _g_MLTPAT	=	0xf3d9
+                         0000F3DB   233 _g_CLIKSW	=	0xf3db
+                         0000F3DC   234 _g_CSRY	=	0xf3dc
+                         0000F3DD   235 _g_CSRX	=	0xf3dd
+                         0000F3E9   236 _g_FORCLR	=	0xf3e9
+                         0000F3EA   237 _g_BAKCLR	=	0xf3ea
+                         0000F3EB   238 _g_BDRCLR	=	0xf3eb
+                         0000F3F2   239 _g_ATRBYT	=	0xf3f2
+                         0000F87F   240 _g_FNKSTR	=	0xf87f
+                         0000F92A   241 _g_CLOC	=	0xf92a
+                         0000F92C   242 _g_CMASK	=	0xf92c
+                         0000FB02   243 _g_LOGOPR	=	0xfb02
+                         0000FCB7   244 _g_GRPACX	=	0xfcb7
+                         0000FCB9   245 _g_GRPACY	=	0xfcb9
+                         0000FFFF   246 _g_SLTSL	=	0xffff
+                                    247 ;--------------------------------------------------------
+                                    248 ; ram data
+                                    249 ;--------------------------------------------------------
+                                    250 	.area _INITIALIZED
+                                    251 ;--------------------------------------------------------
+                                    252 ; absolute external ram data
+                                    253 ;--------------------------------------------------------
+                                    254 	.area _DABS (ABS)
+                                    255 ;--------------------------------------------------------
+                                    256 ; global & static initialisations
+                                    257 ;--------------------------------------------------------
+                                    258 	.area _HOME
+                                    259 	.area _GSINIT
+                                    260 	.area _GSFINAL
+                                    261 	.area _GSINIT
+                                    262 ;--------------------------------------------------------
+                                    263 ; Home
+                                    264 ;--------------------------------------------------------
+                                    265 	.area _HOME
+                                    266 	.area _HOME
+                                    267 ;--------------------------------------------------------
+                                    268 ; code
+                                    269 ;--------------------------------------------------------
+                                    270 	.area _CODE
+                                    271 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:160: void DEBUG_INIT()
+                                    272 ;	---------------------------------
+                                    273 ; Function DEBUG_INIT
+                                    274 ; ---------------------------------
+    00000000                        275 _DEBUG_INIT::
+                                    276 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:163: u8* ptr = (u8*)&g_VDP_Command;
+    00000000 01r00r00         [10]  277 	ld	bc, #_g_VDP_Command+0
+                                    278 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:164: for(u8 i = 0; i < sizeof(g_VDP_Command); ++i)
+    00000003 1E 00            [ 7]  279 	ld	e, #0x00
+    00000005                        280 00103$:
+    00000005 7B               [ 4]  281 	ld	a, e
+    00000006 D6 0F            [ 7]  282 	sub	a, #0x0f
+    00000008 D0               [11]  283 	ret	NC
+                                    284 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:165: *(ptr++) = 0;
+    00000009 AF               [ 4]  285 	xor	a, a
+    0000000A 02               [ 7]  286 	ld	(bc), a
+    0000000B 03               [ 6]  287 	inc	bc
+                                    288 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:164: for(u8 i = 0; i < sizeof(g_VDP_Command); ++i)
+    0000000C 1C               [ 4]  289 	inc	e
+                                    290 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:172: }
+    0000000D C3r05r00         [10]  291 	jp	00103$
+                         0000F380   292 _g_RDPRIM	=	0xf380
+                         0000F385   293 _g_WRPRIM	=	0xf385
+                         0000F38C   294 _g_CLPRIM	=	0xf38c
+                         0000F39A   295 _g_USRTAB	=	0xf39a
+                         0000F3DE   296 _g_CNSDFG	=	0xf3de
+                         0000F3DF   297 _g_RG0SAV	=	0xf3df
+                         0000F3E0   298 _g_RG1SAV	=	0xf3e0
+                         0000F3E1   299 _g_RG2SAV	=	0xf3e1
+                         0000F3E2   300 _g_RG3SAV	=	0xf3e2
+                         0000F3E3   301 _g_RG4SAV	=	0xf3e3
+                         0000F3E4   302 _g_RG5SAV	=	0xf3e4
+                         0000F3E5   303 _g_RG6SAV	=	0xf3e5
+                         0000F3E6   304 _g_RG7SAV	=	0xf3e6
+                         0000F3E7   305 _g_STATFL	=	0xf3e7
+                         0000F3E8   306 _g_TRGFLG	=	0xf3e8
+                         0000F3EC   307 _g_MAXUPD	=	0xf3ec
+                         0000F3EF   308 _g_MINUPD	=	0xf3ef
+                         0000F3F3   309 _g_QUEUES	=	0xf3f3
+                         0000F3F5   310 _g_FRCNEW	=	0xf3f5
+                         0000F3F6   311 _g_SCNCNT	=	0xf3f6
+                         0000F3F7   312 _g_REPCNT	=	0xf3f7
+                         0000F3F8   313 _g_PUTPNT	=	0xf3f8
+                         0000F3FA   314 _g_GETPNT	=	0xf3fa
+                         0000F3FC   315 _g_CS120	=	0xf3fc
+                         0000F401   316 _g_CS240	=	0xf401
+                         0000F406   317 _g_LOW	=	0xf406
+                         0000F408   318 _g_HIGH	=	0xf408
+                         0000F40A   319 _g_HEADER	=	0xf40a
+                         0000F40B   320 _g_ASPCT1	=	0xf40b
+                         0000F40D   321 _g_ASPCT2	=	0xf40d
+                         0000F959   322 _g_QUETAB	=	0xf959
+                         0000F971   323 _g_QUEBAK	=	0xf971
+                         0000F975   324 _g_VOICAQ	=	0xf975
+                         0000F9F5   325 _g_VOICBQ	=	0xf9f5
+                         0000FA75   326 _g_VOICCQ	=	0xfa75
+                         0000FAF5   327 _g_RS2IQ	=	0xfaf5
+                         0000FAF5   328 _g_DPPAGE	=	0xfaf5
+                         0000FAF6   329 _g_ACPAGE	=	0xfaf6
+                         0000FAF7   330 _g_AVCSAV	=	0xfaf7
+                         0000FAF8   331 _g_EXBRSA	=	0xfaf8
+                         0000FAF9   332 _g_CHRCNT	=	0xfaf9
+                         0000FAFA   333 _g_ROMA	=	0xfafa
+                         0000FAFC   334 _g_MODE	=	0xfafc
+                         0000FAFD   335 _g_NORUSE	=	0xfafd
+                         0000FAFE   336 _g_XSAVE	=	0xfafe
+                         0000FB00   337 _g_YSAVE	=	0xfb00
+                         0000FB03   338 _g_RSTMP	=	0xfb03
+                         0000FB03   339 _g_TOCNT	=	0xfb03
+                         0000FB04   340 _g_RSFCB	=	0xfb04
+                         0000FB06   341 _g_RSIQLN	=	0xfb06
+                         0000FB07   342 _g_MEXBIh	=	0xfb07
+                         0000FB0C   343 _g_OLDSTT	=	0xfb0c
+                         0000FB0C   344 _g_OLDINT	=	0xfb0c
+                         0000FB16   345 _g_DEVNUM	=	0xfb16
+                         0000FB17   346 _g_DATCNT	=	0xfb17
+                         0000FB1A   347 _g_ERRORS	=	0xfb1a
+                         0000FB1B   348 _g_FLAGS	=	0xfb1b
+                         0000FB1C   349 _g_ESTBLS	=	0xfb1c
+                         0000FB1D   350 _g_COMMSK	=	0xfb1d
+                         0000FB1E   351 _g_LSTCOM	=	0xfb1e
+                         0000FB1F   352 _g_LSTMOD	=	0xfb1f
+                         0000FB35   353 _g_PRSCNT	=	0xfb35
+                         0000FB36   354 _g_SAVSP	=	0xfb36
+                         0000FB38   355 _g_VOICEN	=	0xfb38
+                         0000FB39   356 _g_SAVVOL	=	0xfb39
+                         0000FB3B   357 _g_MCLLEN	=	0xfb3b
+                         0000FB3C   358 _g_MCLPTR	=	0xfb3c
+                         0000FB3E   359 _g_QUEUEN	=	0xfb3e
+                         0000FB3F   360 _g_MUSICF	=	0xfb3f
+                         0000FB40   361 _g_PLYCNT	=	0xfb40
+                         0000FB41   362 _g_VCBA	=	0xfb41
+                         0000FB66   363 _g_VCBB	=	0xfb66
+                         0000FB8B   364 _g_VCBC	=	0xfb8b
+                         0000FBB0   365 _g_ENSTOP	=	0xfbb0
+                         0000FBB1   366 _g_BASROM	=	0xfbb1
+                         0000FBB2   367 _g_LINTTB	=	0xfbb2
+                         0000FBCA   368 _g_FSTPOS	=	0xfbca
+                         0000FBCC   369 _g_CODSAV	=	0xfbcc
+                         0000FBCD   370 _g_FNKSWI	=	0xfbcd
+                         0000FBCE   371 _g_FNKFLG	=	0xfbce
+                         0000FBD8   372 _g_ONGSBF	=	0xfbd8
+                         0000FBD9   373 _g_CLIKFL	=	0xfbd9
+                         0000FBDA   374 _g_OLDKEY	=	0xfbda
+                         0000FBE5   375 _g_NEWKEY	=	0xfbe5
+                         0000FBF0   376 _g_KEYBUF	=	0xfbf0
+                         0000FC18   377 _g_LINWRK	=	0xfc18
+                         0000FC40   378 _g_PATWRK	=	0xfc40
+                         0000FC48   379 _g_BOTTOM	=	0xfc48
+                         0000FC4A   380 _g_HIMEM	=	0xfc4a
+                         0000FC4C   381 _g_TRPTBL	=	0xfc4c
+                         0000FC9A   382 _g_RTYCNT	=	0xfc9a
+                         0000FC9B   383 _g_INTFLG	=	0xfc9b
+                         0000FC9C   384 _g_PADY	=	0xfc9c
+                         0000FC9D   385 _g_PADX	=	0xfc9d
+                         0000FC9E   386 _g_JIFFY	=	0xfc9e
+                         0000FCA0   387 _g_INTVAL	=	0xfca0
+                         0000FCA2   388 _g_INTCNT	=	0xfca2
+                         0000FCA4   389 _g_LOWLIM	=	0xfca4
+                         0000FCA5   390 _g_WINWID	=	0xfca5
+                         0000FCA6   391 _g_GRPHED	=	0xfca6
+                         0000FCA7   392 _g_ESCCNT	=	0xfca7
+                         0000FCA8   393 _g_INSFLG	=	0xfca8
+                         0000FCA9   394 _g_CSRSW	=	0xfca9
+                         0000FCAA   395 _g_CSTYLE	=	0xfcaa
+                         0000FCAB   396 _g_CAPST	=	0xfcab
+                         0000FCAC   397 _g_KANAST	=	0xfcac
+                         0000FCAD   398 _g_KANAMD	=	0xfcad
+                         0000FCAE   399 _g_FLBMEM	=	0xfcae
+                         0000FCAF   400 _g_SCRMOD	=	0xfcaf
+                         0000FCB0   401 _g_OLDSCR	=	0xfcb0
+                         0000FCB1   402 _g_CASPRV	=	0xfcb1
+                         0000FCB2   403 _g_BRDATR	=	0xfcb2
+                         0000FCB3   404 _g_GXPOS	=	0xfcb3
+                         0000FCB5   405 _g_GYPOS	=	0xfcb5
+                         0000FCBB   406 _g_DRWFLG	=	0xfcbb
+                         0000FCBC   407 _g_DRWSCL	=	0xfcbc
+                         0000FCBD   408 _g_DRWANG	=	0xfcbd
+                         0000FCC1   409 _g_MNROM	=	0xfcc1
+                         0000FCC1   410 _g_EXPTBL	=	0xfcc1
+                         0000FCC5   411 _g_SLTTBL	=	0xfcc5
+                         0000FCC9   412 _g_SLTATR	=	0xfcc9
+                         0000FD09   413 _g_SLTWRK	=	0xfd09
+                         0000FD89   414 _g_PROCNM	=	0xfd89
+                         0000FFE7   415 _g_RG08SAV	=	0xffe7
+                         0000FFE8   416 _g_RG09SAV	=	0xffe8
+                         0000FFE9   417 _g_RG10SAV	=	0xffe9
+                         0000FFEA   418 _g_RG11SAV	=	0xffea
+                         0000FFEB   419 _g_RG12SAV	=	0xffeb
+                         0000FFEC   420 _g_RG13SAV	=	0xffec
+                         0000FFED   421 _g_RG14SAV	=	0xffed
+                         0000FFEE   422 _g_RG15SAV	=	0xffee
+                         0000FFEF   423 _g_RG16SAV	=	0xffef
+                         0000FFF0   424 _g_RG17SAV	=	0xfff0
+                         0000FFF1   425 _g_RG18SAV	=	0xfff1
+                         0000FFF2   426 _g_RG19SAV	=	0xfff2
+                         0000FFF3   427 _g_RG20SAV	=	0xfff3
+                         0000FFF4   428 _g_RG21SAV	=	0xfff4
+                         0000FFF5   429 _g_RG22SAV	=	0xfff5
+                         0000FFF6   430 _g_RG23SAV	=	0xfff6
+                         0000FFF7   431 _g_MINROM	=	0xfff7
+                         0000FFF8   432 _g_SVFFF8	=	0xfff8
+                         0000FFFA   433 _g_RG25SAV	=	0xfffa
+                         0000FFFB   434 _g_RG26SAV	=	0xfffb
+                         0000FFFC   435 _g_RG27SAV	=	0xfffc
+                         0000FFFD   436 _g_SVFFFD	=	0xfffd
+                                    437 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:176: void DEBUG_BREAK() __PRESERVES(a, b, c, d, e, h, l, iyl, iyh)
+                                    438 ;	---------------------------------
+                                    439 ; Function DEBUG_BREAK
+                                    440 ; ---------------------------------
+    00000010                        441 _DEBUG_BREAK::
+                                    442 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:180: __endasm;
+    00000010 40               [ 4]  443 	ld	b, b
+                                    444 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:181: }
+    00000011 C9               [10]  445 	ret
+                                    446 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:185: void DEBUG_ASSERT(bool a)
+                                    447 ;	---------------------------------
+                                    448 ; Function DEBUG_ASSERT
+                                    449 ; ---------------------------------
+    00000012                        450 _DEBUG_ASSERT::
+                                    451 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:187: if(!(a))
+    00000012 4F               [ 4]  452 	ld	c, a
+    00000013 B7               [ 4]  453 	or	a, a
+                                    454 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:188: DEBUG_BREAK();
+    00000014 CAr10r00         [10]  455 	jp	Z,_DEBUG_BREAK
+                                    456 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:189: }
+    00000017 C9               [10]  457 	ret
+                                    458 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:193: void DEBUG_LOG(const c8* msg) __NAKED __PRESERVES(a, b, c, d, e, h, l, iyl, iyh)
+                                    459 ;	---------------------------------
+                                    460 ; Function DEBUG_LOG
+                                    461 ; ---------------------------------
+    00000018                        462 _DEBUG_LOG::
+                                    463 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:202: __endasm;
+    00000018 52               [ 4]  464 	ld	d, d
+    00000019 C9               [10]  465 	ret
+    0000001A 00               [ 4]  466 	nop
+    0000001B 64 64                  467 	.dw	0x6464
+    0000001D 02 01                  468 	.dw	0x0102
+                                    469 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:203: }
+                                    470 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:207: void DEBUG_LOGNUM(const c8* msg, u8 num)
+                                    471 ;	---------------------------------
+                                    472 ; Function DEBUG_LOGNUM
+                                    473 ; ---------------------------------
+    0000001F                        474 _DEBUG_LOGNUM::
+    0000001F DD E5            [15]  475 	push	ix
+    00000021 DD 21 00 00      [14]  476 	ld	ix,#0
+    00000025 DD 39            [15]  477 	add	ix,sp
+                                    478 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:209: DEBUG_PRINT("%s: %i\n", msg, num);
+    00000027 DD 5E 04         [19]  479 	ld	e, 4 (ix)
+    0000002A 16 00            [ 7]  480 	ld	d, #0x00
+    0000002C 01r3Fr00         [10]  481 	ld	bc, #___str_0+0
+    0000002F D5               [11]  482 	push	de
+    00000030 E5               [11]  483 	push	hl
+    00000031 C5               [11]  484 	push	bc
+    00000032 CDr47r00         [17]  485 	call	_DEBUG_PRINT
+    00000035 21 06 00         [10]  486 	ld	hl, #6
+    00000038 39               [11]  487 	add	hl, sp
+    00000039 F9               [ 6]  488 	ld	sp, hl
+                                    489 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:210: }
+    0000003A DD E1            [14]  490 	pop	ix
+    0000003C E1               [10]  491 	pop	hl
+    0000003D 33               [ 6]  492 	inc	sp
+    0000003E E9               [ 4]  493 	jp	(hl)
+    0000003F                        494 ___str_0:
+    0000003F 25 73 3A 20 25 69      495 	.ascii "%s: %i"
+    00000045 0A                     496 	.db 0x0a
+    00000046 00                     497 	.db 0x00
+                                    498 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:216: void DEBUG_PRINT(const c8 *format, ...) __NAKED __preserves_regs(a, b, c, iyh, iyl)
+                                    499 ;	---------------------------------
+                                    500 ; Function DEBUG_PRINT
+                                    501 ; ---------------------------------
+    00000047                        502 _DEBUG_PRINT::
+                                    503 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:233: __endasm;
+    00000047 21 02 00         [10]  504 	ld	hl, #2
+    0000004A 39               [11]  505 	add	hl, sp
+    0000004B 5E               [ 7]  506 	ld	e, (hl)
+    0000004C 23               [ 6]  507 	inc	hl
+    0000004D 56               [ 7]  508 	ld	d, (hl)
+    0000004E 23               [ 6]  509 	inc	hl
+    0000004F EB               [ 4]  510 	ex	de, hl ; format string needs to be in HL
+    00000050 52               [ 4]  511 	ld	d, d
+    00000051 C9               [10]  512 	ret
+    00000052 00               [ 4]  513 	nop
+    00000053 64 64                  514 	.dw	0x6464
+    00000055 00 02                  515 	.dw	0x0200
+                                    516 ;E:\Dropbox\FAUSTO\SVILUPPI\MSX\CODE\C\MSXgl\engine/src/debug.c:234: }
+                                    517 	.area _CODE
+                                    518 	.area _INITIALIZER
+                                    519 	.area _CABS (ABS)
